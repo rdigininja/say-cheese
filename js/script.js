@@ -1893,6 +1893,10 @@ document.querySelectorAll(".ps-block").forEach((block) => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduce) { wrap.classList.add("is-static"); return; }
 
+  const gsap = window.gsap, ScrollTrigger = window.ScrollTrigger;
+  if (!gsap || !ScrollTrigger) { console.error("GSAP load nahi hua"); wrap.classList.add("is-static"); return; }
+  gsap.registerPlugin(ScrollTrigger);
+
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   const smooth = (t) => t * t * (3 - 2 * t);
@@ -2111,7 +2115,7 @@ document.querySelectorAll(".ps-block").forEach((block) => {
 
     /* ---------- layout ---------- */
     let W = 0, H = 0, navH = 0, bw = 600, heroX = 0, heroY = 0, tY = 0;
-    let d0 = 20, dT = 20, dMid = 8, zEnd = 4, shotTop = 1000, shotLen = 1000, S1 = 800;
+    let d0 = 20, dT = 20, dMid = 8, zEnd = 4, shotTop = 1000, shotLen = 1000, S1 = 800, stacked = false;
 
     function layout() {
       const cw = cvs.clientWidth, ch = cvs.clientHeight;
@@ -2137,8 +2141,10 @@ document.querySelectorAll(".ps-block").forEach((block) => {
       d0 = H / (2 * th) / ppu0;
 
       // neeche white section me size (screen se cut na ho)
-      const ppuC = Math.min((0.84 * W) / 3.9, (0.8 * (H - navH)) / 3.3);
-      const ppuT = Math.max(ppu0, Math.min(ppuC, ppu0 * 1.3));
+      // mobile (text upar, camera neeche): camera poori width leta hai
+      stacked = br.top >= copy.getBoundingClientRect().bottom - 1;
+      const ppuC = Math.min(((stacked ? 0.95 : 0.84) * W) / 3.9, (0.8 * (H - navH)) / 3.3);
+      const ppuT = Math.max(ppu0, Math.min(ppuC, ppu0 * (stacked ? 1.6 : 1.3)));
       dT = H / (2 * th) / ppuT;
 
       // neeche ki position: camera navbar ke neeche aur screen ke andar rahe
@@ -2152,9 +2158,41 @@ document.querySelectorAll(".ps-block").forEach((block) => {
 
       // zoom 1: poora lens navbar ke neeche fit (opening ~62%)
       const fit = Math.min(W, H - navH) / H;
-      dMid = 2.05 + 0.74 / (0.62 * th * fit);
+      dMid = 2.05 + 0.74 / ((stacked ? 0.78 : 0.62) * th * fit);
       // zoom 2: opening poori screen cover
       zEnd = 2.05 + 0.55 / (th * Math.hypot(W / H, 1));
+      buildTimeline();
+    }
+
+    /* ---------- GSAP timeline: scroll se scrub hoti hai (1 unit = 1px scroll) ---------- */
+    const START = { sp: 0, move: 0, zoom: 0, open: 0, fill: 0, calm: 1, text: 0, hintIn: 0, hintOut: 0 };
+    const st = { ...START };
+    let tl = null, tlKey = "";
+    function buildTimeline() {
+      const key = [W, H, shotTop, shotLen, heroY, tY].map(Math.round).join();
+      if (key === tlKey) return;
+      tlKey = key;
+      if (tl) { tl.scrollTrigger.kill(); tl.kill(); }
+      Object.assign(st, START);
+
+      const total = shotTop + shotLen, at = (p) => shotTop + p * shotLen;
+      // mobile: camera text ke saath scroll hota hai, screen par rukne ke baad hi bada hota hai
+      const from = stacked ? clamp(heroY - tY, 0, S1 - 1) : 0;
+      tl = gsap.timeline({
+        defaults: { ease: "sine.inOut" },
+        scrollTrigger: { start: 0, end: total, scrub: matchMedia("(pointer: coarse)").matches ? 0.3 : 0.5 }
+      });
+      const seg = (vars, a, b, ease) => tl.to(st, { ...vars, duration: b - a, ...(ease ? { ease } : {}) }, a);
+      seg({ sp: total }, 0, total, "none");
+      seg({ move: 1 }, from, S1, "power2.inOut");                  // 1) hero -> neeche
+      seg({ hintIn: 1 }, shotTop - 0.6 * H, shotTop - 0.3 * H);
+      seg({ hintOut: 1 }, at(0), at(0.06));
+      seg({ calm: 0 }, at(0), at(0.25));
+      seg({ zoom: 1 }, at(0.02), at(0.46));                        // 2) lens tak zoom
+      seg({ open: 1 }, at(0.38), at(0.58));                        // 3) lens khulna
+      seg({ fill: 1 }, at(0.46), at(0.80));                        // 4) video poori screen
+      seg({ text: 1 }, at(0.80), at(0.90));
+      tl.progress(clamp(window.scrollY / total));                  // resize / reload par jump nahi
     }
     layout();
     let rt;
@@ -2175,7 +2213,7 @@ document.querySelectorAll(".ps-block").forEach((block) => {
     }, { passive: true });
 
     /* ---------- state ---------- */
-    let sp = window.scrollY, camX = 0, camY = 0, last = 0, primed = false;
+    let camX = 0, camY = 0, last = 0, primed = false;
     const V3 = new THREE.Vector3();
     const pr = (v) => { v.project(camera); return [(v.x * 0.5 + 0.5) * W, (-v.y * 0.5 + 0.5) * H]; };
 
@@ -2185,18 +2223,15 @@ document.querySelectorAll(".ps-block").forEach((block) => {
       const dt = Math.min(Math.max(now - last, 0), 100);
       last = now;
       const damp = (ms) => 1 - Math.exp(-dt / ms);
-      sp += (S - sp) * damp(80);
-      if (Math.abs(S - sp) < 0.3) sp = S;
+      const sp = st.sp;                                            // GSAP ka smooth scroll
 
-      const e = ease(clamp(sp / S1));                              // 1) hero -> neeche (no zoom)
+      const e = st.move;
       const p = clamp((sp - shotTop) / shotLen);                   // shot progress
-      const zB1 = smooth(clamp((p - 0.02) / 0.44));                // 2) dheere lens tak zoom
-      const open = smooth(clamp((p - 0.38) / 0.20));               // 3) lens khulna
-      const zB2 = smooth(clamp((p - 0.46) / 0.34));                // 4) video poori screen
-      const calm = 1 - smooth(clamp(p / 0.25));
+      const zB1 = st.zoom, open = st.open, zB2 = st.fill, calm = st.calm;
 
       // left text pehle fade ho jata hai, taaki camera text ke upar na aaye
-      const co = 1 - clamp((sp - 0.08 * H) / (0.42 * H));
+      // (mobile par text fade nahi hota: poora padha ja sakta hai)
+      const co = stacked ? 1 : 1 - clamp((sp - 0.08 * H) / (0.42 * H));
       copy.style.opacity = co.toFixed(3);
       copy.style.pointerEvents = co < 0.15 ? "none" : "";
 
@@ -2256,7 +2291,7 @@ document.querySelectorAll(".ps-block").forEach((block) => {
       reveal.style.clipPath = covered
         ? "circle(" + (Math.hypot(W, H) * 1.1).toFixed(0) + "px at 50% 50%)"
         : "circle(" + rad.toFixed(1) + "px at " + ccx.toFixed(1) + "px " + ccy.toFixed(1) + "px)";
-      reveal.style.setProperty("--t", clamp((p - 0.80) / 0.10).toFixed(3));
+      reveal.style.setProperty("--t", st.text.toFixed(3));
 
       // video tabhi poora load hota hai jab user scroll shuru kare
       if (!primed && S > 0.1 * H) { primed = true; video.preload = "auto"; }
@@ -2282,8 +2317,7 @@ document.querySelectorAll(".ps-block").forEach((block) => {
       });
 
       // hint
-      const hIn = clamp((sp - (shotTop - 0.6 * H)) / (0.3 * H));
-      hint.style.setProperty("--h", (hIn * (1 - clamp(p / 0.06))).toFixed(3));
+      hint.style.setProperty("--h", (st.hintIn * (1 - st.hintOut)).toFixed(3));
 
       document.body.classList.toggle("sc-dark", p > 0.78);
 
