@@ -1170,6 +1170,12 @@ body.sc-dark .custom-navbar:not(.scrolled){--bs-navbar-color:#fff;--bs-navbar-ho
   .sc-card--3{right:2%;bottom:-3%}
 }
 
+/* ---------- baaki sections ka camera: heading ke upar apni jagah, text ke upar kabhi nahi ---------- */
+.cam-stop{display:block;width:100%;height:240px;margin:-28px 0 20px;pointer-events:none}
+@media (max-width:767.98px){.cam-stop{height:190px;margin:-24px 0 14px}}
+@media (max-height:540px) and (orientation:landscape){.cam-stop{height:160px}}
+.sc-wrap.is-static ~ section > .cam-stop{display:none}
+
 /* reduced motion / WebGL fail: sirf hero dikhega */
 .sc-wrap.is-static .sc-gl,
 .sc-wrap.is-static .sc-shot{display:none}

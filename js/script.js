@@ -1899,6 +1899,18 @@ document.querySelectorAll(".ps-block").forEach((block) => {
 
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  // in sections me heading ke upar camera aata hai (pehle se jagah banti hai, layout jump nahi hota)
+  const stops = ["films", "portfolio", "why-choose-us", "production-house", "testimonials", "faq"]
+    .map((id) => document.getElementById(id))
+    .filter(Boolean)
+    .map((sec, i) => {
+      const el = document.createElement("canvas");
+      el.className = "cam-stop";
+      el.setAttribute("aria-hidden", "true");
+      sec.prepend(el);
+      return { el, ctx: el.getContext("2d"), side: i % 2 ? 1 : -1, p: -1, w: 0, h: 0 };
+    });
+
   const smooth = (t) => t * t * (3 - 2 * t);
   const PI = Math.PI, FOV = 28;
   const nav = document.getElementById("siteNav");
@@ -2325,9 +2337,87 @@ document.querySelectorAll(".ps-block").forEach((block) => {
       if (!covered) renderer.render(scene, camera);
     }
 
+    /* ---------- baaki sections ka camera ---------- */
+    const stopCam = new THREE.PerspectiveCamera(FOV, 1, 0.05, 60);
+    const LAMP = new THREE.Vector3(-0.66, 0.74, 0.62);
+    stops.forEach((s) => {
+      // x: -1..1 (screen ke bahar -> center -> doosri taraf bahar)
+      s.st = { x: s.side, ry: s.side * 1.5, rz: s.side * -0.3, disc: 0, flash: 0 };
+      s.tl = gsap.timeline({ paused: true })
+        .to(s.st, { x: 0, ry: -0.3, rz: 0, duration: 0.40, ease: "power2.out" }, 0.04)
+        .to(s.st, { disc: 1, duration: 0.24, ease: "back.out(1.6)" }, 0.18)
+        .to(s.st, { ry: 0.3, duration: 0.32, ease: "sine.inOut" }, 0.44)
+        .to(s.st, { flash: 1, duration: 0.05, ease: "power2.out" }, 0.50)
+        .to(s.st, { flash: 0, duration: 0.12, ease: "power1.in" }, 0.55)
+        .to(s.st, { x: -s.side, ry: s.side * -1.3, rz: s.side * 0.25, duration: 0.24, ease: "power2.in" }, 0.76)
+        .to(s.st, { disc: 0, duration: 0.16, ease: "power2.in" }, 0.84);
+    });
+
+    let stopLast = 0;
+    function renderStops(now) {
+      const k = 1 - Math.exp(-Math.min(Math.max(now - stopLast, 0), 100) / 110);
+      stopLast = now;
+      const vh = innerHeight;
+      for (const s of stops) {
+        const r = s.el.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh || !r.width) { s.p = -1; continue; }
+
+        const target = clamp((vh - r.top) / (vh - navH + r.height));
+        const w = r.width, h = r.height, pr0 = renderer.getPixelRatio();
+        const resized = w !== s.w || h !== s.h;
+        const next = s.p < 0 ? target : s.p + (target - s.p) * k;
+        if (!resized && Math.abs(next - s.p) < 0.0004) continue;   // scroll ruka = koi render nahi (battery bachti hai)
+        s.p = next;
+        if (resized) { s.w = w; s.h = h; s.el.width = Math.round(w * pr0); s.el.height = Math.round(h * pr0); }
+        s.tl.progress(s.p);
+
+        const a = s.st, ppu = (h * 0.72) / 3, half = w / 2 + 2.6 * ppu;
+        rig.position.set((a.x * half) / ppu, -0.22, 0);
+        rig.rotation.set(0.1, a.ry, a.rz);
+        ringTex.rotation = s.p * 4;
+        M.flash.emissiveIntensity = 0.4 + a.flash * 3;
+        rig.updateMatrixWorld(true);
+        stopCam.aspect = w / h;
+        stopCam.position.z = h / (2 * Math.tan((FOV * PI) / 360)) / ppu;
+        stopCam.updateProjectionMatrix();
+        stopCam.updateMatrixWorld();
+
+        // hero wale renderer ke kone me render, phir section ke canvas me copy
+        renderer.setScissorTest(true);
+        renderer.setViewport(0, 0, w, h);
+        renderer.setScissor(0, 0, w, h);
+        renderer.render(scene, stopCam);
+
+        const c = s.ctx, cw = s.el.width, ch = s.el.height;
+        c.clearRect(0, 0, cw, ch);
+        if (a.disc > 0) {
+          c.fillStyle = "#feb602";
+          c.beginPath(); c.arc(cw / 2, ch * 0.5, ch * 0.44 * a.disc, 0, PI * 2); c.fill();
+        }
+        c.drawImage(cvs, 0, cvs.height - ch, cw, ch, 0, 0, cw, ch);
+        if (a.flash > 0.01) {
+          V3.copy(LAMP); rig.localToWorld(V3).project(stopCam);
+          const fx = (V3.x * 0.5 + 0.5) * cw, fy = (-V3.y * 0.5 + 0.5) * ch, fr = ch * 0.42;
+          const g = c.createRadialGradient(fx, fy, 0, fx, fy, fr);
+          g.addColorStop(0, "rgba(255,255,255," + (0.95 * a.flash).toFixed(3) + ")");
+          g.addColorStop(0.25, "rgba(255,244,205," + (0.6 * a.flash).toFixed(3) + ")");
+          g.addColorStop(1, "rgba(255,235,170,0)");
+          c.fillStyle = g; c.fillRect(fx - fr, fy - fr, fr * 2, fr * 2);
+        }
+
+        // hero ke liye sab wapas
+        renderer.setScissorTest(false);
+        renderer.setViewport(0, 0, W, H);
+        rig.position.set(0, 0, 0);
+        rig.rotation.set(0, 0, 0);
+        M.flash.emissiveIntensity = 0.4;
+      }
+    }
+
     (function frame(now) {
       requestAnimationFrame(frame);
       try {
+        renderStops(now);
         const r = wrap.getBoundingClientRect();
         if (r.bottom < 0 || r.top > innerHeight) {
           cvs.style.visibility = "hidden";
