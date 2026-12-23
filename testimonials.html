@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta
+      name="description"
+      content="Say Cheese Photography & Videography - We capture your precious moments and turn them into beautiful memories that last forever."
+    />
+    <meta name="robots" content="index, follow" />
+
+    <title>Say Cheese | Photography & Videography</title>
+
+    <!-- Fast connections -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+
+    <!-- Google Font: Poppins -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Favicon -->
+    <link rel="icon" href="assets/images/favicon.png" type="image/png" />
+
+    <!-- Bootstrap + Icons (styles.css se PEHLE) -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Custom CSS (sirf ek baar) -->
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <!-- ==================== NAVBAR (site-nav--solid = shuru se white) ==================== -->
+    <header class="site-nav site-nav--solid" id="siteNav">
+      <div class="site-nav__inner">
+        <a
+          class="site-nav__brand"
+          href="home.html"
+          aria-label="Say Cheese Photography - Home"
+        >
+          <img
+            class="logo logo--light"
+            src="assets/images/logo-white.png"
+            alt="Say Cheese Photography"
+            width="600"
+            height="348"
+            decoding="async"
+            fetchpriority="high"
+          />
+          <img
+            class="logo logo--dark"
+            src="assets/images/logo-dark.png"
+            alt=""
+            aria-hidden="true"
+            width="600"
+            height="348"
+            decoding="async"
+          />
+        </a>
+
+        <button
+          class="site-nav__toggle"
+          id="navToggle"
+          type="button"
+          aria-label="Toggle navigation"
+          aria-expanded="false"
+          aria-controls="navMenu"
+        >
+          <span></span><span></span><span></span>
+        </button>
+
+        <nav class="site-nav__menu" id="navMenu" aria-label="Main navigation">
+          <ul class="site-nav__list">
+            <li><a class="site-nav__link" href="home.html">Home</a></li>
+            <li><a class="site-nav__link" href="about.html">About Us</a></li>
+
+            <li class="has-dropdown">
+              <a
+                class="site-nav__link site-nav__link--drop"
+                href="services.html"
+                aria-haspopup="true"
+                >Services</a
+              >
+              <button
+                class="site-nav__arrow"
+                type="button"
+                aria-expanded="false"
+                aria-label="Open services menu"
+              ></button>
+              <div class="site-nav__drop">
+                <ul>
+                  <li>
+                    <a href="services.html#wedding">Wedding Photography</a>
+                  </li>
+                  <li>
+                    <a href="services.html#events">Birthday &amp; Events</a>
+                  </li>
+                  <li>
+                    <a href="services.html#portrait">Portrait Photography</a>
+                  </li>
+                  <li>
+                    <a href="services.html#product">Product &amp; Commercial</a>
+                  </li>
+                  <li><a href="services.html#videography">Videography</a></li>
+                </ul>
+              </div>
+            </li>
+
+            <li>
+              <a class="site-nav__link" href="portfolio.html">Portfolio</a>
+            </li>
+            <li>
+              <a
+                class="site-nav__link is-active"
+                href="testimonials.html"
+                aria-current="page"
+                >Testimonials</a
+              >
+            </li>
+            <li>
+              <a class="site-nav__link" href="contact.html">Contact Us</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+<!-- ==================== TESTIMONIALS HERO ==================== -->
+<section class="tm-hero" aria-labelledby="reviewsTitle">
+  <picture>
+    <!-- Mobile par alag portrait crop (file na ho to ye <source> hata do) -->
+    <source
+      media="(max-width: 767.98px)"
+      srcset="assets/images/testimonial-hero.png"
+    />
+    <img
+      class="tm-hero__img"
+      src="assets/images/testimonial-hero.png"
+      alt="Happy couple, client of Say Cheese Photography"
+      width="2400"
+      height="1200"
+      decoding="async"
+      fetchpriority="high"
+    />
+  </picture>
+  <div class="tm-hero__overlay"></div>
+
+  <div class="container tm-hero__inner">
+    <h1 class="tm-hero__title" id="reviewsTitle"></h1>
+
+    <nav class="tm-hero__crumb" aria-label="Breadcrumb">
+      <a href="home.html">Home</a>
+      <i class="bi bi-chevron-right" aria-hidden="true"></i>
+      <span aria-current="page">Testimonials</span>
+    </nav>
+  </div>
+</section>
+
+<!-- ==================== TESTIMONIAL CARDS ==================== -->
+<section class="rvw-sec" id="client-reviews">
+  <div class="container">
+    <!-- Heading -->
+    <div class="rvw-head">
+      <span class="section-label">Client Reviews</span>
+      <h2 class="rvw-title">
+        Happy Clients, <span class="highlight">Beautiful Stories</span>
+      </h2>
+      <p class="rvw-text">
+        Every smile, every emotion and every memory tells a story. At
+        <strong>SAY CHEESE</strong>, we turn special moments into timeless
+        memories through creative photography and cinematic storytelling.
+      </p>
+    </div>
+
+    <!-- Masonry cards -->
+    <div class="rvw-grid">
+      <!-- 1 -->
+      <article class="rvw-card">
+        <span class="rvw-quote" aria-hidden="true"><i class="bi bi-quote"></i></span>
+        <div class="rvw-stars" role="img" aria-label="5 out of 5 stars">
+          <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+        </div>
+        <p class="rvw-review">David is a great photographer. His team shoot very nice and attractive photos.</p>
+        <a class="rvw-name" href="https://www.google.com/maps/contrib/113724112636342766275/reviews?hl=en-GB" target="_blank" rel="noopener">Sushila Verma</a>
+      </article>
+
+      <!-- 2 -->
+      <article class="rvw-card">
+        <span class="rvw-quote" aria-hidden="true"><i class="bi bi-quote"></i></span>
+        <div class="rvw-stars" role="img" aria-label="5 out of 5 stars">
+          <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+        </div>
+        <p class="rvw-review">They have good photography service delivering high-quality images that meets the expectations good team work</p>
+        <a class="rvw-name" href="https://www.google.com/maps/contrib/106636768288748923518/reviews?hl=en-GB" target="_blank" rel="noopener">Alex Wilson</a>
+      </article>
+
+      <!-- 3 -->
+      <article class="rvw-card">
+        <span class="rvw-quote" aria-hidden="true"><i class="bi bi-quote"></i></span>
+        <div class="rvw-stars" role="img" aria-label="5 out of 5 stars">
+          <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+        </div>
+        <p class="rvw-review">DG have good photography service quality of images meets the expectations good team work</p>
+        <a class="rvw-name" href="https://www.google.com/maps/contrib/115656271558428265525/reviews?hl=en-GB" target="_blank" rel="noopener">Neelam Gupta</a>
+      </article>
+
+      <!-- 4 (4 star) -->
+      <article class="rvw-card">
+        <span class="rvw-quote" aria-hidden="true"><i class="bi bi-quote"></i></span>
+        <div class="rvw-stars" role="img" aria-label="4 out of 5 stars">
+          <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i>
+        </div>
+        <p class="rvw-review">I am always very satisfied with their services! I used them for a long time already and will continue to do so.</p>
+        <a class="rvw-name" href="https://www.google.com/maps/contrib/102922068755258391777/reviews?hl=en-GB" target="_blank" rel="noopener">Swati Gaykar</a>
+      </article>
+
+      <!-- 5 -->
+      <article class="rvw-card">
+        <span class="rvw-quote" aria-hidden="true"><i class="bi bi-quote"></i></span>
+        <div class="rvw-stars" role="img" aria-label="5 out of 5 stars">
+          <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+        </div>
+        <p class="rvw-review">My photos were edited at a high level. I recommend to everyone!</p>
+        <a class="rvw-name" href="https://www.google.com/maps/contrib/104050467127052768326/reviews?hl=en-GB" target="_blank" rel="noopener">Vishal Vishwakarma</a>
+      </article>
+
+      <!-- 6 -->
+      <article class="rvw-card">
+        <span class="rvw-quote" aria-hidden="true"><i class="bi bi-quote"></i></span>
+        <div class="rvw-stars" role="img" aria-label="5 out of 5 stars">
+          <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+        </div>
+        <p class="rvw-review">Great work experience in my project. On time delivery to my project... thanks 👍</p>
+        <a class="rvw-name" href="https://www.google.com/maps/contrib/105760833539612412146/reviews?hl=en-GB" target="_blank" rel="noopener">Amit Kasare</a>
+      </article>
+
+      <!-- 7 -->
+      <article class="rvw-card">
+        <span class="rvw-quote" aria-hidden="true"><i class="bi bi-quote"></i></span>
+        <div class="rvw-stars" role="img" aria-label="5 out of 5 stars">
+          <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+        </div>
+        <p class="rvw-review">Best photography and videography, must visit at DG Click</p>
+        <a class="rvw-name" href="https://www.google.com/maps/contrib/117457943290838075900/reviews?hl=en-GB" target="_blank" rel="noopener">Maddy</a>
+      </article>
+
+      <!-- 8 -->
+      <article class="rvw-card">
+        <span class="rvw-quote" aria-hidden="true"><i class="bi bi-quote"></i></span>
+        <div class="rvw-stars" role="img" aria-label="5 out of 5 stars">
+          <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+        </div>
+        <p class="rvw-review">It’s very good work</p>
+        <a class="rvw-name" href="https://www.google.com/maps/contrib/107260209233388928237/reviews?hl=en-GB" target="_blank" rel="noopener">Rahanuddin Laskar</a>
+      </article>
+
+      <!-- 9 -->
+      <article class="rvw-card">
+        <span class="rvw-quote" aria-hidden="true"><i class="bi bi-quote"></i></span>
+        <div class="rvw-stars" role="img" aria-label="5 out of 5 stars">
+          <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+        </div>
+        <p class="rvw-review">Awesome pic and video</p>
+        <a class="rvw-name" href="https://www.google.com/maps/contrib/115536634414343567989/reviews?hl=en-GB" target="_blank" rel="noopener">Michael Coutinho</a>
+      </article>
+
+      <!-- 10 -->
+      <article class="rvw-card">
+        <span class="rvw-quote" aria-hidden="true"><i class="bi bi-quote"></i></span>
+        <div class="rvw-stars" role="img" aria-label="5 out of 5 stars">
+          <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+        </div>
+        <p class="rvw-review">Nice pic and video</p>
+        <span class="rvw-name">Sonam Rain</span>
+      </article>
+
+      <!-- 11 -->
+      <article class="rvw-card">
+        <span class="rvw-quote" aria-hidden="true"><i class="bi bi-quote"></i></span>
+        <div class="rvw-stars" role="img" aria-label="5 out of 5 stars">
+          <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+        </div>
+        <p class="rvw-review">Superb.</p>
+        <a class="rvw-name" href="https://www.google.com/maps/contrib/100173505575187324282/reviews?hl=en-IN" target="_blank" rel="noopener">Shubham Bajpai</a>
+      </article>
+
+      <!-- 12 -->
+      <article class="rvw-card">
+        <span class="rvw-quote" aria-hidden="true"><i class="bi bi-quote"></i></span>
+        <div class="rvw-stars" role="img" aria-label="5 out of 5 stars">
+          <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+        </div>
+        <p class="rvw-review">Awesome work... 👍👍👍</p>
+        <a class="rvw-name" href="https://www.google.com/maps/contrib/115751110592839694506/reviews?hl=en-IN" target="_blank" rel="noopener">Mausami Pai</a>
+      </article>
+
+      <!-- 13: sirf star -->
+      <article class="rvw-card rvw-card--star">
+        <span class="rvw-quote" aria-hidden="true"><i class="bi bi-quote"></i></span>
+        <div class="rvw-stars" role="img" aria-label="5 out of 5 stars">
+          <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+        </div>
+        <span class="rvw-name">Vijay Gupta</span>
+      </article>
+
+      <!-- 14: sirf star -->
+      <article class="rvw-card rvw-card--star">
+        <span class="rvw-quote" aria-hidden="true"><i class="bi bi-quote"></i></span>
+        <div class="rvw-stars" role="img" aria-label="5 out of 5 stars">
+          <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+        </div>
+        <span class="rvw-name">Vinita Vishwakarma</span>
+      </article>
+
+      <!-- 15: sirf star -->
+      <article class="rvw-card rvw-card--star">
+        <span class="rvw-quote" aria-hidden="true"><i class="bi bi-quote"></i></span>
+        <div class="rvw-stars" role="img" aria-label="5 out of 5 stars">
+          <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+        </div>
+        <span class="rvw-name">Kanhu Jena</span>
+      </article>
+
+      <!-- 16: sirf star -->
+      <article class="rvw-card rvw-card--star">
+        <span class="rvw-quote" aria-hidden="true"><i class="bi bi-quote"></i></span>
+        <div class="rvw-stars" role="img" aria-label="5 out of 5 stars">
+          <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+        </div>
+        <span class="rvw-name">Asma Supariwala</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+      <!-- ==================== MAIN FOOTER ==================== -->
+      <div class="footer-main">
+        <div class="footer-container">
+          <div class="footer-grid">
+            <!-- ================= BRAND ================= -->
+            <div class="footer-brand">
+              <a href="home.html" aria-label="Say Cheese home">
+                <img
+                  src="assets/images/logo-white-o.png"
+                  alt="Say Cheese Photography"
+                  width="800"
+                  height="480"
+                  loading="lazy"
+                />
+              </a>
+            </div>
+
+            <!-- ================= QUICK LINKS ================= -->
+            <nav class="footer-col" aria-label="Quick Links">
+              <h3 class="footer-title">Quick Links</h3>
+
+              <ul class="footer-links">
+                <li>
+                  <a href="home.html">Home</a>
+                </li>
+
+                <li>
+                  <a href="about.html">About Us</a>
+                </li>
+
+                <li>
+                  <a href="services.html">Services</a>
+                </li>
+
+                <li>
+                  <a href="portfolio.html">Portfolio</a>
+                </li>
+
+                <li>
+                  <a href="contact.html">Contact Us</a>
+                </li>
+              </ul>
+            </nav>
+
+            <!-- ================= GET IN TOUCH ================= -->
+            <div class="footer-col">
+              <h3 class="footer-title">Get in Touch</h3>
+
+              <ul class="footer-contact">
+                <li>
+                  <i class="bi bi-telephone-fill" aria-hidden="true"></i>
+
+                  <a href="tel:+917208726943"> +91 72087 26943 </a>
+                </li>
+
+                <li>
+                  <i class="bi bi-envelope-fill" aria-hidden="true"></i>
+
+                  <a href="mailto:hello@saycheese.in"> hello@saycheese.in </a>
+                </li>
+
+                <li>
+                  <i class="bi bi-geo-alt-fill" aria-hidden="true"></i>
+
+                  <span> Mumbai, Maharashtra </span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- ================= FOLLOW US ================= -->
+            <div class="footer-col footer-follow">
+              <h3 class="footer-title">Follow Us</h3>
+
+              <ul class="footer-social">
+                <li>
+                  <a
+                    href="#"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Instagram"
+                  >
+                    <i class="bi bi-instagram"></i>
+                  </a>
+                </li>
+
+                <li>
+                  <a
+                    href="#"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Facebook"
+                  >
+                    <i class="bi bi-facebook"></i>
+                  </a>
+                </li>
+
+                <li>
+                  <a
+                    href="#"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="YouTube"
+                  >
+                    <i class="bi bi-youtube"></i>
+                  </a>
+                </li>
+
+                <li>
+                  <a
+                    href="#"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="LinkedIn"
+                  >
+                    <i class="bi bi-linkedin"></i>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== BOTTOM BAR ==================== -->
+      <div class="footer-bottom">
+        <div class="footer-container footer-bottom-inner">
+          <p class="footer-copy">
+            &copy;
+            <span id="year">2025</span>
+            Say Cheese. All Rights Reserved.
+          </p>
+
+          <ul class="footer-tags">
+            <li>Photography</li>
+            <li>Videography</li>
+            <li>Memories Forever</li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Custom JS -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      defer
+    ></script>
+    <script src="js/script.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,1820 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta
+      name="description"
+      content="Say Cheese Photography & Videography - We capture your precious moments and turn them into beautiful memories that last forever."
+    />
+    <meta name="robots" content="index, follow" />
+
+    <title>Say Cheese | Photography & Videography</title>
+
+    <!-- Fast connections -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+
+    <!-- Google Font: Poppins -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Favicon -->
+    <link rel="icon" href="assets/images/favicon.png" type="image/png" />
+
+    <!-- Bootstrap + Icons (styles.css se PEHLE) -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <!-- Intro: har reload / naye user par chalta hai -->
+    <script>
+      (function () {
+        var d = document.documentElement;
+        try {
+          if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            d.classList.add("skip-intro");
+            return;
+          }
+        } catch (e) {}
+        d.classList.add("intro-lock");
+        setTimeout(function () {
+          d.classList.remove("intro-lock");
+        }, 15000);
+      })();
+    </script>
+    <noscript
+      ><style>
+        .intro {
+          display: none !important;
+        }
+      </style></noscript
+    >
+
+    <!-- Custom CSS (sirf ek baar) -->
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+
+  <body>
+    <!-- ==================== INTRO (CAMERA) ==================== -->
+    <div class="intro" id="intro" aria-hidden="true">
+      <div class="intro__stage">
+        <div class="intro__cam">
+          <svg class="intro__svg" viewBox="0 0 800 520" focusable="false">
+            <defs>
+              <linearGradient id="icBody" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#505053" />
+                <stop offset=".45" stop-color="#343437" />
+                <stop offset="1" stop-color="#1b1b1d" />
+              </linearGradient>
+              <linearGradient id="icGrip" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#1f1f21" />
+                <stop offset=".35" stop-color="#555558" />
+                <stop offset=".6" stop-color="#3a3a3d" />
+                <stop offset="1" stop-color="#1e1e20" />
+              </linearGradient>
+              <linearGradient id="icMetal" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#8d8d92" />
+                <stop offset=".25" stop-color="#dcdce0" />
+                <stop offset=".5" stop-color="#9a9a9f" />
+                <stop offset=".75" stop-color="#cfcfd4" />
+                <stop offset="1" stop-color="#7c7c81" />
+              </linearGradient>
+              <linearGradient id="icPrism" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#47474a" />
+                <stop offset="1" stop-color="#232325" />
+              </linearGradient>
+              <linearGradient id="icShine" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fff" stop-opacity=".24" />
+                <stop offset=".3" stop-color="#fff" stop-opacity="0" />
+              </linearGradient>
+              <linearGradient id="icYellow" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#ffd957" />
+                <stop offset="1" stop-color="#e09f00" />
+              </linearGradient>
+              <linearGradient id="icBarrel" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#3a3a3d" />
+                <stop offset=".5" stop-color="#1a1a1c" />
+                <stop offset="1" stop-color="#0f0f10" />
+              </linearGradient>
+              <linearGradient id="icBezel" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#6b6b70" />
+                <stop offset=".5" stop-color="#1b1b1d" />
+                <stop offset="1" stop-color="#4b4b50" />
+              </linearGradient>
+              <radialGradient id="icGlass" cx=".4" cy=".34" r=".85">
+                <stop offset="0" stop-color="#6f8f97" />
+                <stop offset=".5" stop-color="#2b3f4b" />
+                <stop offset="1" stop-color="#0a1016" />
+              </radialGradient>
+              <radialGradient id="icCoat" cx=".5" cy=".5" r=".5">
+                <stop offset=".78" stop-color="#7a2cff" stop-opacity="0" />
+                <stop offset=".94" stop-color="#7a2cff" stop-opacity=".1" />
+                <stop offset="1" stop-color="#ffb300" stop-opacity=".16" />
+              </radialGradient>
+              <linearGradient id="icBlade" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#3d454e" />
+                <stop offset="1" stop-color="#15191e" />
+              </linearGradient>
+              <radialGradient id="icLamp">
+                <stop offset="0" stop-color="#ffd957" />
+                <stop offset="1" stop-color="#a86f00" />
+              </radialGradient>
+              <radialGradient id="icShadow">
+                <stop offset="0" stop-color="#000" stop-opacity=".3" />
+                <stop offset="1" stop-color="#000" stop-opacity="0" />
+              </radialGradient>
+
+              <pattern
+                id="icLeather"
+                width="7"
+                height="7"
+                patternUnits="userSpaceOnUse"
+              >
+                <circle cx="2" cy="2" r=".9" fill="#fff" opacity=".07" />
+                <circle cx="5.5" cy="5.5" r=".7" fill="#000" opacity=".25" />
+              </pattern>
+              <pattern
+                id="icKnurl"
+                width="5"
+                height="10"
+                patternUnits="userSpaceOnUse"
+              >
+                <rect width="5" height="10" fill="#1b1b1d" />
+                <rect width="2" height="10" fill="#5a5a5f" />
+              </pattern>
+              <pattern
+                id="icGroove"
+                width="6"
+                height="6"
+                patternUnits="userSpaceOnUse"
+              >
+                <rect width="6" height="6" fill="#121213" />
+                <rect width="2" height="6" fill="#38383c" />
+              </pattern>
+
+              <clipPath id="icClip"><circle r="112" /></clipPath>
+              <path
+                id="icRing"
+                d="M -150 0 a150 150 0 1 1 300 0 a150 150 0 1 1 -300 0"
+              />
+            </defs>
+
+            <!-- ground shadow -->
+            <ellipse cx="400" cy="458" rx="310" ry="26" fill="url(#icShadow)" />
+
+            <!-- strap lugs -->
+            <rect x="98" y="148" width="18" height="38" rx="6" fill="#2a2a2c" />
+            <rect
+              x="662"
+              y="148"
+              width="18"
+              height="38"
+              rx="6"
+              fill="#2a2a2c"
+            />
+            <circle cx="107" cy="167" r="4" fill="#0e0e0f" />
+            <circle cx="671" cy="167" r="4" fill="#0e0e0f" />
+
+            <!-- viewfinder prism -->
+            <polygon
+              points="326,36 474,36 514,124 286,124"
+              fill="url(#icPrism)"
+            />
+            <polygon
+              points="326,36 474,36 514,124 286,124"
+              fill="url(#icShine)"
+            />
+            <rect
+              x="358"
+              y="26"
+              width="84"
+              height="12"
+              rx="4"
+              fill="url(#icMetal)"
+            />
+            <rect
+              x="364"
+              y="29"
+              width="72"
+              height="3"
+              rx="1.5"
+              fill="#fff"
+              opacity=".35"
+            />
+            <text
+              x="400"
+              y="92"
+              text-anchor="middle"
+              fill="#fff"
+              font-size="22"
+              font-weight="700"
+              letter-spacing="4.5"
+              font-family="Poppins, Arial, sans-serif"
+            >
+              SAY CHEESE
+            </text>
+
+            <!-- top plate -->
+            <rect
+              x="150"
+              y="116"
+              width="520"
+              height="14"
+              rx="6"
+              fill="url(#icMetal)"
+            />
+            <rect
+              x="150"
+              y="116"
+              width="520"
+              height="5"
+              rx="2.5"
+              fill="#fff"
+              opacity=".4"
+            />
+            <rect
+              x="150"
+              y="127"
+              width="520"
+              height="3"
+              fill="#000"
+              opacity=".35"
+            />
+
+            <!-- dials + shutter -->
+            <rect
+              x="526"
+              y="98"
+              width="62"
+              height="22"
+              rx="5"
+              fill="url(#icKnurl)"
+            />
+            <rect
+              x="522"
+              y="94"
+              width="70"
+              height="7"
+              rx="3.5"
+              fill="url(#icMetal)"
+            />
+            <rect
+              x="244"
+              y="100"
+              width="44"
+              height="18"
+              rx="5"
+              fill="url(#icKnurl)"
+            />
+            <ellipse cx="206" cy="112" rx="30" ry="9" fill="#18181a" />
+            <rect
+              x="186"
+              y="90"
+              width="40"
+              height="24"
+              rx="9"
+              fill="url(#icYellow)"
+            />
+            <rect
+              x="190"
+              y="93"
+              width="32"
+              height="5"
+              rx="2.5"
+              fill="#fff"
+              opacity=".5"
+            />
+
+            <!-- body -->
+            <rect
+              x="140"
+              y="125"
+              width="520"
+              height="285"
+              rx="36"
+              fill="url(#icBody)"
+            />
+            <rect
+              x="140"
+              y="125"
+              width="520"
+              height="285"
+              rx="36"
+              fill="url(#icLeather)"
+            />
+            <rect
+              x="140"
+              y="125"
+              width="520"
+              height="285"
+              rx="36"
+              fill="url(#icShine)"
+            />
+            <rect
+              x="141"
+              y="126"
+              width="518"
+              height="283"
+              rx="35"
+              fill="none"
+              stroke="#fff"
+              stroke-opacity=".1"
+            />
+            <rect
+              x="140"
+              y="396"
+              width="520"
+              height="14"
+              rx="7"
+              fill="#000"
+              opacity=".25"
+            />
+
+            <!-- grip -->
+            <rect
+              x="112"
+              y="125"
+              width="136"
+              height="268"
+              rx="46"
+              fill="url(#icGrip)"
+            />
+            <rect
+              x="112"
+              y="125"
+              width="136"
+              height="268"
+              rx="46"
+              fill="url(#icLeather)"
+            />
+            <rect
+              x="126"
+              y="152"
+              width="9"
+              height="200"
+              rx="4.5"
+              fill="#fff"
+              opacity=".08"
+            />
+            <rect
+              x="214"
+              y="170"
+              width="3"
+              height="170"
+              rx="1.5"
+              fill="#000"
+              opacity=".35"
+            />
+
+            <!-- AF lamp, mic, label -->
+            <circle cx="264" cy="152" r="8" fill="#0f0f10" />
+            <circle cx="264" cy="152" r="5.5" fill="url(#icLamp)" />
+            <g fill="#0c0c0d">
+              <circle cx="586" cy="360" r="2.2" />
+              <circle cx="596" cy="360" r="2.2" />
+              <circle cx="606" cy="360" r="2.2" />
+              <circle cx="616" cy="360" r="2.2" />
+              <circle cx="586" cy="370" r="2.2" />
+              <circle cx="596" cy="370" r="2.2" />
+              <circle cx="606" cy="370" r="2.2" />
+              <circle cx="616" cy="370" r="2.2" />
+            </g>
+            <text
+              x="604"
+              y="152"
+              fill="#fff"
+              font-size="14"
+              font-weight="600"
+              font-family="Poppins, Arial, sans-serif"
+            >
+              SC-1
+            </text>
+            <circle cx="588" cy="147" r="4.5" fill="#feb602" />
+
+            <!-- lens -->
+            <g transform="translate(440 285)">
+              <circle r="190" fill="#000" opacity=".28" />
+              <circle r="182" fill="url(#icMetal)" />
+              <circle r="179" fill="#0e0e0f" />
+
+              <circle r="175" fill="url(#icBarrel)" />
+              <circle r="175" fill="none" stroke="#505054" stroke-width="2" />
+              <circle
+                r="170"
+                fill="none"
+                stroke="#000"
+                stroke-opacity=".6"
+                stroke-width="1.5"
+              />
+              <circle
+                r="165"
+                fill="none"
+                stroke="url(#icGroove)"
+                stroke-width="9"
+              />
+
+              <circle r="127" fill="#0b0b0c" />
+              <text
+                font-size="17"
+                font-weight="700"
+                fill="#fff"
+                font-family="Poppins, Arial, sans-serif"
+                letter-spacing="2"
+              >
+                <textPath
+                  href="#icRing"
+                  startOffset="0"
+                  textLength="930"
+                  lengthAdjust="spacing"
+                  dy="6"
+                >
+                  MADE IN MUMBAI · SAY CHEESE LENS · 50mm 1:1.2 · ULTRA SHARP ·
+                  Ø77 ·
+                </textPath>
+              </text>
+
+              <circle
+                r="129"
+                fill="none"
+                stroke="url(#icBezel)"
+                stroke-width="6"
+              />
+              <circle
+                r="124"
+                fill="none"
+                stroke="#feb602"
+                stroke-width="2"
+                opacity=".9"
+              />
+              <circle r="119" fill="#050607" />
+
+              <!-- glass (clean, koi dot nahi) -->
+              <circle r="113" fill="#07090c" />
+              <circle r="112" fill="url(#icGlass)" />
+              <circle
+                r="104"
+                fill="none"
+                stroke="#000"
+                stroke-opacity=".45"
+                stroke-width="3"
+              />
+              <circle r="90" fill="none" stroke="#fff" stroke-opacity=".12" />
+              <circle r="68" fill="none" stroke="#fff" stroke-opacity=".07" />
+              <circle r="112" fill="url(#icCoat)" />
+              <path
+                d="M -82 -34 A 90 90 0 0 1 -20 -86"
+                fill="none"
+                stroke="#fff"
+                stroke-opacity=".28"
+                stroke-width="7"
+                stroke-linecap="round"
+              />
+              <path
+                d="M -86 40 A 98 98 0 0 0 -22 94"
+                fill="none"
+                stroke="#9fe8ff"
+                stroke-opacity=".16"
+                stroke-width="4"
+                stroke-linecap="round"
+              />
+
+              <!-- roshni + aperture blades -->
+              <g clip-path="url(#icClip)">
+                <circle class="ic-light" r="112" fill="#fffdf5" />
+                <g class="ic-blades">
+                  <g transform="rotate(0)">
+                    <polygon
+                      class="ic-blade"
+                      points="0,-130 112.6,-65 0,0"
+                      fill="url(#icBlade)"
+                      stroke="#0b0e11"
+                      stroke-width="1.5"
+                    />
+                  </g>
+                  <g transform="rotate(60)">
+                    <polygon
+                      class="ic-blade"
+                      points="0,-130 112.6,-65 0,0"
+                      fill="url(#icBlade)"
+                      stroke="#0b0e11"
+                      stroke-width="1.5"
+                    />
+                  </g>
+                  <g transform="rotate(120)">
+                    <polygon
+                      class="ic-blade"
+                      points="0,-130 112.6,-65 0,0"
+                      fill="url(#icBlade)"
+                      stroke="#0b0e11"
+                      stroke-width="1.5"
+                    />
+                  </g>
+                  <g transform="rotate(180)">
+                    <polygon
+                      class="ic-blade"
+                      points="0,-130 112.6,-65 0,0"
+                      fill="url(#icBlade)"
+                      stroke="#0b0e11"
+                      stroke-width="1.5"
+                    />
+                  </g>
+                  <g transform="rotate(240)">
+                    <polygon
+                      class="ic-blade"
+                      points="0,-130 112.6,-65 0,0"
+                      fill="url(#icBlade)"
+                      stroke="#0b0e11"
+                      stroke-width="1.5"
+                    />
+                  </g>
+                  <g transform="rotate(300)">
+                    <polygon
+                      class="ic-blade"
+                      points="0,-130 112.6,-65 0,0"
+                      fill="url(#icBlade)"
+                      stroke="#0b0e11"
+                      stroke-width="1.5"
+                    />
+                  </g>
+                </g>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Tagline: ek-ek word karke -->
+        <p class="intro__tag">
+          <span class="w" style="--i: 0">Behind</span>
+          <span class="w" style="--i: 1">every</span>
+          <span class="w w--accent" style="--i: 2">picture…</span>
+        </p>
+      </div>
+
+      <button class="intro__skip" id="introSkip" type="button">Skip</button>
+    </div>
+
+    <!-- ==================== NAVBAR ==================== -->
+    <header class="site-nav" id="siteNav">
+      <div class="site-nav__inner">
+        <a
+          class="site-nav__brand"
+          href="home.html"
+          aria-label="Say Cheese Photography - Home"
+        >
+          <!-- White + yellow: video ke upar (transparent navbar) -->
+          <img
+            class="logo logo--light"
+            src="assets/images/logo-white.png"
+            alt="Say Cheese Photography"
+            width="600"
+            height="348"
+            decoding="async"
+            fetchpriority="high"
+          />
+          <!-- Black + yellow: white navbar (scroll / menu open / mobile) -->
+          <img
+            class="logo logo--dark"
+            src="assets/images/logo-dark.png"
+            alt=""
+            aria-hidden="true"
+            width="600"
+            height="348"
+            decoding="async"
+          />
+        </a>
+
+        <button
+          class="site-nav__toggle"
+          id="navToggle"
+          type="button"
+          aria-label="Toggle navigation"
+          aria-expanded="false"
+          aria-controls="navMenu"
+        >
+          <span></span><span></span><span></span>
+        </button>
+
+        <nav class="site-nav__menu" id="navMenu" aria-label="Main navigation">
+          <ul class="site-nav__list">
+            <li>
+              <a
+                class="site-nav__link is-active"
+                href="home.html"
+                aria-current="page"
+                >Home</a
+              >
+            </li>
+            <li><a class="site-nav__link" href="about.html">About Us</a></li>
+
+            <li class="has-dropdown">
+              <!-- Services: link (services.html) -->
+              <a
+                class="site-nav__link site-nav__link--drop"
+                href="services.html"
+                aria-haspopup="true"
+                >Services</a
+              >
+
+              <!-- Mobile/tablet: yellow arrow button, isse submenu khulta hai (desktop par chhupa) -->
+              <button
+                class="site-nav__arrow"
+                type="button"
+                aria-expanded="false"
+                aria-label="Open services menu"
+              ></button>
+
+              <div class="site-nav__drop">
+                <ul>
+                  <li>
+                    <a href="wedding.html">Wedding Photography</a>
+                  </li>
+                  <li>
+                    <a href="services.html#events">Birthday &amp; Events</a>
+                  </li>
+                  <li>
+                    <a href="services.html#portrait">Portrait Photography</a>
+                  </li>
+                  <li>
+                    <a href="product-commercial.html"
+                      >Product &amp; Commercial</a
+                    >
+                  </li>
+                  <li><a href="services.html#videography">Videography</a></li>
+                </ul>
+              </div>
+            </li>
+
+            <li>
+              <a class="site-nav__link" href="portfolio.html">Portfolio</a>
+            </li>
+            <li>
+              <a class="site-nav__link" href="testimonials.html"
+                >Testimonials</a
+              >
+            </li>
+            <li>
+              <a class="site-nav__link" href="contact.html">Contact Us</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+<!-- ==================== CAMERA HERO ==================== -->
+<section class="sc-wrap" id="scHero">
+
+  <!-- HERO (normal scroll) -->
+  <div class="sc-hero">
+    <div class="container-fluid sc-grid">
+
+      <!-- LEFT -->
+      <div class="sc-copy">
+        <span class="sc-pill"><i></i>Mumbai · Photography &amp; Film Studio</span>
+        <h1 class="sc-title">Every Picture<br>Tells a <span class="sc-hl">Story.</span></h1>
+        <p class="sc-text">We capture your precious moments and turn them into beautiful memories that last forever – candid, cinematic and completely you.</p>
+
+        <div class="sc-actions">
+          <a href="portfolio.html" class="btn btn-primary">
+            Explore Our Work <i class="bi bi-arrow-right" aria-hidden="true"></i>
+          </a>
+          <a href="#reels" class="btn btn-outline">
+            <i class="bi bi-play" aria-hidden="true"></i> Watch Our Reels
+          </a>
+        </div>
+
+        <div class="sc-rate">
+          <div class="sc-avs" aria-hidden="true">
+            <span class="a1">RK</span><span class="a2">AJ</span><span class="a3">PS</span>
+          </div>
+          <div class="sc-rate__txt">
+            <div class="sc-stars" aria-label="5 star rating">★★★★★</div>
+            <p>Rated 4.9 by 300+ happy families</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT (camera yahan dikhta hai) -->
+      <div class="sc-box" id="scBox">
+        <div class="sc-disc"></div>
+
+        <figure class="sc-card sc-card--1" data-depth="1.2" data-rot="-6">
+          <img src="assets/images/wedding-hero.webp" alt="Wedding photography" width="600" height="800" loading="eager" decoding="sync">
+          <figcaption>Wedding</figcaption>
+        </figure>
+        <figure class="sc-card sc-card--2" data-depth="1.6" data-rot="7">
+          <img src="assets/images/birthday-hero.webp" alt="Baby shoot" width="600" height="800" loading="eager" decoding="sync">
+          <figcaption>Baby shoot</figcaption>
+        </figure>
+        <figure class="sc-card sc-card--3" data-depth="1" data-rot="-4">
+          <img src="assets/images/product-hero.webp" alt="Product photography" width="600" height="800" loading="eager" decoding="sync">
+          <figcaption>Product</figcaption>
+        </figure>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 3D camera layer (fixed) -->
+  <canvas class="sc-gl" id="scGL" aria-hidden="true"></canvas>
+
+  <!-- SHOT: white section, camera yahan zoom hota hai, phir fixed video -->
+  <div class="sc-shot" id="scShot">
+    <div class="sc-stage">
+      <div class="sc-hint" aria-hidden="true"><i></i>Scroll to take the shot</div>
+
+      <div class="sc-reveal">
+        <video class="sc-video" muted loop playsinline preload="metadata" poster="assets/images/hero-video-poster.webp">
+          <source src="assets/images/hero-video.MP4" type="video/mp4">
+        </video>
+        <div class="sc-reveal__shade"></div>
+        <div class="sc-reveal__text"><h2>Say Cheese</h2><p>Stories of Love &amp; Joy of Moments</p></div>
+      </div>
+    </div>
+  </div>
+
+</section>
+    <!-- ==================== ABOUT US ==================== -->
+    <section class="about-sec" id="about">
+      <div class="container">
+        <h2 class="about-main-title">
+          More Than Photography,<br class="d-none d-md-block" />
+          We Create <span class="highlight">Memories.</span>
+        </h2>
+
+        <div class="row g-4 g-lg-5 align-items-center">
+          <div class="col-lg-6">
+            <div class="about-content">
+              <h3 class="about-heading">About Us</h3>
+
+              <p class="about-text">
+                At <strong>SAY CHEESE</strong>, we believe every moment has a
+                story worth capturing. We are a creative photography,
+                videography and production house dedicated to turning real
+                moments and creative ideas into beautiful visual experiences.
+              </p>
+
+              <p class="about-text">
+                Whether it’s a wedding, a family celebration, a professional
+                photoshoot or a brand project, we bring creativity, passion and
+                attention to detail to every frame.
+              </p>
+
+              <a href="about.html" class="btn btn-primary">
+                Know More <i class="bi bi-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="about-img">
+              <img
+                src="assets/images/about1.png"
+                alt="Wedding couple moment captured by Say Cheese Photography"
+                width="720"
+                height="480"
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FILMS ==================== -->
+    <section class="film-sec" id="films">
+      <div class="container">
+        <h2 class="film-title">
+          Beautiful Weddings,<br />
+          <em>Breathtaking Films</em>
+        </h2>
+
+        <div
+          class="film-slider"
+          id="filmSlider"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Wedding films"
+        >
+          <!-- Arrows -->
+          <div class="film-nav">
+            <button
+              class="film-arrow film-prev"
+              type="button"
+              aria-label="Previous film"
+            >
+              <i class="bi bi-arrow-left" aria-hidden="true"></i>
+            </button>
+            <button
+              class="film-arrow film-next"
+              type="button"
+              aria-label="Next film"
+            >
+              <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <div class="film-viewport">
+            <ul class="film-track">
+              <li class="film-card">
+                <figure class="film-poster">
+                  <img
+                    src="assets/images/film-1.png"
+                    alt="Riya and Arjun wedding film"
+                    width="900"
+                    height="1350"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <figcaption class="film-label">
+                    <span class="film-label__top">A Say Cheese Film</span>
+                    <span class="film-label__name">Riya &amp; Arjun</span>
+                  </figcaption>
+                </figure>
+                <a class="btn btn-primary film-btn" href="portfolio.html#films">
+                  Watch Film
+                  <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </a>
+              </li>
+
+              <li class="film-card">
+                <figure class="film-poster">
+                  <img
+                    src="assets/images/film-3.png"
+                    alt="Sneha and Karan wedding film"
+                    width="900"
+                    height="1350"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <figcaption class="film-label">
+                    <span class="film-label__top">A Say Cheese Film</span>
+                    <span class="film-label__name">Sneha &amp; Karan</span>
+                  </figcaption>
+                </figure>
+                <a class="btn btn-primary film-btn" href="portfolio.html#films">
+                  Watch Film
+                  <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </a>
+              </li>
+
+              <li class="film-card">
+                <figure class="film-poster">
+                  <img
+                    src="assets/images/film-2.png"
+                    alt="Priya and Rohan wedding film"
+                    width="900"
+                    height="1350"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <figcaption class="film-label">
+                    <span class="film-label__top">A Say Cheese Film</span>
+                    <span class="film-label__name">Priya &amp; Rohan</span>
+                  </figcaption>
+                </figure>
+                <a class="btn btn-primary film-btn" href="portfolio.html#films">
+                  Watch Film
+                  <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </a>
+              </li>
+
+              <li class="film-card">
+                <figure class="film-poster">
+                  <img
+                    src="assets/images/films/film-4.webp"
+                    alt="Anjali and Vikram wedding film"
+                    width="900"
+                    height="1350"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <figcaption class="film-label">
+                    <span class="film-label__top">A Say Cheese Film</span>
+                    <span class="film-label__name">Anjali &amp; Vikram</span>
+                  </figcaption>
+                </figure>
+                <a class="btn btn-primary film-btn" href="portfolio.html#films">
+                  Watch Film
+                  <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </a>
+              </li>
+
+              <li class="film-card">
+                <figure class="film-poster">
+                  <img
+                    src="assets/images/films/film-5.webp"
+                    alt="Neha and Aditya wedding film"
+                    width="900"
+                    height="1350"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <figcaption class="film-label">
+                    <span class="film-label__top">A Say Cheese Film</span>
+                    <span class="film-label__name">Neha &amp; Aditya</span>
+                  </figcaption>
+                </figure>
+                <a class="btn btn-primary film-btn" href="portfolio.html#films">
+                  Watch Film
+                  <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </a>
+              </li>
+
+              <li class="film-card">
+                <figure class="film-poster">
+                  <img
+                    src="assets/images/films/film-6.webp"
+                    alt="Isha and Kabir wedding film"
+                    width="900"
+                    height="1350"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <figcaption class="film-label">
+                    <span class="film-label__top">A Say Cheese Film</span>
+                    <span class="film-label__name">Isha &amp; Kabir</span>
+                  </figcaption>
+                </figure>
+                <a class="btn btn-primary film-btn" href="portfolio.html#films">
+                  Watch Film
+                  <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FEATURED PORTFOLIO (IMAGE GALLERY) ==================== -->
+    <section class="pg" id="portfolio">
+      <div class="container">
+        <!-- Heading -->
+        <div class="fp-head">
+          <span class="section-label">Featured Portfolio</span>
+
+          <h2 class="fp-title">
+            Moments We’ve <span class="highlight">Captured.</span>
+          </h2>
+
+          <p class="fp-sub">
+            A collection of stories, emotions, creativity and unforgettable
+            frames.
+          </p>
+
+          <p class="fp-desc">
+            Explore some of our favourite work across weddings, portraits,
+            videography, events and production projects.
+          </p>
+        </div>
+
+        <div class="pg-grid">
+          <!-- Column 1 -->
+          <div class="pg-col">
+            <button type="button" class="pg-item">
+              <img
+                src="assets/images/gallery1.jpg"
+                alt="Portfolio photo 1"
+                width="1500"
+                height="2000"
+                loading="lazy"
+                decoding="async"
+              />
+            </button>
+            <button type="button" class="pg-item">
+              <img
+                src="assets/images/gallery2.jpg"
+                alt="Portfolio photo 2"
+                width="1800"
+                height="1200"
+                loading="lazy"
+                decoding="async"
+              />
+            </button>
+            <button type="button" class="pg-item">
+              <img
+                src="assets/images/gallery2.jpg"
+                alt="Portfolio photo 3"
+                width="1800"
+                height="1200"
+                loading="lazy"
+                decoding="async"
+              />
+            </button>
+          </div>
+
+          <!-- Column 2 -->
+          <div class="pg-col">
+            <button type="button" class="pg-item">
+              <img
+                src="assets/images/gallery2.jpg"
+                alt="Portfolio photo 4"
+                width="1800"
+                height="1200"
+                loading="lazy"
+                decoding="async"
+              />
+            </button>
+            <button type="button" class="pg-item">
+              <img
+                src="assets/images/gallery2.jpg"
+                alt="Portfolio photo 5"
+                width="1800"
+                height="1200"
+                loading="lazy"
+                decoding="async"
+              />
+            </button>
+            <button type="button" class="pg-item">
+              <img
+                src="assets/images/gallery6.jpg"
+                alt="Portfolio photo 6"
+                width="1200"
+                height="1800"
+                loading="lazy"
+                decoding="async"
+              />
+            </button>
+          </div>
+
+          <!-- Column 3 -->
+          <div class="pg-col">
+            <button type="button" class="pg-item">
+              <img
+                src="assets/images/gallery2.jpg"
+                alt="Portfolio photo 7"
+                width="1800"
+                height="1200"
+                loading="lazy"
+                decoding="async"
+              />
+            </button>
+            <button type="button" class="pg-item">
+              <img
+                src="assets/images/gallery1.jpg"
+                alt="Portfolio photo 8"
+                width="1500"
+                height="2000"
+                loading="lazy"
+                decoding="async"
+              />
+            </button>
+            <button type="button" class="pg-item">
+              <img
+                src="assets/images/gallery2.jpg"
+                alt="Portfolio photo 9"
+                width="1800"
+                height="1200"
+                loading="lazy"
+                decoding="async"
+              />
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Popup -->
+      <dialog class="pg-popup" aria-label="Photo viewer">
+        <img class="pg-full" alt="" />
+        <button type="button" class="pg-btn pg-close" aria-label="Close">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 5l14 14M19 5L5 19" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          class="pg-btn pg-prev"
+          aria-label="Previous photo"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15 4l-8 8 8 8" />
+          </svg>
+        </button>
+        <button type="button" class="pg-btn pg-next" aria-label="Next photo">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 4l8 8-8 8" />
+          </svg>
+        </button>
+      </dialog>
+    </section>
+    <!-- ==================== WHY CHOOSE US ==================== -->
+    <section class="wcu" id="why-choose-us">
+      <div class="container">
+        <div class="wcu-wrap">
+          <!-- Photos: hover (mouse) ya tap (touch) par dusri photo aage aati hai -->
+          <div
+            class="wcu-photos"
+            id="wcuPhotos"
+            role="button"
+            tabindex="0"
+            aria-label="Show next photo"
+          >
+            <figure class="wcu-photo wcu-photo--a">
+              <span class="wcu-photo__mat">
+                <img
+                  src="assets/images/why-1.png"
+                  alt="Wedding couple moment captured by Say Cheese Photography"
+                  width="1000"
+                  height="1300"
+                  loading="lazy"
+                  decoding="async"
+                  draggable="false"
+                />
+              </span>
+            </figure>
+
+            <figure class="wcu-photo wcu-photo--b">
+              <span class="wcu-photo__mat">
+                <img
+                  src="assets/images/why-2.png"
+                  alt="Happy couple portrait session by Say Cheese Photography"
+                  width="1000"
+                  height="1300"
+                  loading="lazy"
+                  decoding="async"
+                  draggable="false"
+                />
+              </span>
+            </figure>
+
+            <!-- Touch screens par "tap karo" ka chhota icon -->
+            <span class="wcu-swap" aria-hidden="true"
+              ><i class="bi bi-arrow-repeat"></i
+            ></span>
+          </div>
+
+          <!-- Content -->
+          <div class="wcu-content">
+            <h2 class="wcu-title">Why <span>Choose Us?</span></h2>
+
+            <ul class="wcu-list">
+              <li class="wcu-item">
+                <span class="wcu-icon"
+                  ><i class="bi bi-journal-richtext" aria-hidden="true"></i
+                ></span>
+                <div class="wcu-body">
+                  <h3>Creative Storytelling</h3>
+                  <p>
+                    We focus on capturing genuine emotions and meaningful
+                    stories through every frame.
+                  </p>
+                </div>
+              </li>
+
+              <li class="wcu-item">
+                <span class="wcu-icon"
+                  ><i class="bi bi-patch-check" aria-hidden="true"></i
+                ></span>
+                <div class="wcu-body">
+                  <h3>Professional Approach</h3>
+                  <p>
+                    We plan every project with care, creativity and attention to
+                    detail.
+                  </p>
+                </div>
+              </li>
+
+              <li class="wcu-item">
+                <span class="wcu-icon"
+                  ><i class="bi bi-collection" aria-hidden="true"></i
+                ></span>
+                <div class="wcu-body">
+                  <h3>Complete Creative Solutions</h3>
+                  <p>
+                    From photography and videography to production, we bring
+                    multiple creative services together.
+                  </p>
+                </div>
+              </li>
+
+              <li class="wcu-item">
+                <span class="wcu-icon"
+                  ><i class="bi bi-lightbulb" aria-hidden="true"></i
+                ></span>
+                <div class="wcu-body">
+                  <h3>From Concept to Completion</h3>
+                  <p>
+                    Our production house team helps take projects from the
+                    initial idea to final delivery.
+                  </p>
+                </div>
+              </li>
+
+              <li class="wcu-item">
+                <span class="wcu-icon"
+                  ><i class="bi bi-heart" aria-hidden="true"></i
+                ></span>
+                <div class="wcu-body">
+                  <h3>Memories That Last</h3>
+                  <p>
+                    We create visuals that you can revisit, share and cherish
+                    for years.
+                  </p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ==================== PRODUCTION HOUSE home HIGHLIGHT ==================== -->
+    <section class="ph" id="production-house">
+      <div class="container">
+        <div class="ph-wrap">
+          <!-- Text -->
+          <div class="ph-text">
+            <span class="section-label">Production House</span>
+
+            <h2 class="ph-title">
+              Ideas Into <span class="highlight">Visual Stories.</span>
+            </h2>
+
+            <p class="ph-lead">Have a creative idea? Let’s bring it to life.</p>
+
+            <p class="ph-desc">
+              Our production house team provides the core setup to take projects
+              from concept to final delivery. From advertisements and branded
+              content to digital series, corporate videos, events and films, we
+              help transform ideas into impactful visual productions.
+            </p>
+
+            <ul class="ph-chips">
+              <li>
+                <i class="bi bi-megaphone" aria-hidden="true"></i>
+                Advertisements
+              </li>
+              <li>
+                <i class="bi bi-stars" aria-hidden="true"></i> Branded Content
+              </li>
+              <li>
+                <i class="bi bi-collection-play" aria-hidden="true"></i> Digital
+                Series
+              </li>
+              <li>
+                <i class="bi bi-building" aria-hidden="true"></i> Corporate
+                Videos
+              </li>
+              <li>
+                <i class="bi bi-calendar-event" aria-hidden="true"></i> Events
+              </li>
+              <li><i class="bi bi-film" aria-hidden="true"></i> Films</li>
+            </ul>
+
+            <a href="portfolio.html#production" class="btn btn-primary ph-btn">
+              Explore Our Production Work <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+
+          <!-- Visual -->
+          <div class="ph-visual">
+            <div class="ph-frame">
+              <!-- <img
+                src="assets/images/production-house.webp"
+                alt="Production house team on a film shoot"
+                width="1200"
+                height="960"
+                loading="lazy"
+                decoding="async"
+              /> -->
+              <video
+                class="ph-video"
+                src="assets/images/production-house.mp4"
+                poster="assets/images/production-house.webp"
+                width="1000"
+                height="800"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                disablepictureinpicture
+                aria-label="Production house team on a film shoot"
+              ></video>
+              <span class="ph-rec"><i aria-hidden="true"></i>REC</span>
+            </div>
+
+            <div class="ph-badge">
+              <span class="ph-badge-icon"
+                ><i class="bi bi-film" aria-hidden="true"></i
+              ></span>
+              <span>From Concept to Final Delivery</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TESTIMONIALS PREVIEW ==================== -->
+    <section class="tm-sec" id="testimonials">
+      <div class="container">
+        <!-- Heading -->
+        <div class="tm-head">
+          <span class="section-label">Testimonials</span>
+          <h2 class="tm-title">
+            Stories That Make Us <span class="highlight">Smile.</span>
+          </h2>
+          <p class="tm-text">
+            Every project gives us an opportunity to create something
+            meaningful. Discover what our clients have to say about their
+            experience with
+            <strong>SAY CHEESE</strong>.
+          </p>
+        </div>
+
+        <!-- Slider -->
+        <div
+          class="tm-stage"
+          id="tmSlider"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Client testimonials"
+        >
+          <!-- Arrows -->
+          <div class="tm-nav">
+            <button
+              class="tm-arrow tm-prev"
+              type="button"
+              aria-label="Previous testimonial"
+            >
+              <i class="bi bi-chevron-left" aria-hidden="true"></i>
+            </button>
+            <button
+              class="tm-arrow tm-next"
+              type="button"
+              aria-label="Next testimonial"
+            >
+              <i class="bi bi-chevron-right" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <div class="tm-viewport">
+            <div class="tm-track">
+              <!-- Testimonial 1 -->
+              <div
+                class="tm-slide"
+                role="group"
+                aria-roledescription="slide"
+                aria-label="1 of 3"
+              >
+                <article class="tm-card">
+                  <div class="tm-top">
+                    <span class="tm-quote-icon" aria-hidden="true"
+                      ><i class="bi bi-quote"></i
+                    ></span>
+                    <div
+                      class="tm-hearts"
+                      role="img"
+                      aria-label="5 out of 5 rating"
+                    >
+                      <i class="bi bi-heart-fill"></i
+                      ><i class="bi bi-heart-fill"></i
+                      ><i class="bi bi-heart-fill"></i
+                      ><i class="bi bi-heart-fill"></i
+                      ><i class="bi bi-heart-fill"></i>
+                    </div>
+                  </div>
+                  <blockquote class="tm-quote">
+                    <p>
+                      Best photographers in town. I was impressed with the level
+                      of professionalism that was given. My pictures were
+                      amazing and the experience was incredible.
+                    </p>
+                  </blockquote>
+                  <div class="tm-author">
+                    <h3 class="tm-name">Keer Nikson</h3>
+                    <span class="tm-type">Happy Client</span>
+                  </div>
+                </article>
+
+                <figure class="tm-photo">
+                  <img
+                    src="assets/images/testimonial-1.png"
+                    alt="Happy bride, client of Say Cheese Photography"
+                    width="1200"
+                    height="1050"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span class="tm-badge" aria-hidden="true"
+                    ><i class="bi bi-camera-fill"></i
+                  ></span>
+                </figure>
+              </div>
+
+              <!-- Testimonial 2 -->
+              <div
+                class="tm-slide"
+                role="group"
+                aria-roledescription="slide"
+                aria-label="2 of 3"
+              >
+                <article class="tm-card">
+                  <div class="tm-top">
+                    <span class="tm-quote-icon" aria-hidden="true"
+                      ><i class="bi bi-quote"></i
+                    ></span>
+                    <div
+                      class="tm-hearts"
+                      role="img"
+                      aria-label="5 out of 5 rating"
+                    >
+                      <i class="bi bi-heart-fill"></i
+                      ><i class="bi bi-heart-fill"></i
+                      ><i class="bi bi-heart-fill"></i
+                      ><i class="bi bi-heart-fill"></i
+                      ><i class="bi bi-heart-fill"></i>
+                    </div>
+                  </div>
+                  <blockquote class="tm-quote">
+                    <p>
+                      Our pre-wedding shoot felt natural and so much fun. The
+                      team made us feel comfortable, and every frame was full of
+                      emotion. We received our photos on time and loved every
+                      single one.
+                    </p>
+                  </blockquote>
+                  <div class="tm-author">
+                    <h3 class="tm-name">Rohan Mehta</h3>
+                    <span class="tm-type">Pre-Wedding Client</span>
+                  </div>
+                </article>
+
+                <figure class="tm-photo">
+                  <img
+                    src="assets/images/testimonial-2.png"
+                    alt="Happy couple, client of Say Cheese Photography"
+                    width="1200"
+                    height="1050"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span class="tm-badge" aria-hidden="true"
+                    ><i class="bi bi-camera-fill"></i
+                  ></span>
+                </figure>
+              </div>
+
+              <!-- Testimonial 3 -->
+              <div
+                class="tm-slide"
+                role="group"
+                aria-roledescription="slide"
+                aria-label="3 of 3"
+              >
+                <article class="tm-card">
+                  <div class="tm-top">
+                    <span class="tm-quote-icon" aria-hidden="true"
+                      ><i class="bi bi-quote"></i
+                    ></span>
+                    <div
+                      class="tm-hearts"
+                      role="img"
+                      aria-label="5 out of 5 rating"
+                    >
+                      <i class="bi bi-heart-fill"></i
+                      ><i class="bi bi-heart-fill"></i
+                      ><i class="bi bi-heart-fill"></i
+                      ><i class="bi bi-heart-fill"></i
+                      ><i class="bi bi-heart-fill"></i>
+                    </div>
+                  </div>
+                  <blockquote class="tm-quote">
+                    <p>
+                      From the baby shoot to the final album, everything
+                      exceeded our expectations. They are patient, creative and
+                      truly passionate about their work. Highly recommended to
+                      every family!
+                    </p>
+                  </blockquote>
+                  <div class="tm-author">
+                    <h3 class="tm-name">Anjali Desai</h3>
+                    <span class="tm-type">Family Shoot Client</span>
+                  </div>
+                </article>
+
+                <figure class="tm-photo">
+                  <img
+                    src="assets/images/testimonial-3.png"
+                    alt="Happy family, client of Say Cheese Photography"
+                    width="1200"
+                    height="1050"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span class="tm-badge" aria-hidden="true"
+                    ><i class="bi bi-camera-fill"></i
+                  ></span>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Button -->
+        <div class="tm-cta">
+          <a href="testimonials.html" class="btn btn-primary">
+            Read Client Stories
+            <i class="bi bi-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CTA (PARALLAX) ==================== -->
+    <section class="cta-sec" id="book-a-memory">
+      <!-- eager + low priority: hero ke baad chupke se load, scroll tak ready -->
+      <img
+        class="cta-bg"
+        src="assets/images/cta1.png"
+        alt="Wedding couple in a field"
+        width="1920"
+        height="1080"
+        loading="eager"
+        fetchpriority="low"
+        decoding="async"
+      />
+
+      <div class="container">
+        <div class="cta-card">
+          <span class="cta-badge" aria-hidden="true">
+            <i class="bi bi-camera-fill"></i>
+          </span>
+
+          <span class="section-label">Let’s Create Together</span>
+
+          <h2 class="cta-title">
+            Your Story Deserves to Be Captured
+            <span class="highlight">Beautifully.</span>
+          </h2>
+
+          <p class="cta-text">
+            Planning a wedding, a special celebration, a professional photoshoot
+            or a creative production? Let’s make something memorable together.
+          </p>
+
+          <a href="contact.html" class="btn btn-primary">
+            Book a Memory <i class="bi bi-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FAQ ==================== -->
+    <section class="faq-sec" id="faq">
+      <div class="container">
+        <!-- Heading (center) -->
+        <div class="faq-head">
+          <span class="section-label">FAQ</span>
+          <h2 class="faq-title">
+            Questions? <span class="highlight">We Have Answers.</span>
+          </h2>
+          <p class="faq-text">
+            Everything you need to know before booking your shoot. Can’t find
+            what you are looking for? Reach out and we will be happy to help.
+          </p>
+        </div>
+
+        <!-- Questions: 2 column (3 + 3) -->
+        <div class="faq-grid">
+          <div class="faq-col">
+            <details class="faq-item" name="faq-main" open>
+              <summary>How early should I book my wedding shoot?</summary>
+              <p>
+                We recommend booking 2 to 3 months in advance for weddings. For
+                portraits, events and other shoots, 2 to 3 weeks is usually
+                enough. Popular dates fill up quickly, so the earlier the
+                better.
+              </p>
+            </details>
+
+            <details class="faq-item" name="faq-main">
+              <summary>Do you offer both photography and videography?</summary>
+              <p>
+                Yes. We are a photography, videography and production house, so
+                you can book photos, films or both together as one complete
+                package.
+              </p>
+            </details>
+
+            <details class="faq-item" name="faq-main">
+              <summary>
+                How long does it take to receive the final photos and videos?
+              </summary>
+              <p>
+                Edited photos are usually delivered within 2 to 3 weeks, and
+                films within 3 to 4 weeks, depending on the project. We always
+                share the timeline with you before the shoot.
+              </p>
+            </details>
+          </div>
+
+          <div class="faq-col">
+            <details class="faq-item" name="faq-main">
+              <summary>
+                Do you travel for destination weddings and shoots?
+              </summary>
+              <p>
+                Absolutely. We love travelling for stories. Share your location
+                and dates with us and we will plan everything, including travel
+                and stay.
+              </p>
+            </details>
+
+            <details class="faq-item" name="faq-main">
+              <summary>
+                Can you shoot ads, branded content and corporate videos?
+              </summary>
+              <p>
+                Yes. Our production house team takes projects from the first
+                idea to final delivery, including advertisements, branded
+                content, corporate videos, digital series and films.
+              </p>
+            </details>
+
+            <details class="faq-item" name="faq-main">
+              <summary>How do I book a shoot with Say Cheese?</summary>
+              <p>
+                Simply send us a message through the contact page or call us.
+                Tell us about your event, date and location, and we will get
+                back to you with the details and a quote.
+              </p>
+            </details>
+          </div>
+        </div>
+
+        <!-- Button -->
+        <div class="faq-action">
+          <a href="contact.html" class="btn btn-primary">
+            Ask Us Anything
+            <i class="bi bi-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+      <!-- ==================== MAIN FOOTER ==================== -->
+      <div class="footer-main">
+        <div class="footer-container">
+          <div class="footer-grid">
+            <!-- ================= BRAND ================= -->
+            <div class="footer-brand">
+              <a href="home.html" aria-label="Say Cheese home">
+                <img
+                  src="assets/images/logo-white-o.png"
+                  alt="Say Cheese Photography"
+                  width="800"
+                  height="480"
+                  loading="lazy"
+                />
+              </a>
+            </div>
+
+            <!-- ================= QUICK LINKS ================= -->
+            <nav class="footer-col" aria-label="Quick Links">
+              <h3 class="footer-title">Quick Links</h3>
+
+              <ul class="footer-links">
+                <li>
+                  <a href="home.html">Home</a>
+                </li>
+
+                <li>
+                  <a href="about.html">About Us</a>
+                </li>
+
+                <li>
+                  <a href="services.html">Services</a>
+                </li>
+
+                <li>
+                  <a href="portfolio.html">Portfolio</a>
+                </li>
+
+                <li>
+                  <a href="contact.html">Contact Us</a>
+                </li>
+              </ul>
+            </nav>
+
+            <!-- ================= GET IN TOUCH ================= -->
+            <div class="footer-col">
+              <h3 class="footer-title">Get in Touch</h3>
+
+              <ul class="footer-contact">
+                <li>
+                  <i class="bi bi-telephone-fill" aria-hidden="true"></i>
+
+                  <a href="tel:+917208726943"> +91 72087 26943 </a>
+                </li>
+
+                <li>
+                  <i class="bi bi-envelope-fill" aria-hidden="true"></i>
+
+                  <a href="mailto:hello@saycheese.in"> hello@saycheese.in </a>
+                </li>
+
+                <li>
+                  <i class="bi bi-geo-alt-fill" aria-hidden="true"></i>
+
+                  <span> Mumbai, Maharashtra </span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- ================= FOLLOW US ================= -->
+            <div class="footer-col footer-follow">
+              <h3 class="footer-title">Follow Us</h3>
+
+              <ul class="footer-social">
+                <li>
+                  <a
+                    href="#"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Instagram"
+                  >
+                    <i class="bi bi-instagram"></i>
+                  </a>
+                </li>
+
+                <li>
+                  <a
+                    href="#"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Facebook"
+                  >
+                    <i class="bi bi-facebook"></i>
+                  </a>
+                </li>
+
+                <li>
+                  <a
+                    href="#"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="YouTube"
+                  >
+                    <i class="bi bi-youtube"></i>
+                  </a>
+                </li>
+
+                <li>
+                  <a
+                    href="#"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="LinkedIn"
+                  >
+                    <i class="bi bi-linkedin"></i>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== BOTTOM BAR ==================== -->
+      <div class="footer-bottom">
+        <div class="footer-container footer-bottom-inner">
+          <p class="footer-copy">
+            &copy;
+            <span id="year">2025</span>
+            Say Cheese. All Rights Reserved.
+          </p>
+
+          <ul class="footer-tags">
+            <li>Photography</li>
+            <li>Videography</li>
+            <li>Memories Forever</li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Custom JS -->
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      defer
+    ></script>
+    <script src="js/script.js" defer></script>
+  </body>
+</html>

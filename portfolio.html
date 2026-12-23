@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta
+      name="description"
+      content="Say Cheese Photography & Videography - We capture your precious moments and turn them into beautiful memories that last forever."
+    />
+    <meta name="robots" content="index, follow" />
+
+    <title>Say Cheese | Photography & Videography</title>
+
+    <!-- Fast connections -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+
+    <!-- Google Font: Poppins -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Favicon -->
+    <link rel="icon" href="assets/images/favicon.png" type="image/png" />
+
+    <!-- Bootstrap + Icons (styles.css se PEHLE) -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Custom CSS (sirf ek baar) -->
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <!-- ==================== NAVBAR ==================== -->
+    <header class="site-nav" id="siteNav">
+      <div class="site-nav__inner">
+        <a
+          class="site-nav__brand"
+          href="home.html"
+          aria-label="Say Cheese Photography - Home"
+        >
+          <img
+            class="logo logo--light"
+            src="assets/images/logo-white.png"
+            alt="Say Cheese Photography"
+            width="600"
+            height="348"
+            decoding="async"
+            fetchpriority="high"
+          />
+          <img
+            class="logo logo--dark"
+            src="assets/images/logo-dark.png"
+            alt=""
+            aria-hidden="true"
+            width="600"
+            height="348"
+            decoding="async"
+          />
+        </a>
+
+        <button
+          class="site-nav__toggle"
+          id="navToggle"
+          type="button"
+          aria-label="Toggle navigation"
+          aria-expanded="false"
+          aria-controls="navMenu"
+        >
+          <span></span><span></span><span></span>
+        </button>
+
+        <nav class="site-nav__menu" id="navMenu" aria-label="Main navigation">
+          <ul class="site-nav__list">
+            <li><a class="site-nav__link" href="home.html">Home</a></li>
+            <li><a class="site-nav__link" href="about.html">About Us</a></li>
+
+            <li class="has-dropdown">
+              <a
+                class="site-nav__link site-nav__link--drop"
+                href="services.html"
+                aria-haspopup="true"
+                >Services</a
+              >
+              <button
+                class="site-nav__arrow"
+                type="button"
+                aria-expanded="false"
+                aria-label="Open services menu"
+              ></button>
+              <div class="site-nav__drop">
+                <ul>
+                  <li>
+                    <a href="services.html#wedding">Wedding Photography</a>
+                  </li>
+                  <li>
+                    <a href="services.html#events">Birthday &amp; Events</a>
+                  </li>
+                  <li>
+                    <a href="services.html#portrait">Portrait Photography</a>
+                  </li>
+                  <li>
+                    <a href="services.html#product">Product &amp; Commercial</a>
+                  </li>
+                  <li><a href="services.html#videography">Videography</a></li>
+                </ul>
+              </div>
+            </li>
+
+            <li>
+              <a
+                class="site-nav__link is-active"
+                href="portfolio.html"
+                aria-current="page"
+                >Portfolio</a
+              >
+            </li>
+            <li>
+              <a class="site-nav__link" href="testimonials.html"
+                >Testimonials</a
+              >
+            </li>
+            <li>
+              <a class="site-nav__link" href="contact.html">Contact Us</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ==================== PORTFOLIO HERO ==================== -->
+    <section class="pf-hero" aria-labelledby="portfolioTitle">
+      <picture>
+        <!-- Mobile par alag portrait crop (file na ho to ye <source> hata do) -->
+        <source
+          media="(max-width: 767.98px)"
+          srcset="assets/images/portfolio-hero-mobile.jpg"
+        />
+        <img
+          class="pf-hero__img"
+          src="assets/images/portfolio-hero.png"
+          alt="Say Cheese Photography portfolio wedding moment"
+          width="2400"
+          height="1200"
+          decoding="async"
+          fetchpriority="high"
+        />
+      </picture>
+      <div class="pf-hero__overlay"></div>
+
+      <div class="container pf-hero__inner">
+        <h1 class="pf-hero__title" id="portfolioTitle">Portfolio</h1>
+
+        <nav class="pf-hero__crumb" aria-label="Breadcrumb">
+          <a href="home.html">Home</a>
+          <i class="bi bi-chevron-right" aria-hidden="true"></i>
+          <span aria-current="page">Portfolio</span>
+        </nav>
+      </div>
+    </section>
+
+   <!-- ==================== PORTFOLIO GALLERY ==================== -->
+<section class="pf-sec" id="portfolio-gallery">
+  <div class="container">
+    <div class="pf-head">
+      <span class="section-label">Portfolio</span>
+      <h2 class="pf-title">
+        Every Picture Tells a <span class="highlight">Story.</span>
+      </h2>
+      <p class="pf-text">
+        A collection of beautiful moments, creative visions, and stories
+        captured through our lens. Explore the work of
+        <strong>SAY CHEESE</strong>, where every frame reflects passion,
+        creativity and attention to detail.
+      </p>
+    </div>
+
+    <!-- Categories: desktop = tabs, mobile = dropdown -->
+    <div class="pf-filter" id="pfFilter">
+      <button class="pf-select" id="pfSelect" type="button" aria-haspopup="true" aria-expanded="false">
+        <span id="pfSelectLabel">Weddings</span>
+        <i class="bi bi-chevron-down" aria-hidden="true"></i>
+      </button>
+
+      <div class="pf-tabs" role="tablist" aria-label="Portfolio categories">
+        <button class="pf-tab" type="button" role="tab" data-cat="weddings" aria-selected="true" aria-controls="pfPanel">Weddings</button>
+        <button class="pf-tab" type="button" role="tab" data-cat="portraits" aria-selected="false" aria-controls="pfPanel">Portraits &amp; Family</button>
+        <button class="pf-tab" type="button" role="tab" data-cat="videography" aria-selected="false" aria-controls="pfPanel">Videography</button>
+        <button class="pf-tab" type="button" role="tab" data-cat="production" aria-selected="false" aria-controls="pfPanel">Our Production House</button>
+        <button class="pf-tab" type="button" role="tab" data-cat="events" aria-selected="false" aria-controls="pfPanel">Events &amp; Special Projects</button>
+      </div>
+    </div>
+
+    <div id="pfPanel" role="tabpanel">
+      <div class="pf-grid" id="pfGrid"></div>
+
+      <p class="pf-empty" id="pfEmpty" hidden>New work is coming soon.</p>
+
+      <div class="pf-more-wrap">
+        <button class="btn btn-primary" id="pfMore" type="button" hidden>
+          Load More <i class="bi bi-arrow-right" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <noscript><p class="pf-empty">Please enable JavaScript to view our gallery.</p></noscript>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== LIGHTBOX ==================== -->
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo gallery" aria-hidden="true">
+  <button class="lb-close" type="button" aria-label="Close gallery">
+    <i class="bi bi-x-lg" aria-hidden="true"></i>
+  </button>
+
+  <button class="lb-outer lb-outer--prev" type="button" aria-label="Previous gallery">
+    <i class="bi bi-chevron-left" aria-hidden="true"></i>
+  </button>
+
+  <div class="lb-card">
+    <div class="lb-stage is-loading">
+      <img class="lb-img" alt="" decoding="async" />
+    </div>
+
+    <button class="lb-inner lb-inner--prev" type="button" aria-label="Previous photo">
+      <i class="bi bi-chevron-left" aria-hidden="true"></i>
+    </button>
+    <button class="lb-inner lb-inner--next" type="button" aria-label="Next photo">
+      <i class="bi bi-chevron-right" aria-hidden="true"></i>
+    </button>
+
+    <div class="lb-bars" aria-hidden="true"></div>
+    <span class="lb-count"></span>
+
+    <a class="lb-insta" href="#" target="_blank" rel="noopener" hidden>
+      <i class="bi bi-instagram" aria-hidden="true"></i>
+      <span class="lb-insta-text">View on Instagram</span>
+    </a>
+  </div>
+
+  <button class="lb-outer lb-outer--next" type="button" aria-label="Next gallery">
+    <i class="bi bi-chevron-right" aria-hidden="true"></i>
+  </button>
+</div>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+      <!-- ==================== MAIN FOOTER ==================== -->
+      <div class="footer-main">
+        <div class="footer-container">
+          <div class="footer-grid">
+            <!-- ================= BRAND ================= -->
+            <div class="footer-brand">
+              <a href="home.html" aria-label="Say Cheese home">
+                <img
+                  src="assets/images/logo-white-o.png"
+                  alt="Say Cheese Photography"
+                  width="800"
+                  height="480"
+                  loading="lazy"
+                />
+              </a>
+            </div>
+
+            <!-- ================= QUICK LINKS ================= -->
+            <nav class="footer-col" aria-label="Quick Links">
+              <h3 class="footer-title">Quick Links</h3>
+
+              <ul class="footer-links">
+                <li>
+                  <a href="home.html">Home</a>
+                </li>
+
+                <li>
+                  <a href="about.html">About Us</a>
+                </li>
+
+                <li>
+                  <a href="services.html">Services</a>
+                </li>
+
+                <li>
+                  <a href="portfolio.html">Portfolio</a>
+                </li>
+
+                <li>
+                  <a href="contact.html">Contact Us</a>
+                </li>
+              </ul>
+            </nav>
+
+            <!-- ================= GET IN TOUCH ================= -->
+            <div class="footer-col">
+              <h3 class="footer-title">Get in Touch</h3>
+
+              <ul class="footer-contact">
+                <li>
+                  <i class="bi bi-telephone-fill" aria-hidden="true"></i>
+
+                  <a href="tel:+917208726943"> +91 72087 26943 </a>
+                </li>
+
+                <li>
+                  <i class="bi bi-envelope-fill" aria-hidden="true"></i>
+
+                  <a href="mailto:hello@saycheese.in"> hello@saycheese.in </a>
+                </li>
+
+                <li>
+                  <i class="bi bi-geo-alt-fill" aria-hidden="true"></i>
+
+                  <span> Mumbai, Maharashtra </span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- ================= FOLLOW US ================= -->
+            <div class="footer-col footer-follow">
+              <h3 class="footer-title">Follow Us</h3>
+
+              <ul class="footer-social">
+                <li>
+                  <a
+                    href="#"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Instagram"
+                  >
+                    <i class="bi bi-instagram"></i>
+                  </a>
+                </li>
+
+                <li>
+                  <a
+                    href="#"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Facebook"
+                  >
+                    <i class="bi bi-facebook"></i>
+                  </a>
+                </li>
+
+                <li>
+                  <a
+                    href="#"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="YouTube"
+                  >
+                    <i class="bi bi-youtube"></i>
+                  </a>
+                </li>
+
+                <li>
+                  <a
+                    href="#"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="LinkedIn"
+                  >
+                    <i class="bi bi-linkedin"></i>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== BOTTOM BAR ==================== -->
+      <div class="footer-bottom">
+        <div class="footer-container footer-bottom-inner">
+          <p class="footer-copy">
+            &copy;
+            <span id="year">2025</span>
+            Say Cheese. All Rights Reserved.
+          </p>
+
+          <ul class="footer-tags">
+            <li>Photography</li>
+            <li>Videography</li>
+            <li>Memories Forever</li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Custom JS -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      defer
+    ></script>
+    <script src="js/script.js" defer></script>
+  </body>
+</html>

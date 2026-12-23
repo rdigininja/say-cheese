@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta
+      name="description"
+      content="Say Cheese Photography & Videography - We capture your precious moments and turn them into beautiful memories that last forever."
+    />
+    <meta name="robots" content="index, follow" />
+
+    <title>Say Cheese | Photography & Videography</title>
+
+    <!-- Fast connections -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+
+    <!-- Google Font: Poppins -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Favicon -->
+    <link rel="icon" href="assets/images/favicon.png" type="image/png" />
+
+    <!-- Bootstrap + Icons (styles.css se PEHLE) -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Custom CSS (sirf ek baar) -->
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <!-- ==================== NAVBAR ==================== -->
+    <header class="site-nav" id="siteNav">
+      <div class="site-nav__inner">
+        <a
+          class="site-nav__brand"
+          href="home.html"
+          aria-label="Say Cheese Photography - Home"
+        >
+          <img
+            class="logo logo--light"
+            src="assets/images/logo-white.png"
+            alt="Say Cheese Photography"
+            width="600"
+            height="348"
+            decoding="async"
+            fetchpriority="high"
+          />
+          <img
+            class="logo logo--dark"
+            src="assets/images/logo-dark.png"
+            alt=""
+            aria-hidden="true"
+            width="600"
+            height="348"
+            decoding="async"
+          />
+        </a>
+
+        <button
+          class="site-nav__toggle"
+          id="navToggle"
+          type="button"
+          aria-label="Toggle navigation"
+          aria-expanded="false"
+          aria-controls="navMenu"
+        >
+          <span></span><span></span><span></span>
+        </button>
+
+        <nav class="site-nav__menu" id="navMenu" aria-label="Main navigation">
+          <ul class="site-nav__list">
+            <li><a class="site-nav__link" href="home.html">Home</a></li>
+            <li>
+              <a
+                class="site-nav__link is-active"
+                href="about.html"
+                aria-current="page"
+                >About Us</a
+              >
+            </li>
+
+            <li class="has-dropdown">
+              <a
+                class="site-nav__link site-nav__link--drop"
+                href="services.html"
+                aria-haspopup="true"
+                >Services</a
+              >
+              <button
+                class="site-nav__arrow"
+                type="button"
+                aria-expanded="false"
+                aria-label="Open services menu"
+              ></button>
+              <div class="site-nav__drop">
+                <ul>
+                  <li>
+                    <a href="wedding.html">Wedding Photography</a>
+                  </li>
+                  <li>
+                    <a href="services.html#events">Birthday &amp; Events</a>
+                  </li>
+                  <li>
+                    <a href="services.html#portrait">Portrait Photography</a>
+                  </li>
+                  <li>
+                    <a href="product-commercial.html">Product &amp; Commercial</a>
+                  </li>
+                  <li><a href="services.html#videography">Videography</a></li>
+                </ul>
+              </div>
+            </li>
+
+            <li>
+              <a class="site-nav__link" href="portfolio.html">Portfolio</a>
+            </li>
+            <li>
+              <a class="site-nav__link" href="testimonials.html"
+                >Testimonials</a
+              >
+            </li>
+            <li>
+              <a class="site-nav__link" href="contact.html">Contact Us</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ==================== ABOUT BANNER ==================== -->
+    <section class="page-banner" aria-labelledby="aboutTitle">
+      <img
+        class="page-banner__img"
+        src="assets/images/about-hero.png"
+        alt="Say Cheese Photography wedding moment"
+        width="1920"
+        height="900"
+        decoding="async"
+        fetchpriority="high"
+      />
+      <div class="page-banner__overlay"></div>
+
+      <div class="container page-banner__inner">
+        <h1 class="page-banner__title" id="aboutTitle">About Us</h1>
+
+        <nav class="page-banner__crumb" aria-label="Breadcrumb">
+          <a href="home.html">Home</a>
+          <i class="bi bi-chevron-right" aria-hidden="true"></i>
+          <span aria-current="page">About Us</span>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ==================== WHO WE ARE ==================== -->
+    <section class="who-sec" id="who-we-are">
+      <div class="container">
+        <div class="who-wrap">
+          <!-- Photo -->
+          <div class="who-photo">
+            <div class="who-photo__plate" aria-hidden="true"></div>
+
+            <figure class="who-photo__frame">
+              <span class="who-photo__mat">
+                <img
+                  src="assets/images/about-who.png"
+                  alt="Say Cheese Photography team capturing a moment"
+                  width="1000"
+                  height="1250"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </span>
+            </figure>
+
+            <span class="who-photo__badge" aria-hidden="true">
+              <i class="bi bi-camera-fill"></i>
+            </span>
+          </div>
+
+          <!-- Content -->
+          <div class="who-content">
+            <h2 class="who-title">Who <span class="highlight">We Are</span></h2>
+
+            <p class="who-text">
+              <strong>SAY CHEESE</strong> is a creative photography, videography
+              and production house dedicated to capturing moments and creating
+              compelling visual stories.
+            </p>
+
+            <p class="who-text">
+              Whether it’s a wedding celebration, a family portrait, a
+              commercial photoshoot, a brand advertisement, or a complete film
+              production, we approach every project with creativity, attention
+              to detail, and a commitment to quality.
+            </p>
+
+            <p class="who-goal">
+              Our goal is to make every experience memorable and every frame
+              meaningful.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== WHAT WE DO ==================== -->
+    <section class="wwd" id="what-we-do">
+      <div class="container">
+        <!-- Heading -->
+        <div class="wwd-head">
+          <h2 class="wwd-title">What <span>We Do</span></h2>
+          <p class="wwd-sub">
+            We offer creative visual services across different categories:
+          </p>
+        </div>
+
+        <ul class="wwd-grid">
+          <!-- 1 -->
+          <li class="wwd-card">
+            <div class="wwd-top" aria-hidden="true">
+              <span class="wwd-icon"><i class="bi bi-heart"></i></span>
+            </div>
+            <h3>Personal &amp; Celebrations</h3>
+            <p>
+              Wedding, Pre-Wedding, Engagement, Birthday, Maternity, Baby, and
+              Family Photography.
+            </p>
+          </li>
+
+          <!-- 2 -->
+          <li class="wwd-card">
+            <div class="wwd-top" aria-hidden="true">
+              <span class="wwd-icon"><i class="bi bi-camera"></i></span>
+            </div>
+            <h3>Professional Photography</h3>
+            <p>
+              Portrait, Fashion, Product, Commercial, Corporate and Interior
+              Photography.
+            </p>
+          </li>
+
+          <!-- 3 -->
+          <li class="wwd-card">
+            <div class="wwd-top" aria-hidden="true">
+              <span class="wwd-icon"><i class="bi bi-camera-reels"></i></span>
+            </div>
+            <h3>Videography</h3>
+            <p>
+              Cinematic Films, Wedding Films, Drone Videography, Event Videos
+              and Social Media Reels.
+            </p>
+          </li>
+
+          <!-- 4 -->
+          <li class="wwd-card">
+            <div class="wwd-top" aria-hidden="true">
+              <span class="wwd-icon"><i class="bi bi-film"></i></span>
+            </div>
+            <h3>Production House</h3>
+            <p>
+              Advertisement Films, Branded Content, Corporate Videos, Digital
+              Series and Film Production.
+            </p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ==================== OUR PRODUCTION HOUSE (About) ==================== -->
+    <section class="aph-sec" id="production-house">
+      <div class="container">
+        <div class="aph-card">
+          <img
+            class="aph-card__img"
+            src="assets/images/about-production.png"
+            alt=""
+            width="2000"
+            height="1000"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="aph-card__veil"></div>
+
+          <div class="aph-card__content">
+            <span class="section-label">Our Production House</span>
+
+            <h2 class="aph-title">
+              From Concept to <span class="highlight">Final Delivery</span>
+            </h2>
+
+            <span class="aph-line" aria-hidden="true"></span>
+
+            <p class="aph-text">
+              Our production house team provides the core creative and technical
+              setup to take projects from concept to final delivery.
+            </p>
+
+            <p class="aph-text">
+              Whether you are looking for advertisements, branded content,
+              digital and vertical series, corporate videos, events or films, we
+              bring together the creative vision, production setup and execution
+              needed to bring your ideas to life.
+            </p>
+
+            <ul class="aph-tags">
+              <li>
+                <i class="bi bi-lightbulb" aria-hidden="true"></i> Creative
+                Vision
+              </li>
+              <li>
+                <i class="bi bi-camera-reels" aria-hidden="true"></i> Production
+                Setup
+              </li>
+              <li>
+                <i class="bi bi-check2-circle" aria-hidden="true"></i> Final
+                Delivery
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== OUR MISSION & VISION ==================== -->
+    <section class="mv-sec" id="mission-vision">
+      <div class="container">
+        <div class="mv-card">
+          <!-- Mission: content left, image right -->
+          <div class="mv-row">
+            <div class="mv-content">
+              <span class="section-label">What Drives Us</span>
+              <h2 class="mv-title">
+                Our <span class="highlight">Mission</span>
+              </h2>
+              <p class="mv-text">
+                To capture meaningful moments and transform creative ideas into
+                beautiful visual experiences through professional photography,
+                videography, and production.
+              </p>
+            </div>
+
+            <figure class="mv-media">
+              <img
+                src="assets/images/our-mission.png"
+                alt="Photographer capturing a meaningful moment"
+                width="1000"
+                height="1000"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+          </div>
+
+          <!-- Vision: image left, content right -->
+          <div class="mv-row">
+            <figure class="mv-media">
+              <img
+                src="assets/images/our-vision.png"
+                alt="Creative team planning a visual story"
+                width="1000"
+                height="1000"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+
+            <div class="mv-content">
+              <span class="section-label">Where We Are Going</span>
+              <h2 class="mv-title">
+                Our <span class="highlight">Vision</span>
+              </h2>
+              <p class="mv-text">
+                To become a trusted creative partner for individuals, brands,
+                and businesses by delivering memorable visual stories and
+                meaningful creative experiences.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CTA (ABOUT PAGE) ==================== -->
+    <section class="gt-sec" id="get-in-touch">
+      <div class="container">
+        <div class="gt-wrap">
+          <!-- Left: long image -->
+          <figure class="gt-media">
+            <img
+              src="assets/images/about-cta.png"
+              alt="Smiling bride, captured by Say Cheese Photography"
+              width="1000"
+              height="1300"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+
+          <!-- Right: bordered card -->
+          <div class="gt-panel">
+            <div class="gt-card">
+              <span class="section-label">Let’s Work Together</span>
+
+              <h2 class="gt-title">
+                Let’s Create Something
+                <span class="highlight">Unforgettable!</span>
+              </h2>
+
+              <p class="gt-text">
+                Every picture has a story. Every project has a vision. Let’s
+                bring yours to life with <strong>SAY CHEESE</strong>.
+              </p>
+
+              <a href="contact.html" class="btn btn-primary">
+                Book a Memory
+                <i class="bi bi-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+      <!-- ==================== MAIN FOOTER ==================== -->
+      <div class="footer-main">
+        <div class="footer-container">
+          <div class="footer-grid">
+            <!-- ================= BRAND ================= -->
+            <div class="footer-brand">
+              <a href="home.html" aria-label="Say Cheese home">
+                <img
+                  src="assets/images/logo-white-o.png"
+                  alt="Say Cheese Photography"
+                  width="800"
+                  height="480"
+                  loading="lazy"
+                />
+              </a>
+            </div>
+
+            <!-- ================= QUICK LINKS ================= -->
+            <nav class="footer-col" aria-label="Quick Links">
+              <h3 class="footer-title">Quick Links</h3>
+
+              <ul class="footer-links">
+                <li>
+                  <a href="home.html">Home</a>
+                </li>
+
+                <li>
+                  <a href="about.html">About Us</a>
+                </li>
+
+                <li>
+                  <a href="services.html">Services</a>
+                </li>
+
+                <li>
+                  <a href="portfolio.html">Portfolio</a>
+                </li>
+
+                <li>
+                  <a href="contact.html">Contact Us</a>
+                </li>
+              </ul>
+            </nav>
+
+            <!-- ================= GET IN TOUCH ================= -->
+            <div class="footer-col">
+              <h3 class="footer-title">Get in Touch</h3>
+
+              <ul class="footer-contact">
+                <li>
+                  <i class="bi bi-telephone-fill" aria-hidden="true"></i>
+
+                  <a href="tel:+917208726943"> +91 72087 26943 </a>
+                </li>
+
+                <li>
+                  <i class="bi bi-envelope-fill" aria-hidden="true"></i>
+
+                  <a href="mailto:hello@saycheese.in"> hello@saycheese.in </a>
+                </li>
+
+                <li>
+                  <i class="bi bi-geo-alt-fill" aria-hidden="true"></i>
+
+                  <span> Mumbai, Maharashtra </span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- ================= FOLLOW US ================= -->
+            <div class="footer-col footer-follow">
+              <h3 class="footer-title">Follow Us</h3>
+
+              <ul class="footer-social">
+                <li>
+                  <a
+                    href="#"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Instagram"
+                  >
+                    <i class="bi bi-instagram"></i>
+                  </a>
+                </li>
+
+                <li>
+                  <a
+                    href="#"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Facebook"
+                  >
+                    <i class="bi bi-facebook"></i>
+                  </a>
+                </li>
+
+                <li>
+                  <a
+                    href="#"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="YouTube"
+                  >
+                    <i class="bi bi-youtube"></i>
+                  </a>
+                </li>
+
+                <li>
+                  <a
+                    href="#"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="LinkedIn"
+                  >
+                    <i class="bi bi-linkedin"></i>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== BOTTOM BAR ==================== -->
+      <div class="footer-bottom">
+        <div class="footer-container footer-bottom-inner">
+          <p class="footer-copy">
+            &copy;
+            <span id="year">2025</span>
+            Say Cheese. All Rights Reserved.
+          </p>
+
+          <ul class="footer-tags">
+            <li>Photography</li>
+            <li>Videography</li>
+            <li>Memories Forever</li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Custom JS -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      defer
+    ></script>
+    <script src="js/script.js" defer></script>
+  </body>
+</html>

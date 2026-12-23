@@ -1,0 +1,3075 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta
+      name="description"
+      content="Say Cheese Photography & Videography - We capture your precious moments and turn them into beautiful memories that last forever."
+    />
+    <meta name="robots" content="index, follow" />
+
+    <title>Say Cheese | Photography & Videography</title>
+
+    <!-- Fast connections -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+
+    <!-- Google Font: Poppins -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Favicon -->
+    <link rel="icon" href="assets/images/favicon.png" type="image/png" />
+
+    <!-- Bootstrap + Icons (styles.css se PEHLE) -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Custom CSS (sirf ek baar) -->
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+
+  <body>
+    <!-- ==================== NAVBAR ==================== -->
+    <header class="site-nav" id="siteNav">
+      <div class="site-nav__inner">
+        <a
+          class="site-nav__brand"
+          href="home.html"
+          aria-label="Say Cheese Photography - Home"
+        >
+          <!-- White + yellow: video ke upar (transparent navbar) -->
+          <img
+            class="logo logo--light"
+            src="assets/images/logo-white.png"
+            alt="Say Cheese Photography"
+            width="600"
+            height="348"
+            decoding="async"
+            fetchpriority="high"
+          />
+          <!-- Black + yellow: white navbar (scroll / menu open / mobile) -->
+          <img
+            class="logo logo--dark"
+            src="assets/images/logo-dark.png"
+            alt=""
+            aria-hidden="true"
+            width="600"
+            height="348"
+            decoding="async"
+          />
+        </a>
+
+        <button
+          class="site-nav__toggle"
+          id="navToggle"
+          type="button"
+          aria-label="Toggle navigation"
+          aria-expanded="false"
+          aria-controls="navMenu"
+        >
+          <span></span><span></span><span></span>
+        </button>
+
+        <nav class="site-nav__menu" id="navMenu" aria-label="Main navigation">
+          <ul class="site-nav__list">
+            <li>
+              <a class="site-nav__link" href="home.html" aria-current="page"
+                >Home</a
+              >
+            </li>
+            <li><a class="site-nav__link" href="about.html">About Us</a></li>
+
+            <li class="has-dropdown">
+              <!-- Services: link (services.html) -->
+              <a
+                class="site-nav__link site-nav__link--drop is-active"
+                href="services.html"
+                aria-haspopup="true"
+                >Services</a
+              >
+
+              <!-- Mobile/tablet: yellow arrow button, isse submenu khulta hai (desktop par chhupa) -->
+              <button
+                class="site-nav__arrow is-active"
+                type="button"
+                aria-expanded="false"
+                aria-label="Open services menu"
+              ></button>
+
+              <div class="site-nav__drop">
+                <ul>
+                  <li>
+                    <a href="wedding.html">Wedding Photography</a>
+                  </li>
+                  <li>
+                    <a href="services.html#events">Birthday &amp; Events</a>
+                  </li>
+                  <li>
+                    <a href="services.html#portrait">Portrait Photography</a>
+                  </li>
+                  <li>
+                    <a href="product-commercial.html"
+                      >Product &amp; Commercial</a
+                    >
+                  </li>
+                  <li><a href="services.html#videography">Videography</a></li>
+                </ul>
+              </div>
+            </li>
+
+            <li>
+              <a class="site-nav__link" href="portfolio.html">Portfolio</a>
+            </li>
+            <li>
+              <a class="site-nav__link" href="testimonials.html"
+                >Testimonials</a
+              >
+            </li>
+            <li>
+              <a class="site-nav__link" href="contact.html">Contact Us</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ==================== PRODUCT & COMMERCIAL HERO ==================== -->
+<section class="product-hero">
+  <picture class="product-hero__bg">
+    <source
+      media="(max-width: 991.98px)"
+      srcset="assets/images/hero-banner-mob.png"
+    />
+    <img
+      src="assets/images/hero-banner1.png"
+      alt="Professional product and commercial photography by Say Cheese"
+      width="1920"
+      height="900"
+      fetchpriority="high"
+    />
+  </picture>
+  <div class="product-hero__overlay"></div>
+
+  <div class="container-fluid product-hero__container">
+    <div class="product-hero__content">
+      <h1 class="product-hero__title">
+        <span class="product-hero__line">Product &amp; Commercial</span>
+        <span class="product-hero__line">Photography</span>
+        <span class="product-hero__line product-hero__highlight">Services</span>
+      </h1>
+
+      <p class="product-hero__text">
+        Every product has a story to tell. We create professional photography
+        that highlights your product's details and identity.
+      </p>
+
+      <p class="product-hero__tagline">
+        Your Product. Your Brand. Your Vision. Our Lens.
+      </p>
+
+      <div class="product-hero__buttons">
+        <a href="contact.html" class="btn btn-primary product-hero__btn">
+          Book Your Photoshoot
+          <i class="bi bi-arrow-right" aria-hidden="true"></i>
+        </a>
+        <a
+          href="contact.html"
+          class="btn product-hero__btn product-hero__btn--outline"
+        >
+          Contact Us
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+    <!-- ==================== PRODUCT PHOTOGRAPHY INTRO ==================== -->
+    <section class="pp-sec" id="product-photography">
+      <div class="container">
+        <div class="pp-card">
+          <!-- Left: heading + text + services -->
+          <div class="pp-copy">
+            <span class="section-label pp-label" data-reveal
+              >Product Photography</span
+            >
+
+            <h2 class="pp-title" data-reveal>
+              Professional Product Photography That Builds
+              <span class="highlight">Brand Value</span>
+            </h2>
+
+            <p class="pp-text" data-reveal>
+              High-quality product photographs highlight your product's
+              features, communicate quality and create a strong first impression
+              for e&#8209;commerce, jewellery, fashion, cosmetics and food
+              brands.
+            </p>
+
+            <h3 class="pp-list-title" data-reveal>Our services include:</h3>
+
+            <ul class="pp-list">
+              <li class="pp-item" data-reveal>
+                <span class="pp-icon"
+                  ><i class="bi bi-bag-check" aria-hidden="true"></i
+                ></span>
+                <span class="pp-name"
+                  >E&#8209;commerce Product Photography</span
+                >
+              </li>
+              <li class="pp-item" data-reveal>
+                <span class="pp-icon"
+                  ><i class="bi bi-gem" aria-hidden="true"></i
+                ></span>
+                <span class="pp-name">Jewelry Product Photography</span>
+              </li>
+              <li class="pp-item" data-reveal>
+                <span class="pp-icon"
+                  ><i class="bi bi-handbag" aria-hidden="true"></i
+                ></span>
+                <span class="pp-name">Fashion &amp; Clothing Photography</span>
+              </li>
+              <li class="pp-item" data-reveal>
+                <span class="pp-icon"
+                  ><i class="bi bi-palette" aria-hidden="true"></i
+                ></span>
+                <span class="pp-name">Cosmetic Product Photography</span>
+              </li>
+              <li class="pp-item" data-reveal>
+                <span class="pp-icon"
+                  ><i class="bi bi-cup-hot" aria-hidden="true"></i
+                ></span>
+                <span class="pp-name">Food &amp; Beverage Photography</span>
+              </li>
+              <li class="pp-item" data-reveal>
+                <span class="pp-icon"
+                  ><i class="bi bi-journal-richtext" aria-hidden="true"></i
+                ></span>
+                <span class="pp-name">Catalogue Photography</span>
+              </li>
+              <li class="pp-item" data-reveal>
+                <span class="pp-icon"
+                  ><i class="bi bi-megaphone" aria-hidden="true"></i
+                ></span>
+                <span class="pp-name"
+                  >Advertising &amp; Promotional Photography</span
+                >
+              </li>
+              <li class="pp-item" data-reveal>
+                <span class="pp-icon"
+                  ><i class="bi bi-box-seam" aria-hidden="true"></i
+                ></span>
+                <span class="pp-name">Packaging Photography</span>
+              </li>
+              <li class="pp-item" data-reveal>
+                <span class="pp-icon"
+                  ><i class="bi bi-stars" aria-hidden="true"></i
+                ></span>
+                <span class="pp-name">Brand Photography</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Right: leaf shape image + peeche peela shape + badge -->
+          <div class="pp-media" data-reveal="right">
+            <div class="pp-shape">
+              <figure class="pp-img">
+                <img
+                  src="assets/images/product-photography.webp"
+                  alt="Professional product photography by Say Cheese"
+                  width="1200"
+                  height="1440"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+
+              <div class="pp-badge" aria-hidden="true">
+                <svg viewBox="0 0 120 120" focusable="false">
+                  <defs>
+                    <path
+                      id="ppCircle"
+                      d="M 60,60 m -48,0 a 48,48 0 1,1 96,0 a 48,48 0 1,1 -96,0"
+                    />
+                  </defs>
+                  <text>
+                    <textPath
+                      href="#ppCircle"
+                      textLength="296"
+                      lengthAdjust="spacing"
+                    >
+                      SAY CHEESE • PRODUCT PHOTOGRAPHY •
+                    </textPath>
+                  </text>
+                </svg>
+                <i class="bi bi-camera"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PRODUCT & COMMERCIAL SERVICES ==================== -->
+    <section class="ps-sec" id="product-services">
+      <div class="container">
+        <div class="ps-head">
+          <h2 class="ps-title">
+            Our Product &amp; Commercial Photography
+            <span class="highlight">Services</span>
+          </h2>
+        </div>
+
+        <!-- ===== Service 1 ===== -->
+        <article class="ps-block" id="ecommerce">
+          <div class="ps-content">
+            <span class="section-label">Service 1</span>
+            <h3 class="ps-name">E-commerce Product Photography</h3>
+            <p class="ps-text">
+              Present your products professionally with clear and attractive
+              e-commerce product photography. We focus on capturing product
+              details, colours, and designs to improve your online product
+              presentation.
+            </p>
+
+            <p class="ps-inc"><span>Our photography includes</span></p>
+            <ul
+              class="ps-tabs"
+              role="tablist"
+              aria-label="E-commerce photography types"
+            >
+              <li>
+                <button
+                  class="ps-tab"
+                  type="button"
+                  role="tab"
+                  aria-selected="true"
+                >
+                  <span class="ps-tab__ico" aria-hidden="true"
+                    ><i class="bi bi-square"></i
+                  ></span>
+                  <span class="ps-tab__body">
+                    <small>01</small>
+                    <b>White Background Product Photography</b>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button
+                  class="ps-tab"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  <span class="ps-tab__ico" aria-hidden="true"
+                    ><i class="bi bi-arrows-angle-expand"></i
+                  ></span>
+                  <span class="ps-tab__body">
+                    <small>02</small>
+                    <b>Multiple Product Angles</b>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button
+                  class="ps-tab"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  <span class="ps-tab__ico" aria-hidden="true"
+                    ><i class="bi bi-zoom-in"></i
+                  ></span>
+                  <span class="ps-tab__body">
+                    <small>03</small>
+                    <b>Close-up Product Details</b>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button
+                  class="ps-tab"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  <span class="ps-tab__ico" aria-hidden="true"
+                    ><i class="bi bi-box-seam"></i
+                  ></span>
+                  <span class="ps-tab__body">
+                    <small>04</small>
+                    <b>Packaging Photographs</b>
+                  </span>
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <div class="ps-media">
+            <div class="ps-frame">
+              <div class="ps-view">
+                <figure class="ps-slide is-active">
+                  <img
+                    src="assets/images/ecommerce1.webp"
+                    alt="Product on a white background"
+                    width="1000"
+                    height="1000"
+                    decoding="async"
+                  />
+                </figure>
+                <figure class="ps-slide">
+                  <img
+                    src="assets/images/ecom-angles.webp"
+                    alt="Product shown from multiple angles"
+                    width="1000"
+                    height="1000"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+                <figure class="ps-slide">
+                  <img
+                    src="assets/images/ecom-closeup.webp"
+                    alt="Close-up product detail"
+                    width="1000"
+                    height="1000"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+                <figure class="ps-slide">
+                  <img
+                    src="assets/images/ecom-packaging.webp"
+                    alt="Product packaging photograph"
+                    width="1000"
+                    height="1000"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+              </div>
+
+              <span class="ps-corner ps-corner--tl" aria-hidden="true"></span>
+              <span class="ps-corner ps-corner--br" aria-hidden="true"></span>
+
+              <button
+                class="ps-arrow ps-arrow--prev"
+                type="button"
+                aria-label="Previous image"
+              >
+                <i class="bi bi-chevron-left" aria-hidden="true"></i>
+              </button>
+              <button
+                class="ps-arrow ps-arrow--next"
+                type="button"
+                aria-label="Next image"
+              >
+                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+    <!-- ==================== SERVICE 2: JEWELRY (alag section, cream bg) ==================== -->
+    <section class="ps-sec ps-sec--jewelry" id="jewelry-services">
+      <div class="container">
+        <article class="ps-block ps-block--reverse" id="jewelry">
+          <div class="ps-content">
+            <span class="section-label">Service 2</span>
+            <h3 class="ps-name">Jewelry Product Photography</h3>
+            <p class="ps-text">
+              Showcase the beauty and craftsmanship of jewellery through
+              detailed photography. We capture rings, necklaces, earrings,
+              bracelets, and other jewellery designs with attention to lighting,
+              reflections, and composition.
+            </p>
+
+            <p class="ps-inc"><span>Our photography includes</span></p>
+            <ul
+              class="ps-tabs"
+              role="tablist"
+              aria-label="Jewelry photography types"
+            >
+              <li>
+                <button
+                  class="ps-tab"
+                  type="button"
+                  role="tab"
+                  aria-selected="true"
+                >
+                  <span class="ps-tab__ico" aria-hidden="true"
+                    ><i class="bi bi-record-circle"></i
+                  ></span>
+                  <span class="ps-tab__body">
+                    <small>01</small>
+                    <b>Rings Photography</b>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button
+                  class="ps-tab"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  <span class="ps-tab__ico" aria-hidden="true"
+                    ><i class="bi bi-gem"></i
+                  ></span>
+                  <span class="ps-tab__body">
+                    <small>02</small>
+                    <b>Necklace Photography</b>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button
+                  class="ps-tab"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  <span class="ps-tab__ico" aria-hidden="true"
+                    ><i class="bi bi-stars"></i
+                  ></span>
+                  <span class="ps-tab__body">
+                    <small>03</small>
+                    <b>Earrings Photography</b>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button
+                  class="ps-tab"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  <span class="ps-tab__ico" aria-hidden="true"
+                    ><i class="bi bi-link-45deg"></i
+                  ></span>
+                  <span class="ps-tab__body">
+                    <small>04</small>
+                    <b>Bracelets &amp; Other Jewellery</b>
+                  </span>
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <div class="ps-media">
+            <div class="ps-frame">
+              <div class="ps-view">
+                <figure class="ps-slide is-active">
+                  <img
+                    src="assets/images/jewelry-rings.webp"
+                    alt="Ring photographed with detailed lighting"
+                    width="1000"
+                    height="1000"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+                <figure class="ps-slide">
+                  <img
+                    src="assets/images/jewelry-necklace.webp"
+                    alt="Necklace product photograph"
+                    width="1000"
+                    height="1000"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+                <figure class="ps-slide">
+                  <img
+                    src="assets/images/jewelry-earrings.webp"
+                    alt="Earrings product photograph"
+                    width="1000"
+                    height="1000"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+                <figure class="ps-slide">
+                  <img
+                    src="assets/images/jewelry-bracelet.webp"
+                    alt="Bracelet and other jewellery photograph"
+                    width="1000"
+                    height="1000"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+              </div>
+
+              <span class="ps-corner ps-corner--tl" aria-hidden="true"></span>
+              <span class="ps-corner ps-corner--br" aria-hidden="true"></span>
+
+              <button
+                class="ps-arrow ps-arrow--prev"
+                type="button"
+                aria-label="Previous image"
+              >
+                <i class="bi bi-chevron-left" aria-hidden="true"></i>
+              </button>
+              <button
+                class="ps-arrow ps-arrow--next"
+                type="button"
+                aria-label="Next image"
+              >
+                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== SERVICE 3: FASHION & CLOTHING (white bg) ==================== -->
+    <section class="ps-sec" id="fashion-services">
+      <div class="container">
+        <article class="ps-block" id="fashion">
+          <div class="ps-content">
+            <span class="section-label">Service 3</span>
+            <h3 class="ps-name">Fashion &amp; Clothing Photography</h3>
+            <p class="ps-text">
+              Highlight clothing designs, fabric textures, colours, patterns,
+              and styling through professional fashion photography.
+            </p>
+
+            <p class="ps-inc"><span>Our services include</span></p>
+            <ul
+              class="ps-tabs"
+              role="tablist"
+              aria-label="Fashion photography types"
+            >
+              <li>
+                <button
+                  class="ps-tab"
+                  type="button"
+                  role="tab"
+                  aria-selected="true"
+                >
+                  <span class="ps-tab__ico" aria-hidden="true"
+                    ><i class="bi bi-bag"></i
+                  ></span>
+                  <span class="ps-tab__body">
+                    <small>01</small>
+                    <b>Clothing Product Photography</b>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button
+                  class="ps-tab"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  <span class="ps-tab__ico" aria-hidden="true"
+                    ><i class="bi bi-person-standing"></i
+                  ></span>
+                  <span class="ps-tab__body">
+                    <small>02</small>
+                    <b>Model-based Fashion Photography</b>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button
+                  class="ps-tab"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  <span class="ps-tab__ico" aria-hidden="true"
+                    ><i class="bi bi-journal-richtext"></i
+                  ></span>
+                  <span class="ps-tab__body">
+                    <small>03</small>
+                    <b>Apparel Catalogue Photography</b>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button
+                  class="ps-tab"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  <span class="ps-tab__ico" aria-hidden="true"
+                    ><i class="bi bi-megaphone"></i
+                  ></span>
+                  <span class="ps-tab__body">
+                    <small>04</small>
+                    <b>Fashion Brand Campaigns</b>
+                  </span>
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <div class="ps-media">
+            <div class="ps-frame">
+              <div class="ps-view">
+                <figure class="ps-slide is-active">
+                  <img
+                    src="assets/images/fashion-clothing.webp"
+                    alt="Clothing product photograph"
+                    width="1000"
+                    height="1000"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+                <figure class="ps-slide">
+                  <img
+                    src="assets/images/fashion-model.webp"
+                    alt="Model-based fashion photograph"
+                    width="1000"
+                    height="1000"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+                <figure class="ps-slide">
+                  <img
+                    src="assets/images/fashion-catalogue.webp"
+                    alt="Apparel catalogue photograph"
+                    width="1000"
+                    height="1000"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+                <figure class="ps-slide">
+                  <img
+                    src="assets/images/fashion-campaign.webp"
+                    alt="Fashion brand campaign photograph"
+                    width="1000"
+                    height="1000"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+              </div>
+
+              <span class="ps-corner ps-corner--tl" aria-hidden="true"></span>
+              <span class="ps-corner ps-corner--br" aria-hidden="true"></span>
+
+              <button
+                class="ps-arrow ps-arrow--prev"
+                type="button"
+                aria-label="Previous image"
+              >
+                <i class="bi bi-chevron-left" aria-hidden="true"></i>
+              </button>
+              <button
+                class="ps-arrow ps-arrow--next"
+                type="button"
+                aria-label="Next image"
+              >
+                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+    <!-- ==================== SERVICE 4: COSMETIC (cream bg) ==================== -->
+    <section class="ps-sec ps-sec--jewelry" id="cosmetic-services">
+      <div class="container">
+        <article class="ps-block ps-block--reverse" id="cosmetic">
+          <div class="ps-content">
+            <span class="section-label">Service 4</span>
+            <h3 class="ps-name">Cosmetic Product Photography</h3>
+            <p class="ps-text">
+              Creative cosmetic product photography highlights packaging,
+              textures, colours, and product presentation.
+            </p>
+
+            <p class="ps-inc"><span>We cover</span></p>
+            <ul
+              class="ps-tabs"
+              role="tablist"
+              aria-label="Cosmetic photography types"
+            >
+              <li>
+                <button
+                  class="ps-tab"
+                  type="button"
+                  role="tab"
+                  aria-selected="true"
+                >
+                  <span class="ps-tab__ico" aria-hidden="true"
+                    ><i class="bi bi-droplet"></i
+                  ></span>
+                  <span class="ps-tab__body">
+                    <small>01</small>
+                    <b>Skincare Product Photography</b>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button
+                  class="ps-tab"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  <span class="ps-tab__ico" aria-hidden="true"
+                    ><i class="bi bi-brush"></i
+                  ></span>
+                  <span class="ps-tab__body">
+                    <small>02</small>
+                    <b>Makeup Product Photography</b>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button
+                  class="ps-tab"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  <span class="ps-tab__ico" aria-hidden="true"
+                    ><i class="bi bi-flower1"></i
+                  ></span>
+                  <span class="ps-tab__body">
+                    <small>03</small>
+                    <b>Beauty Product Photography</b>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button
+                  class="ps-tab"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  <span class="ps-tab__ico" aria-hidden="true"
+                    ><i class="bi bi-box-seam"></i
+                  ></span>
+                  <span class="ps-tab__body">
+                    <small>04</small>
+                    <b>Cosmetic Packaging Photography</b>
+                  </span>
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <div class="ps-media">
+            <div class="ps-frame">
+              <div class="ps-view">
+                <figure class="ps-slide is-active">
+                  <img
+                    src="assets/images/cosmetic-skincare.webp"
+                    alt="Skincare product photograph"
+                    width="1000"
+                    height="1000"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+                <figure class="ps-slide">
+                  <img
+                    src="assets/images/cosmetic-makeup.webp"
+                    alt="Makeup product photograph"
+                    width="1000"
+                    height="1000"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+                <figure class="ps-slide">
+                  <img
+                    src="assets/images/cosmetic-beauty.webp"
+                    alt="Beauty product photograph"
+                    width="1000"
+                    height="1000"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+                <figure class="ps-slide">
+                  <img
+                    src="assets/images/cosmetic-packaging.webp"
+                    alt="Cosmetic packaging photograph"
+                    width="1000"
+                    height="1000"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+              </div>
+
+              <span class="ps-corner ps-corner--tl" aria-hidden="true"></span>
+              <span class="ps-corner ps-corner--br" aria-hidden="true"></span>
+
+              <button
+                class="ps-arrow ps-arrow--prev"
+                type="button"
+                aria-label="Previous image"
+              >
+                <i class="bi bi-chevron-left" aria-hidden="true"></i>
+              </button>
+              <button
+                class="ps-arrow ps-arrow--next"
+                type="button"
+                aria-label="Next image"
+              >
+                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+    <!-- ==================== SERVICE 5: FOOD & BEVERAGE (white bg) ==================== -->
+    <section class="ps-sec" id="food-services">
+      <div class="container">
+        <article class="ps-block ps-block--reverse" id="food">
+          <div class="ps-content">
+            <span class="section-label">Service 5</span>
+            <h3 class="ps-name">Food &amp; Beverage Photography</h3>
+            <p class="ps-text">
+              Make your food products visually appealing with professional food
+              photography. We capture restaurant dishes, beverages, desserts,
+              bakery products, and food packaging for menus, websites, and
+              marketing campaigns.
+            </p>
+
+            <p class="ps-inc"><span>We capture</span></p>
+            <ul
+              class="ps-tabs"
+              role="tablist"
+              aria-label="Food and beverage photography types"
+            >
+              <li>
+                <button
+                  class="ps-tab"
+                  type="button"
+                  role="tab"
+                  aria-selected="true"
+                >
+                  <span class="ps-tab__ico" aria-hidden="true"
+                    ><i class="bi bi-egg-fried"></i
+                  ></span>
+                  <span class="ps-tab__body">
+                    <small>01</small>
+                    <b>Restaurant Dishes</b>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button
+                  class="ps-tab"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  <span class="ps-tab__ico" aria-hidden="true"
+                    ><i class="bi bi-cup-straw"></i
+                  ></span>
+                  <span class="ps-tab__body">
+                    <small>02</small>
+                    <b>Beverages &amp; Drinks</b>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button
+                  class="ps-tab"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  <span class="ps-tab__ico" aria-hidden="true"
+                    ><i class="bi bi-cake2"></i
+                  ></span>
+                  <span class="ps-tab__body">
+                    <small>03</small>
+                    <b>Desserts &amp; Bakery Products</b>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button
+                  class="ps-tab"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  <span class="ps-tab__ico" aria-hidden="true"
+                    ><i class="bi bi-box-seam"></i
+                  ></span>
+                  <span class="ps-tab__body">
+                    <small>04</small>
+                    <b>Food Packaging</b>
+                  </span>
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <div class="ps-media">
+            <div class="ps-frame">
+              <div class="ps-view">
+                <figure class="ps-slide is-active">
+                  <img
+                    src="assets/images/food-dishes.webp"
+                    alt="Restaurant dish photograph"
+                    width="1000"
+                    height="1000"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+                <figure class="ps-slide">
+                  <img
+                    src="assets/images/food-beverages.webp"
+                    alt="Beverage photograph"
+                    width="1000"
+                    height="1000"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+                <figure class="ps-slide">
+                  <img
+                    src="assets/images/food-desserts.webp"
+                    alt="Dessert and bakery photograph"
+                    width="1000"
+                    height="1000"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+                <figure class="ps-slide">
+                  <img
+                    src="assets/images/food-packaging.webp"
+                    alt="Food packaging photograph"
+                    width="1000"
+                    height="1000"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+              </div>
+
+              <span class="ps-corner ps-corner--tl" aria-hidden="true"></span>
+              <span class="ps-corner ps-corner--br" aria-hidden="true"></span>
+
+              <button
+                class="ps-arrow ps-arrow--prev"
+                type="button"
+                aria-label="Previous image"
+              >
+                <i class="bi bi-chevron-left" aria-hidden="true"></i>
+              </button>
+              <button
+                class="ps-arrow ps-arrow--next"
+                type="button"
+                aria-label="Next image"
+              >
+                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== SERVICE 6: CATALOGUE (cream bg) ==================== -->
+    <section class="ps-sec ps-sec--jewelry" id="catalogue-services">
+      <div class="container">
+        <article class="ps-block" id="catalogue">
+          <div class="ps-content">
+            <span class="section-label">Service 6</span>
+            <h3 class="ps-name">Catalogue Photography</h3>
+            <p class="ps-text">
+              Create a consistent and professional presentation of your product
+              collections. Our catalogue photography covers clothing, jewellery,
+              cosmetics, accessories, and product ranges.
+            </p>
+
+            <p class="ps-inc"><span>We cover</span></p>
+            <ul
+              class="ps-tabs"
+              role="tablist"
+              aria-label="Catalogue photography types"
+            >
+              <li>
+                <button
+                  class="ps-tab"
+                  type="button"
+                  role="tab"
+                  aria-selected="true"
+                >
+                  <span class="ps-tab__ico" aria-hidden="true"
+                    ><i class="bi bi-bag"></i
+                  ></span>
+                  <span class="ps-tab__body">
+                    <small>01</small>
+                    <b>Clothing Catalogues</b>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button
+                  class="ps-tab"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  <span class="ps-tab__ico" aria-hidden="true"
+                    ><i class="bi bi-gem"></i
+                  ></span>
+                  <span class="ps-tab__body">
+                    <small>02</small>
+                    <b>Jewellery Catalogues</b>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button
+                  class="ps-tab"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  <span class="ps-tab__ico" aria-hidden="true"
+                    ><i class="bi bi-palette"></i
+                  ></span>
+                  <span class="ps-tab__body">
+                    <small>03</small>
+                    <b>Cosmetics Catalogues</b>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button
+                  class="ps-tab"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  <span class="ps-tab__ico" aria-hidden="true"
+                    ><i class="bi bi-grid-3x3-gap"></i
+                  ></span>
+                  <span class="ps-tab__body">
+                    <small>04</small>
+                    <b>Accessories &amp; Product Ranges</b>
+                  </span>
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <div class="ps-media">
+            <div class="ps-frame">
+              <div class="ps-view">
+                <figure class="ps-slide is-active">
+                  <img
+                    src="assets/images/catalogue-clothing.webp"
+                    alt="Clothing catalogue photograph"
+                    width="1000"
+                    height="1000"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+                <figure class="ps-slide">
+                  <img
+                    src="assets/images/catalogue-jewellery.webp"
+                    alt="Jewellery catalogue photograph"
+                    width="1000"
+                    height="1000"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+                <figure class="ps-slide">
+                  <img
+                    src="assets/images/catalogue-cosmetics.webp"
+                    alt="Cosmetics catalogue photograph"
+                    width="1000"
+                    height="1000"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+                <figure class="ps-slide">
+                  <img
+                    src="assets/images/catalogue-accessories.webp"
+                    alt="Accessories and product range photograph"
+                    width="1000"
+                    height="1000"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+              </div>
+
+              <span class="ps-corner ps-corner--tl" aria-hidden="true"></span>
+              <span class="ps-corner ps-corner--br" aria-hidden="true"></span>
+
+              <button
+                class="ps-arrow ps-arrow--prev"
+                type="button"
+                aria-label="Previous image"
+              >
+                <i class="bi bi-chevron-left" aria-hidden="true"></i>
+              </button>
+              <button
+                class="ps-arrow ps-arrow--next"
+                type="button"
+                aria-label="Next image"
+              >
+                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== SERVICE 7: ADVERTISING & PROMOTIONAL (white bg) ==================== -->
+    <section class="ps-sec" id="advertising-services">
+      <div class="container">
+        <article class="ps-block ps-block--reverse" id="advertising">
+          <div class="ps-content">
+            <span class="section-label">Service 7</span>
+            <h3 class="ps-name">Advertising &amp; Promotional Photography</h3>
+            <p class="ps-text">
+              Create engaging commercial photographs for brand promotions and
+              advertising campaigns.
+            </p>
+
+            <p class="ps-inc"><span>Our services include</span></p>
+            <ul
+              class="ps-tabs"
+              role="tablist"
+              aria-label="Advertising photography types"
+            >
+              <li>
+                <button
+                  class="ps-tab"
+                  type="button"
+                  role="tab"
+                  aria-selected="true"
+                >
+                  <span class="ps-tab__ico" aria-hidden="true"
+                    ><i class="bi bi-tag"></i
+                  ></span>
+                  <span class="ps-tab__body">
+                    <small>01</small>
+                    <b>Product Promotion Photographs</b>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button
+                  class="ps-tab"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  <span class="ps-tab__ico" aria-hidden="true"
+                    ><i class="bi bi-megaphone"></i
+                  ></span>
+                  <span class="ps-tab__body">
+                    <small>02</small>
+                    <b>Brand Campaign Photography</b>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button
+                  class="ps-tab"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  <span class="ps-tab__ico" aria-hidden="true"
+                    ><i class="bi bi-calendar-event"></i
+                  ></span>
+                  <span class="ps-tab__body">
+                    <small>03</small>
+                    <b>Seasonal Promotional Visuals</b>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button
+                  class="ps-tab"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  <span class="ps-tab__ico" aria-hidden="true"
+                    ><i class="bi bi-people"></i
+                  ></span>
+                  <span class="ps-tab__body">
+                    <small>04</small>
+                    <b>Lifestyle Campaign Photographs</b>
+                  </span>
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <div class="ps-media">
+            <div class="ps-frame">
+              <div class="ps-view">
+                <figure class="ps-slide is-active">
+                  <img
+                    src="assets/images/ad-promotion.webp"
+                    alt="Product promotion photograph"
+                    width="1000"
+                    height="1000"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+                <figure class="ps-slide">
+                  <img
+                    src="assets/images/ad-campaign.webp"
+                    alt="Brand campaign photograph"
+                    width="1000"
+                    height="1000"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+                <figure class="ps-slide">
+                  <img
+                    src="assets/images/ad-seasonal.webp"
+                    alt="Seasonal promotional visual"
+                    width="1000"
+                    height="1000"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+                <figure class="ps-slide">
+                  <img
+                    src="assets/images/ad-lifestyle.webp"
+                    alt="Lifestyle campaign photograph"
+                    width="1000"
+                    height="1000"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+              </div>
+
+              <span class="ps-corner ps-corner--tl" aria-hidden="true"></span>
+              <span class="ps-corner ps-corner--br" aria-hidden="true"></span>
+
+              <button
+                class="ps-arrow ps-arrow--prev"
+                type="button"
+                aria-label="Previous image"
+              >
+                <i class="bi bi-chevron-left" aria-hidden="true"></i>
+              </button>
+              <button
+                class="ps-arrow ps-arrow--next"
+                type="button"
+                aria-label="Next image"
+              >
+                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+    <!-- ==================== SERVICE 8: PACKAGING (cream bg) ==================== -->
+    <section class="ps-sec ps-sec--jewelry" id="packaging-services">
+      <div class="container">
+        <article class="ps-block" id="packaging">
+          <div class="ps-content">
+            <span class="section-label">Service 8</span>
+            <h3 class="ps-name">Packaging Photography</h3>
+            <p class="ps-text">
+              Highlight the design, labels, structure, and finishing of your
+              product packaging through clean and creative photography.
+            </p>
+
+            <p class="ps-inc"><span>We highlight</span></p>
+            <ul
+              class="ps-tabs"
+              role="tablist"
+              aria-label="Packaging photography types"
+            >
+              <li>
+                <button
+                  class="ps-tab"
+                  type="button"
+                  role="tab"
+                  aria-selected="true"
+                >
+                  <span class="ps-tab__ico" aria-hidden="true"
+                    ><i class="bi bi-palette"></i
+                  ></span>
+                  <span class="ps-tab__body">
+                    <small>01</small>
+                    <b>Packaging Design</b>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button
+                  class="ps-tab"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  <span class="ps-tab__ico" aria-hidden="true"
+                    ><i class="bi bi-tag"></i
+                  ></span>
+                  <span class="ps-tab__body">
+                    <small>02</small>
+                    <b>Labels &amp; Branding</b>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button
+                  class="ps-tab"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  <span class="ps-tab__ico" aria-hidden="true"
+                    ><i class="bi bi-box-seam"></i
+                  ></span>
+                  <span class="ps-tab__body">
+                    <small>03</small>
+                    <b>Structure &amp; Shape</b>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button
+                  class="ps-tab"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  <span class="ps-tab__ico" aria-hidden="true"
+                    ><i class="bi bi-stars"></i
+                  ></span>
+                  <span class="ps-tab__body">
+                    <small>04</small>
+                    <b>Finishing Details</b>
+                  </span>
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <div class="ps-media">
+            <div class="ps-frame">
+              <div class="ps-view">
+                <figure class="ps-slide is-active">
+                  <img
+                    src="assets/images/packaging-design.webp"
+                    alt="Product packaging design photograph"
+                    width="1000"
+                    height="1000"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+                <figure class="ps-slide">
+                  <img
+                    src="assets/images/packaging-labels.webp"
+                    alt="Packaging label and branding photograph"
+                    width="1000"
+                    height="1000"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+                <figure class="ps-slide">
+                  <img
+                    src="assets/images/packaging-structure.webp"
+                    alt="Packaging structure and shape photograph"
+                    width="1000"
+                    height="1000"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+                <figure class="ps-slide">
+                  <img
+                    src="assets/images/packaging-finishing.webp"
+                    alt="Packaging finishing detail photograph"
+                    width="1000"
+                    height="1000"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+              </div>
+
+              <span class="ps-corner ps-corner--tl" aria-hidden="true"></span>
+              <span class="ps-corner ps-corner--br" aria-hidden="true"></span>
+
+              <button
+                class="ps-arrow ps-arrow--prev"
+                type="button"
+                aria-label="Previous image"
+              >
+                <i class="bi bi-chevron-left" aria-hidden="true"></i>
+              </button>
+              <button
+                class="ps-arrow ps-arrow--next"
+                type="button"
+                aria-label="Next image"
+              >
+                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== SERVICE 9: BRAND PHOTOGRAPHY (white bg) ==================== -->
+    <section class="ps-sec" id="brand-services">
+      <div class="container">
+        <article class="ps-block ps-block--reverse" id="brand">
+          <div class="ps-content">
+            <span class="section-label">Service 9</span>
+            <h3 class="ps-name">Brand Photography</h3>
+            <p class="ps-text">
+              Build a recognizable brand identity with professional brand
+              photography that communicates your business personality and story.
+            </p>
+
+            <p class="ps-inc"><span>Our photography includes</span></p>
+            <ul
+              class="ps-tabs"
+              role="tablist"
+              aria-label="Brand photography types"
+            >
+              <li>
+                <button
+                  class="ps-tab"
+                  type="button"
+                  role="tab"
+                  aria-selected="true"
+                >
+                  <span class="ps-tab__ico" aria-hidden="true"
+                    ><i class="bi bi-person-badge"></i
+                  ></span>
+                  <span class="ps-tab__body">
+                    <small>01</small>
+                    <b>Business Owner Portraits</b>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button
+                  class="ps-tab"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  <span class="ps-tab__ico" aria-hidden="true"
+                    ><i class="bi bi-people"></i
+                  ></span>
+                  <span class="ps-tab__body">
+                    <small>02</small>
+                    <b>Team Photographs</b>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button
+                  class="ps-tab"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  <span class="ps-tab__ico" aria-hidden="true"
+                    ><i class="bi bi-camera-video"></i
+                  ></span>
+                  <span class="ps-tab__body">
+                    <small>03</small>
+                    <b>Behind-the-Scenes Photography</b>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button
+                  class="ps-tab"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  <span class="ps-tab__ico" aria-hidden="true"
+                    ><i class="bi bi-emoji-smile"></i
+                  ></span>
+                  <span class="ps-tab__body">
+                    <small>04</small>
+                    <b>Lifestyle Brand Visuals</b>
+                  </span>
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <div class="ps-media">
+            <div class="ps-frame">
+              <div class="ps-view">
+                <figure class="ps-slide is-active">
+                  <img
+                    src="assets/images/brand-owner.webp"
+                    alt="Business owner portrait"
+                    width="1000"
+                    height="1000"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+                <figure class="ps-slide">
+                  <img
+                    src="assets/images/brand-team.webp"
+                    alt="Team photograph"
+                    width="1000"
+                    height="1000"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+                <figure class="ps-slide">
+                  <img
+                    src="assets/images/brand-bts.webp"
+                    alt="Behind-the-scenes photograph"
+                    width="1000"
+                    height="1000"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+                <figure class="ps-slide">
+                  <img
+                    src="assets/images/brand-lifestyle.webp"
+                    alt="Lifestyle brand visual"
+                    width="1000"
+                    height="1000"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+              </div>
+
+              <span class="ps-corner ps-corner--tl" aria-hidden="true"></span>
+              <span class="ps-corner ps-corner--br" aria-hidden="true"></span>
+
+              <button
+                class="ps-arrow ps-arrow--prev"
+                type="button"
+                aria-label="Previous image"
+              >
+                <i class="bi bi-chevron-left" aria-hidden="true"></i>
+              </button>
+              <button
+                class="ps-arrow ps-arrow--next"
+                type="button"
+                aria-label="Next image"
+              >
+                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+    <!-- ==================== WHY CHOOSE SAY CHEESE ==================== -->
+    <section class="wc-sec" id="why-choose">
+      <div class="container">
+        <header class="wc-head">
+          <span class="section-label wc-label">Why Say Cheese</span>
+
+          <h2 class="wc-title">
+            Why Choose Say Cheese for Product Photography
+            <span class="highlight">Services?</span>
+          </h2>
+
+          <p class="wc-sub">
+            Choosing the right photographer helps your products make a strong
+            visual impression.
+          </p>
+        </header>
+
+        <!-- Film strip: 5 frames -->
+        <div class="wc-strip">
+          <span class="wc-holes wc-holes--a" aria-hidden="true"></span>
+          <span class="wc-holes wc-holes--b" aria-hidden="true"></span>
+
+          <div class="wc-viewport">
+            <ul class="wc-frames">
+              <li class="wc-frame">
+                <span class="wc-icon"
+                  ><i class="bi bi-bullseye" aria-hidden="true"></i
+                ></span>
+                <h3 class="wc-name">Brand-Focused Photography</h3>
+                <p class="wc-text">
+                  We understand your brand identity and plan photography
+                  according to your requirements.
+                </p>
+              </li>
+
+              <li class="wc-frame">
+                <span class="wc-icon"
+                  ><i class="bi bi-search" aria-hidden="true"></i
+                ></span>
+                <h3 class="wc-name">Attention to Detail</h3>
+                <p class="wc-text">
+                  We highlight product designs, colours, textures, and packaging
+                  details.
+                </p>
+              </li>
+
+              <li class="wc-frame">
+                <span class="wc-icon"
+                  ><i class="bi bi-lightbulb" aria-hidden="true"></i
+                ></span>
+                <h3 class="wc-name">Creative Presentation</h3>
+                <p class="wc-text">
+                  We explore suitable backgrounds, lighting, styling, and
+                  compositions.
+                </p>
+              </li>
+
+              <li class="wc-frame">
+                <span class="wc-icon"
+                  ><i class="bi bi-collection" aria-hidden="true"></i
+                ></span>
+                <h3 class="wc-name">Multiple Product Categories</h3>
+                <p class="wc-text">
+                  From jewellery and cosmetics to fashion, food, and
+                  e&#8209;commerce products.
+                </p>
+              </li>
+
+              <li class="wc-frame">
+                <span class="wc-icon"
+                  ><i class="bi bi-patch-check" aria-hidden="true"></i
+                ></span>
+                <h3 class="wc-name">Consistent Visual Quality</h3>
+                <p class="wc-text">
+                  We maintain a consistent photography style across your product
+                  collections.
+                </p>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Slider controls (sirf tablet / mobile par) -->
+        <div class="wc-controls">
+          <button
+            class="wc-arrow wc-arrow--prev"
+            type="button"
+            aria-label="Previous"
+          >
+            <i class="bi bi-arrow-left" aria-hidden="true"></i>
+          </button>
+          <div class="wc-dots" aria-hidden="true"></div>
+          <button
+            class="wc-arrow wc-arrow--next"
+            type="button"
+            aria-label="Next"
+          >
+            <i class="bi bi-arrow-right" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PRODUCT PHOTOGRAPHY PROCESS ==================== -->
+    <section class="pj-sec" id="product-process">
+      <div class="container">
+        <div class="pj-head">
+          <span class="section-label">How We Work</span>
+          <h2 class="pj-title">
+            Our Product Photography <span class="highlight">Process</span>
+          </h2>
+        </div>
+
+        <div class="pj-flow" id="pjFlow">
+          <!-- Desktop: snake line -->
+          <svg class="pj-svg" id="pjSvg" aria-hidden="true" focusable="false">
+            <path class="pj-path" id="pjBase" />
+            <path class="pj-path pj-path--fill" id="pjFill" />
+          </svg>
+
+          <!-- Mobile/tablet: vertical line -->
+          <div class="pj-vline" id="pjVline" aria-hidden="true">
+            <span></span>
+          </div>
+
+          <!-- Camera jo line par chalta hai -->
+          <span class="pj-cam" id="pjCam" aria-hidden="true"
+            ><i class="bi bi-camera-fill"></i
+          ></span>
+
+          <ol class="pj-steps">
+            <!-- Step 1 -->
+            <li class="pj-step" style="--y: 24">
+              <span class="pj-node" aria-hidden="true"><b>01</b></span>
+              <article class="pj-card">
+                <span class="pj-ico" aria-hidden="true"
+                  ><i class="bi bi-journal-check"></i
+                ></span>
+                <h3>Understanding &amp; Planning</h3>
+                <p>
+                  We learn about your brand, products and audience, then plan
+                  the photography style and creative direction.
+                </p>
+              </article>
+            </li>
+
+            <!-- Step 2 -->
+            <li class="pj-step" style="--y: 64">
+              <span class="pj-node" aria-hidden="true"><b>02</b></span>
+              <article class="pj-card">
+                <span class="pj-ico" aria-hidden="true"
+                  ><i class="bi bi-camera"></i
+                ></span>
+                <h3>Professional Photography</h3>
+                <p>
+                  We set up styling, backgrounds, lighting and composition to
+                  capture sharp, high-quality product images.
+                </p>
+              </article>
+            </li>
+
+            <!-- Step 3 -->
+            <li class="pj-step" style="--y: 24">
+              <span class="pj-node" aria-hidden="true"><b>03</b></span>
+              <article class="pj-card">
+                <span class="pj-ico" aria-hidden="true"
+                  ><i class="bi bi-sliders"></i
+                ></span>
+                <h3>Editing &amp; Final Delivery</h3>
+                <p>
+                  We retouch the selected photos and deliver polished images for
+                  your website, catalogue, social media and promotions.
+                </p>
+              </article>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BENEFITS OF PROFESSIONAL PRODUCT PHOTOGRAPHY ==================== -->
+    <section class="pb-sec" id="product-benefits">
+      <div class="container">
+        <div class="pb-head">
+          <span class="section-label">Why It Matters</span>
+          <h2 class="pb-title">
+            Benefits of
+            <span class="highlight">Professional Product Photography</span>
+          </h2>
+        </div>
+
+        <div class="pb-wheel">
+          <!-- Left -->
+          <ul class="pb-col pb-col--l">
+            <li class="pb-item">
+              <span class="pb-ico" aria-hidden="true"
+                ><i class="bi bi-stars"></i
+              ></span>
+              <div>
+                <h3>Create a Strong First Impression</h3>
+                <p>Attractive product images capture customer attention.</p>
+              </div>
+            </li>
+            <li class="pb-item">
+              <span class="pb-ico" aria-hidden="true"
+                ><i class="bi bi-zoom-in"></i
+              ></span>
+              <div>
+                <h3>Highlight Product Features</h3>
+                <p>Showcase product details, colours, textures, and designs.</p>
+              </div>
+            </li>
+            <li class="pb-item">
+              <span class="pb-ico" aria-hidden="true"
+                ><i class="bi bi-patch-check"></i
+              ></span>
+              <div>
+                <h3>Strengthen Brand Identity</h3>
+                <p>
+                  Consistent photography creates a recognizable brand image.
+                </p>
+              </div>
+            </li>
+          </ul>
+
+          <!-- Center: camera stage -->
+          <div class="pb-stage" aria-hidden="true">
+            <svg viewBox="0 0 400 470" focusable="false">
+              <defs>
+                <!-- body / grip -->
+                <linearGradient id="pbBody" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#3a3a3f" />
+                  <stop offset=".5" stop-color="#26262a" />
+                  <stop offset="1" stop-color="#151518" />
+                </linearGradient>
+                <linearGradient id="pbGrip" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#1b1b1e" />
+                  <stop offset=".3" stop-color="#47474c" />
+                  <stop offset=".55" stop-color="#3a3a3f" />
+                  <stop offset="1" stop-color="#19191c" />
+                </linearGradient>
+                <linearGradient id="pbPlate" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#6a6a70" />
+                  <stop offset=".25" stop-color="#3c3c41" />
+                  <stop offset="1" stop-color="#232327" />
+                </linearGradient>
+                <linearGradient id="pbHump" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#4a4a50" />
+                  <stop offset="1" stop-color="#1c1c20" />
+                </linearGradient>
+                <linearGradient id="pbGold" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#ffe27a" />
+                  <stop offset="1" stop-color="#d99a00" />
+                </linearGradient>
+                <linearGradient id="pbDiffuser" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#f4f1ea" />
+                  <stop offset="1" stop-color="#b9b4a8" />
+                </linearGradient>
+                <pattern
+                  id="pbTex"
+                  width="4"
+                  height="4"
+                  patternUnits="userSpaceOnUse"
+                >
+                  <circle cx="1" cy="1" r=".6" fill="#fff" opacity=".10" />
+                  <circle cx="3" cy="3" r=".6" fill="#000" opacity=".35" />
+                </pattern>
+                <pattern
+                  id="pbKnurl"
+                  width="3"
+                  height="4"
+                  patternUnits="userSpaceOnUse"
+                >
+                  <rect width="1.2" height="4" fill="#000" opacity=".55" />
+                  <rect
+                    x="1.8"
+                    width="1"
+                    height="4"
+                    fill="#fff"
+                    opacity=".12"
+                  />
+                </pattern>
+
+                <!-- lens -->
+                <radialGradient id="pbRing" cx="50%" cy="40%" r="60%">
+                  <stop offset="0" stop-color="#2a2a2e" />
+                  <stop offset="1" stop-color="#0c0c0e" />
+                </radialGradient>
+                <linearGradient id="pbBarrel" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#4d4d53" />
+                  <stop offset=".5" stop-color="#161619" />
+                  <stop offset="1" stop-color="#34343a" />
+                </linearGradient>
+                <radialGradient id="pbGlass" cx="40%" cy="35%" r="75%">
+                  <stop offset="0" stop-color="#7f9aa6" />
+                  <stop offset=".35" stop-color="#3d5663" />
+                  <stop offset=".75" stop-color="#14232b" />
+                  <stop offset="1" stop-color="#070d11" />
+                </radialGradient>
+                <radialGradient id="pbCore" cx="50%" cy="50%" r="50%">
+                  <stop offset="0" stop-color="#0a1218" />
+                  <stop offset=".7" stop-color="#1c3340" />
+                  <stop offset="1" stop-color="#0a1117" />
+                </radialGradient>
+                <linearGradient id="pbCoat" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#6aa8ff" stop-opacity=".55" />
+                  <stop offset=".5" stop-color="#8a5bff" stop-opacity="0" />
+                  <stop offset="1" stop-color="#ff7a3c" stop-opacity=".45" />
+                </linearGradient>
+                <radialGradient id="pbFlashG">
+                  <stop offset="0" stop-color="#fff" />
+                  <stop offset=".4" stop-color="#ffe08a" stop-opacity=".8" />
+                  <stop offset="1" stop-color="#feb602" stop-opacity="0" />
+                </radialGradient>
+                <path
+                  id="pbTextPath"
+                  d="M145 312 A80 80 0 1 1 305 312 A80 80 0 1 1 145 312"
+                />
+                <clipPath id="pbLensClip">
+                  <circle cx="225" cy="312" r="54" />
+                </clipPath>
+
+                <!-- photo print: watch product shot -->
+                <radialGradient id="pbBg2" cx="50%" cy="42%" r="78%">
+                  <stop offset="0" stop-color="#f6eee0" />
+                  <stop offset=".55" stop-color="#e2d3b6" />
+                  <stop offset="1" stop-color="#b9a47c" />
+                </radialGradient>
+                <linearGradient id="pbStrap" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#070707" />
+                  <stop offset=".28" stop-color="#2e2e31" />
+                  <stop offset=".55" stop-color="#151517" />
+                  <stop offset="1" stop-color="#050505" />
+                </linearGradient>
+                <linearGradient id="pbCase" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#fff0b8" />
+                  <stop offset=".35" stop-color="#d9ae4a" />
+                  <stop offset=".65" stop-color="#9c7219" />
+                  <stop offset="1" stop-color="#f0cf6e" />
+                </linearGradient>
+                <linearGradient id="pbBezel" x1="1" y1="1" x2="0" y2="0">
+                  <stop offset="0" stop-color="#fbe9a6" />
+                  <stop offset=".5" stop-color="#a47a1f" />
+                  <stop offset="1" stop-color="#f3d57d" />
+                </linearGradient>
+                <radialGradient id="pbDial" cx="40%" cy="35%" r="80%">
+                  <stop offset="0" stop-color="#34343a" />
+                  <stop offset="1" stop-color="#040405" />
+                </radialGradient>
+                <radialGradient id="pbVig" cx="50%" cy="50%" r="75%">
+                  <stop offset=".6" stop-color="#000" stop-opacity="0" />
+                  <stop offset="1" stop-color="#000" stop-opacity=".25" />
+                </radialGradient>
+                <filter
+                  id="pbBlur"
+                  x="-30%"
+                  y="-30%"
+                  width="160%"
+                  height="160%"
+                >
+                  <feGaussianBlur stdDeviation="2.2" />
+                </filter>
+                <clipPath id="pbImgClip">
+                  <rect x="190" y="46" width="104" height="100" />
+                </clipPath>
+              </defs>
+
+              <!-- floor shadow -->
+              <ellipse
+                cx="210"
+                cy="448"
+                rx="165"
+                ry="9"
+                fill="#000"
+                opacity=".7"
+              />
+
+              <!-- ========== PHOTO PRINT (top slot se bahar aati hai) ========== -->
+              <g class="pb-photo">
+                <!-- frame -->
+                <rect
+                  x="184"
+                  y="40"
+                  width="116"
+                  height="170"
+                  rx="3"
+                  fill="#fbfaf6"
+                />
+                <rect
+                  x="184"
+                  y="40"
+                  width="116"
+                  height="170"
+                  rx="3"
+                  fill="none"
+                  stroke="#d9d4c7"
+                  stroke-width=".8"
+                />
+                <g clip-path="url(#pbImgClip)">
+                  <!-- backdrop -->
+                  <rect
+                    x="190"
+                    y="46"
+                    width="104"
+                    height="100"
+                    fill="url(#pbBg2)"
+                  />
+
+                  <!-- REAL PHOTO lagane ke liye: poore <g class="pb-scene"> ko hata kar ye line lagao
+                   <image href="images/your-photo.jpg" x="190" y="46" width="104" height="100" preserveAspectRatio="xMidYMid slice"/> -->
+                  <g class="pb-scene">
+                    <!-- soft studio light streak -->
+                    <polygon
+                      points="190,46 222,46 190,96"
+                      fill="#fff"
+                      opacity=".16"
+                    />
+
+                    <!-- drop shadow -->
+                    <g filter="url(#pbBlur)" opacity=".38">
+                      <rect
+                        x="231"
+                        y="50"
+                        width="28"
+                        height="94"
+                        fill="#2b1d0e"
+                      />
+                      <circle cx="245" cy="99" r="26" fill="#2b1d0e" />
+                    </g>
+
+                    <!-- strap top -->
+                    <path
+                      d="M230 46 H254 L256 76 H228 Z"
+                      fill="url(#pbStrap)"
+                    />
+                    <path
+                      d="M231.5 46 L229.8 76 M252.5 46 L254.2 76"
+                      stroke="#b9a37a"
+                      stroke-width=".5"
+                      stroke-dasharray="1.6 1.4"
+                      fill="none"
+                    />
+                    <rect
+                      x="233"
+                      y="46"
+                      width="2.2"
+                      height="30"
+                      fill="#fff"
+                      opacity=".13"
+                    />
+
+                    <!-- strap bottom -->
+                    <path
+                      d="M228 116 H256 L254 146 H230 Z"
+                      fill="url(#pbStrap)"
+                    />
+                    <path
+                      d="M229.8 116 L231.5 146 M254.2 116 L252.5 146"
+                      stroke="#b9a37a"
+                      stroke-width=".5"
+                      stroke-dasharray="1.6 1.4"
+                      fill="none"
+                    />
+                    <rect
+                      x="233"
+                      y="116"
+                      width="2.2"
+                      height="30"
+                      fill="#fff"
+                      opacity=".13"
+                    />
+                    <g fill="#000" opacity=".85">
+                      <ellipse cx="242" cy="124" rx="1.5" ry="1.1" />
+                      <ellipse cx="242" cy="130" rx="1.5" ry="1.1" />
+                      <ellipse cx="242" cy="136" rx="1.5" ry="1.1" />
+                    </g>
+
+                    <!-- crown -->
+                    <rect
+                      x="267"
+                      y="92"
+                      width="5"
+                      height="9"
+                      rx="1.2"
+                      fill="url(#pbCase)"
+                    />
+                    <path
+                      d="M269 92 V101 M271 92 V101"
+                      stroke="#6b4c0f"
+                      stroke-width=".5"
+                      opacity=".7"
+                    />
+
+                    <!-- case -->
+                    <circle cx="242" cy="96" r="26.5" fill="url(#pbCase)" />
+                    <circle
+                      cx="242"
+                      cy="96"
+                      r="26.5"
+                      fill="none"
+                      stroke="#fff"
+                      stroke-opacity=".35"
+                      stroke-width=".5"
+                    />
+                    <circle cx="242" cy="96" r="23" fill="url(#pbBezel)" />
+                    <circle cx="242" cy="96" r="20.4" fill="url(#pbDial)" />
+
+                    <!-- hour indices -->
+                    <g fill="#e8c766">
+                      <rect x="241.2" y="77" width="1.6" height="4.2" />
+                      <rect
+                        x="241.2"
+                        y="77"
+                        width="1.6"
+                        height="3"
+                        transform="rotate(30 242 96)"
+                      />
+                      <rect
+                        x="241.2"
+                        y="77"
+                        width="1.6"
+                        height="3"
+                        transform="rotate(60 242 96)"
+                      />
+                      <rect
+                        x="241.2"
+                        y="77"
+                        width="1.6"
+                        height="4.2"
+                        transform="rotate(90 242 96)"
+                      />
+                      <rect
+                        x="241.2"
+                        y="77"
+                        width="1.6"
+                        height="3"
+                        transform="rotate(120 242 96)"
+                      />
+                      <rect
+                        x="241.2"
+                        y="77"
+                        width="1.6"
+                        height="3"
+                        transform="rotate(150 242 96)"
+                      />
+                      <rect
+                        x="241.2"
+                        y="77"
+                        width="1.6"
+                        height="4.2"
+                        transform="rotate(180 242 96)"
+                      />
+                      <rect
+                        x="241.2"
+                        y="77"
+                        width="1.6"
+                        height="3"
+                        transform="rotate(210 242 96)"
+                      />
+                      <rect
+                        x="241.2"
+                        y="77"
+                        width="1.6"
+                        height="3"
+                        transform="rotate(240 242 96)"
+                      />
+                      <rect
+                        x="241.2"
+                        y="77"
+                        width="1.6"
+                        height="4.2"
+                        transform="rotate(270 242 96)"
+                      />
+                      <rect
+                        x="241.2"
+                        y="77"
+                        width="1.6"
+                        height="3"
+                        transform="rotate(300 242 96)"
+                      />
+                      <rect
+                        x="241.2"
+                        y="77"
+                        width="1.6"
+                        height="3"
+                        transform="rotate(330 242 96)"
+                      />
+                    </g>
+
+                    <!-- brand text -->
+                    <text
+                      x="242"
+                      y="88"
+                      text-anchor="middle"
+                      font-family="Georgia,'Times New Roman',serif"
+                      font-size="3.4"
+                      letter-spacing=".8"
+                      fill="#f0d98a"
+                    >
+                      AURA
+                    </text>
+                    <text
+                      x="242"
+                      y="106"
+                      text-anchor="middle"
+                      font-family="Arial,Helvetica,sans-serif"
+                      font-size="2"
+                      letter-spacing=".6"
+                      fill="#b9a56a"
+                    >
+                      AUTOMATIC
+                    </text>
+
+                    <!-- hands (10:10) -->
+                    <path
+                      d="M242 96 L233.5 91"
+                      stroke="#f1d67c"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                    />
+                    <path
+                      d="M242 96 L255.5 88.2"
+                      stroke="#f1d67c"
+                      stroke-width="1.2"
+                      stroke-linecap="round"
+                    />
+                    <path
+                      d="M244 100 L240 92 M242 96 L242 111"
+                      stroke="#e8542a"
+                      stroke-width=".5"
+                      stroke-linecap="round"
+                    />
+                    <circle cx="242" cy="96" r="1.6" fill="#f1d67c" />
+                    <circle cx="242" cy="96" r=".6" fill="#222" />
+
+                    <!-- crystal glare -->
+                    <path
+                      d="M224 88 A20.4 20.4 0 0 1 247 76 L242 96 Z"
+                      fill="#fff"
+                      opacity=".10"
+                    />
+                    <path
+                      d="M226 85 Q236 76 248 77"
+                      stroke="#fff"
+                      stroke-opacity=".35"
+                      stroke-width="1"
+                      fill="none"
+                      stroke-linecap="round"
+                    />
+                  </g>
+
+                  <rect
+                    x="190"
+                    y="46"
+                    width="104"
+                    height="100"
+                    fill="url(#pbVig)"
+                  />
+                  <rect
+                    class="pb-dev"
+                    x="190"
+                    y="46"
+                    width="104"
+                    height="100"
+                    fill="#1b1b1f"
+                  />
+                </g>
+                <!-- paper sheen -->
+                <rect
+                  x="184"
+                  y="40"
+                  width="116"
+                  height="170"
+                  rx="3"
+                  fill="#fff"
+                  opacity=".05"
+                />
+              </g>
+
+              <!-- ========== CAMERA ========== -->
+              <g class="pb-cam">
+                <!-- body -->
+                <rect
+                  x="60"
+                  y="205"
+                  width="302"
+                  height="217"
+                  rx="20"
+                  fill="url(#pbBody)"
+                />
+                <rect
+                  x="60"
+                  y="205"
+                  width="302"
+                  height="217"
+                  rx="20"
+                  fill="url(#pbTex)"
+                />
+                <rect
+                  x="60.6"
+                  y="205.6"
+                  width="300.8"
+                  height="215.8"
+                  rx="19.5"
+                  fill="none"
+                  stroke="#5a5a60"
+                  stroke-opacity=".5"
+                  stroke-width="1"
+                />
+
+                <!-- hump (EVF) -->
+                <path
+                  d="M92 192 L110 150 Q112 146 118 146 H166 Q172 146 174 150 L190 192 Z"
+                  fill="url(#pbHump)"
+                />
+                <path
+                  d="M110 150 Q112 146 118 146 H166 Q172 146 174 150"
+                  fill="none"
+                  stroke="#6b6b72"
+                  stroke-width="1.2"
+                />
+                <path
+                  d="M116 152 H168"
+                  stroke="#fff"
+                  stroke-opacity=".18"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                />
+                <text
+                  x="142"
+                  y="177"
+                  text-anchor="middle"
+                  font-family="Montserrat,Arial,Helvetica,sans-serif"
+                  font-size="9.5"
+                  font-weight="700"
+                  letter-spacing="2"
+                  textLength="66"
+                  lengthAdjust="spacing"
+                  fill="#f2f2f2"
+                >
+                  SAY CHEESE
+                </text>
+
+                <!-- top plate -->
+                <rect
+                  x="60"
+                  y="190"
+                  width="302"
+                  height="22"
+                  rx="9"
+                  fill="url(#pbPlate)"
+                />
+                <rect
+                  x="64"
+                  y="191"
+                  width="294"
+                  height="2"
+                  rx="1"
+                  fill="#fff"
+                  opacity=".28"
+                />
+
+                <!-- mode dial -->
+                <rect
+                  x="312"
+                  y="174"
+                  width="38"
+                  height="20"
+                  rx="3"
+                  fill="#202023"
+                />
+                <rect
+                  x="312"
+                  y="174"
+                  width="38"
+                  height="20"
+                  rx="3"
+                  fill="url(#pbKnurl)"
+                />
+                <rect
+                  x="312"
+                  y="174"
+                  width="38"
+                  height="4"
+                  rx="2"
+                  fill="#fff"
+                  opacity=".18"
+                />
+                <circle cx="355" cy="184" r="2.2" fill="#feb602" />
+
+                <!-- GRIP -->
+                <rect
+                  x="36"
+                  y="196"
+                  width="80"
+                  height="232"
+                  rx="34"
+                  fill="url(#pbGrip)"
+                />
+                <rect
+                  x="36"
+                  y="196"
+                  width="80"
+                  height="232"
+                  rx="34"
+                  fill="url(#pbTex)"
+                />
+                <rect
+                  x="37"
+                  y="197"
+                  width="78"
+                  height="230"
+                  rx="33"
+                  fill="none"
+                  stroke="#7a7a80"
+                  stroke-opacity=".45"
+                />
+                <path
+                  d="M52 232 Q50 312 58 404"
+                  fill="none"
+                  stroke="#fff"
+                  stroke-opacity=".12"
+                  stroke-width="5"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M104 220 V404"
+                  stroke="#000"
+                  stroke-opacity=".3"
+                  stroke-width="1.5"
+                  stroke-dasharray="3 3"
+                />
+
+                <!-- shutter button (gold) -->
+                <g class="pb-shutter">
+                  <rect
+                    x="62"
+                    y="181"
+                    width="30"
+                    height="12"
+                    rx="5"
+                    fill="url(#pbGold)"
+                    stroke="#8a5f00"
+                    stroke-width="1"
+                  />
+                  <rect
+                    x="66"
+                    y="183"
+                    width="20"
+                    height="2.5"
+                    rx="1.2"
+                    fill="#fff"
+                    opacity=".55"
+                  />
+                </g>
+                <rect
+                  x="58"
+                  y="191"
+                  width="38"
+                  height="5"
+                  rx="2.5"
+                  fill="#101012"
+                />
+
+                <!-- AF lamp -->
+                <circle cx="136" cy="236" r="8" fill="#7d7d83" />
+                <circle cx="136" cy="236" r="6.2" fill="#d9d9de" />
+                <circle cx="134" cy="234" r="2.4" fill="#fff" opacity=".8" />
+
+                <!-- flash window -->
+                <rect
+                  x="298"
+                  y="222"
+                  width="50"
+                  height="19"
+                  rx="4"
+                  fill="url(#pbDiffuser)"
+                  stroke="#6b675c"
+                />
+                <path
+                  d="M310 224v15M321 224v15M332 224v15"
+                  stroke="#fff"
+                  stroke-opacity=".55"
+                  stroke-width="1.2"
+                />
+
+                <!-- SC-1 badge -->
+                <circle cx="304" cy="400" r="3.2" fill="#feb602" />
+                <text
+                  x="312"
+                  y="404"
+                  font-family="Montserrat,Arial,Helvetica,sans-serif"
+                  font-size="11"
+                  font-weight="600"
+                  fill="#eee"
+                >
+                  SC-1
+                </text>
+
+                <!-- LENS -->
+                <circle cx="225" cy="312" r="98" fill="#000" opacity=".35" />
+                <circle
+                  cx="225"
+                  cy="312"
+                  r="94"
+                  fill="url(#pbRing)"
+                  stroke="#47474d"
+                  stroke-width="2"
+                />
+                <circle
+                  cx="225"
+                  cy="312"
+                  r="91"
+                  fill="none"
+                  stroke="#fff"
+                  stroke-opacity=".08"
+                  stroke-width="1"
+                />
+                <text
+                  font-family="Montserrat,Arial,Helvetica,sans-serif"
+                  font-size="8.6"
+                  font-weight="700"
+                  fill="#f4f4f4"
+                >
+                  <textPath
+                    href="#pbTextPath"
+                    startOffset="0"
+                    textLength="498"
+                    lengthAdjust="spacing"
+                  >
+                    MADE IN MUMBAI • SAY CHEESE LENS • 50mm 1:1.2 • Ø77 • ULTRA
+                    SHARP •
+                  </textPath>
+                </text>
+                <circle
+                  cx="225"
+                  cy="312"
+                  r="70"
+                  fill="url(#pbBarrel)"
+                  stroke="#55555b"
+                  stroke-width="1.5"
+                />
+                <circle cx="225" cy="312" r="63" fill="#0a0a0c" />
+                <circle
+                  cx="225"
+                  cy="312"
+                  r="60"
+                  fill="none"
+                  stroke="#2d2d33"
+                  stroke-width="3"
+                />
+
+                <!-- glass -->
+                <circle cx="225" cy="312" r="54" fill="url(#pbGlass)" />
+                <g clip-path="url(#pbLensClip)">
+                  <circle
+                    cx="225"
+                    cy="312"
+                    r="46"
+                    fill="none"
+                    stroke="#9bb7c4"
+                    stroke-opacity=".25"
+                    stroke-width="1"
+                  />
+                  <circle
+                    cx="225"
+                    cy="312"
+                    r="38"
+                    fill="none"
+                    stroke="#9bb7c4"
+                    stroke-opacity=".18"
+                    stroke-width="1"
+                  />
+                  <circle cx="225" cy="312" r="28" fill="url(#pbCore)" />
+                  <circle cx="225" cy="312" r="18" fill="#05090c" />
+                  <circle
+                    cx="225"
+                    cy="312"
+                    r="53"
+                    fill="none"
+                    stroke="url(#pbCoat)"
+                    stroke-width="5"
+                  />
+                  <rect
+                    x="207"
+                    y="284"
+                    width="20"
+                    height="18"
+                    rx="4"
+                    fill="#fff"
+                    opacity=".45"
+                  />
+                  <circle cx="258" cy="342" r="4" fill="#fff" opacity=".3" />
+                  <circle
+                    class="pb-flash"
+                    cx="225"
+                    cy="312"
+                    r="54"
+                    fill="#fff"
+                  />
+                </g>
+                <ellipse
+                  cx="203"
+                  cy="285"
+                  rx="20"
+                  ry="8"
+                  fill="#fff"
+                  opacity=".22"
+                  transform="rotate(-35 203 285)"
+                />
+                <circle
+                  cx="225"
+                  cy="312"
+                  r="54"
+                  fill="none"
+                  stroke="#000"
+                  stroke-opacity=".6"
+                  stroke-width="2"
+                />
+
+                <!-- focus brackets -->
+                <g
+                  class="pb-focus"
+                  fill="none"
+                  stroke="#fff"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M203 300V290H213M237 290H247V300M247 324V334H237M213 334H203V324"
+                  />
+                </g>
+
+                <!-- flash glow -->
+                <circle
+                  class="pb-fglow"
+                  cx="323"
+                  cy="231"
+                  r="42"
+                  fill="url(#pbFlashG)"
+                />
+
+                <!-- slot lip: photo yahan se nikalti hai -->
+                <rect
+                  x="186"
+                  y="187"
+                  width="112"
+                  height="5"
+                  rx="2"
+                  fill="#050506"
+                />
+                <rect
+                  x="186"
+                  y="187"
+                  width="112"
+                  height="1"
+                  fill="#fff"
+                  opacity=".18"
+                />
+              </g>
+            </svg>
+          </div>
+
+          <!-- Right -->
+          <ul class="pb-col pb-col--r">
+            <li class="pb-item">
+              <span class="pb-ico" aria-hidden="true"
+                ><i class="bi bi-display"></i
+              ></span>
+              <div>
+                <h3>Improve Online Product Presentation</h3>
+                <p>
+                  Clear photographs help customers understand your products.
+                </p>
+              </div>
+            </li>
+            <li class="pb-item">
+              <span class="pb-ico" aria-hidden="true"
+                ><i class="bi bi-megaphone"></i
+              ></span>
+              <div>
+                <h3>Support Marketing Campaigns</h3>
+                <p>
+                  Use photographs for websites, social media, digital ads, and
+                  brochures.
+                </p>
+              </div>
+            </li>
+            <li class="pb-item">
+              <span class="pb-ico" aria-hidden="true"
+                ><i class="bi bi-shield-check"></i
+              ></span>
+              <div>
+                <h3>Build Customer Confidence</h3>
+                <p>
+                  Accurate product images help customers make informed
+                  decisions.
+                </p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <!-- ==================== FAQ (simple, plus box) ==================== -->
+    <section class="fqs-sec" id="faq-simple">
+      <div class="container">
+        <div class="fqs-head">
+          <span class="section-label">FAQ</span>
+          <h2 class="fqs-title">
+            Frequently Asked Questions About
+            <span class="highlight">Product &amp; Commercial Photography</span>
+          </h2>
+        </div>
+
+        <div class="fqs-list">
+          <details class="fqs-item" name="faq-list" open>
+            <summary class="fqs-q">
+              <span class="fqs-text"
+                >What are product photography services?</span
+              >
+            </summary>
+            <p class="fqs-a">
+              Product photography services involve capturing products
+              professionally for e-commerce websites, catalogues,
+              advertisements, and marketing materials.
+            </p>
+          </details>
+
+          <details class="fqs-item" name="faq-list">
+            <summary class="fqs-q">
+              <span class="fqs-text">What is commercial photography?</span>
+            </summary>
+            <p class="fqs-a">
+              Commercial photography creates visual content for business
+              promotion, advertising campaigns, and brand marketing.
+            </p>
+          </details>
+
+          <details class="fqs-item" name="faq-list">
+            <summary class="fqs-q">
+              <span class="fqs-text"
+                >What types of products does Say Cheese photograph?</span
+              >
+            </summary>
+            <p class="fqs-a">
+              We photograph jewellery, fashion, clothing, cosmetics, skincare,
+              food, beverages, accessories, and packaging.
+            </p>
+          </details>
+
+          <details class="fqs-item" name="faq-list">
+            <summary class="fqs-q">
+              <span class="fqs-text"
+                >Do you provide e-commerce product photography?</span
+              >
+            </summary>
+            <p class="fqs-a">
+              Yes, we offer e-commerce product photography with clean
+              backgrounds, multiple angles, close-ups, and lifestyle images.
+            </p>
+          </details>
+
+          <details class="fqs-item" name="faq-list">
+            <summary class="fqs-q">
+              <span class="fqs-text"
+                >Can you photograph jewellery, cosmetics, and food
+                products?</span
+              >
+            </summary>
+            <p class="fqs-a">
+              Yes, we cover jewellery, makeup, skincare, food, beverages,
+              desserts, and other product categories.
+            </p>
+          </details>
+
+          <details class="fqs-item" name="faq-list">
+            <summary class="fqs-q">
+              <span class="fqs-text"
+                >Can product photographs be used for online marketplaces?</span
+              >
+            </summary>
+            <p class="fqs-a">
+              Yes, photographs can be prepared for e-commerce platforms
+              according to the agreed image requirements.
+            </p>
+          </details>
+
+          <details class="fqs-item" name="faq-list">
+            <summary class="fqs-q">
+              <span class="fqs-text"
+                >Will my product photographs be professionally edited?</span
+              >
+            </summary>
+            <p class="fqs-a">
+              Yes, selected photographs are professionally edited to ensure a
+              clean and polished appearance while maintaining product accuracy.
+            </p>
+          </details>
+
+          <details class="fqs-item" name="faq-list">
+            <summary class="fqs-q">
+              <span class="fqs-text"
+                >How can I book product photography with Say Cheese?</span
+              >
+            </summary>
+            <p class="fqs-a">
+              Contact us by phone or email and share your product category,
+              number of products, and photography requirements.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+      <!-- ==================== MAIN FOOTER ==================== -->
+      <div class="footer-main">
+        <div class="footer-container">
+          <div class="footer-grid">
+            <!-- ================= BRAND ================= -->
+            <div class="footer-brand">
+              <a href="home.html" aria-label="Say Cheese home">
+                <img
+                  src="assets/images/logo-white-o.png"
+                  alt="Say Cheese Photography"
+                  width="800"
+                  height="480"
+                  loading="lazy"
+                />
+              </a>
+            </div>
+
+            <!-- ================= QUICK LINKS ================= -->
+            <nav class="footer-col" aria-label="Quick Links">
+              <h3 class="footer-title">Quick Links</h3>
+
+              <ul class="footer-links">
+                <li>
+                  <a href="home.html">Home</a>
+                </li>
+
+                <li>
+                  <a href="about.html">About Us</a>
+                </li>
+
+                <li>
+                  <a href="services.html">Services</a>
+                </li>
+
+                <li>
+                  <a href="portfolio.html">Portfolio</a>
+                </li>
+
+                <li>
+                  <a href="contact.html">Contact Us</a>
+                </li>
+              </ul>
+            </nav>
+
+            <!-- ================= GET IN TOUCH ================= -->
+            <div class="footer-col">
+              <h3 class="footer-title">Get in Touch</h3>
+
+              <ul class="footer-contact">
+                <li>
+                  <i class="bi bi-telephone-fill" aria-hidden="true"></i>
+
+                  <a href="tel:+917208726943"> +91 72087 26943 </a>
+                </li>
+
+                <li>
+                  <i class="bi bi-envelope-fill" aria-hidden="true"></i>
+
+                  <a href="mailto:hello@saycheese.in"> hello@saycheese.in </a>
+                </li>
+
+                <li>
+                  <i class="bi bi-geo-alt-fill" aria-hidden="true"></i>
+
+                  <span> Mumbai, Maharashtra </span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- ================= FOLLOW US ================= -->
+            <div class="footer-col footer-follow">
+              <h3 class="footer-title">Follow Us</h3>
+
+              <ul class="footer-social">
+                <li>
+                  <a
+                    href="#"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Instagram"
+                  >
+                    <i class="bi bi-instagram"></i>
+                  </a>
+                </li>
+
+                <li>
+                  <a
+                    href="#"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Facebook"
+                  >
+                    <i class="bi bi-facebook"></i>
+                  </a>
+                </li>
+
+                <li>
+                  <a
+                    href="#"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="YouTube"
+                  >
+                    <i class="bi bi-youtube"></i>
+                  </a>
+                </li>
+
+                <li>
+                  <a
+                    href="#"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="LinkedIn"
+                  >
+                    <i class="bi bi-linkedin"></i>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== BOTTOM BAR ==================== -->
+      <div class="footer-bottom">
+        <div class="footer-container footer-bottom-inner">
+          <p class="footer-copy">
+            &copy;
+            <span id="year">2025</span>
+            Say Cheese. All Rights Reserved.
+          </p>
+
+          <ul class="footer-tags">
+            <li>Photography</li>
+            <li>Videography</li>
+            <li>Memories Forever</li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Custom JS -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      defer
+    ></script>
+    <script src="js/script.js" defer></script>
+  </body>
+</html>
