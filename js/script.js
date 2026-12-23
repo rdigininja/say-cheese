@@ -1903,12 +1903,12 @@ document.querySelectorAll(".ps-block").forEach((block) => {
   const stops = ["films", "portfolio", "why-choose-us", "production-house", "testimonials", "faq"]
     .map((id) => document.getElementById(id))
     .filter(Boolean)
-    .map((sec, i) => {
+    .map((sec) => {
       const el = document.createElement("canvas");
       el.className = "cam-stop";
       el.setAttribute("aria-hidden", "true");
       sec.prepend(el);
-      return { el, ctx: el.getContext("2d"), side: i % 2 ? 1 : -1, p: -1, w: 0, h: 0 };
+      return { el, ctx: el.getContext("2d"), id: sec.id, p: -1, w: 0, h: 0 };
     });
 
   const smooth = (t) => t * t * (3 - 2 * t);
@@ -2337,20 +2337,218 @@ document.querySelectorAll(".ps-block").forEach((block) => {
       if (!covered) renderer.render(scene, camera);
     }
 
-    /* ---------- baaki sections ka camera ---------- */
+    /* ---------- baaki sections ka camera: har section me alag scene (GSAP MotionPath + CustomEase) ----------
+       films = dolly + film strip | portfolio = drop + prints | why = exploded view
+       production = viewfinder + beam | testimonials = orbit | faq = macro lens */
     const stopCam = new THREE.PerspectiveCamera(FOV, 1, 0.05, 60);
     const LAMP = new THREE.Vector3(-0.66, 0.74, 0.62);
+    const DARK = "#171717", YEL = "#feb602";
+    if (window.MotionPathPlugin) gsap.registerPlugin(window.MotionPathPlugin);
+    let glide = "power3.inOut", drop = "bounce.out";
+    if (window.CustomEase) {
+      gsap.registerPlugin(window.CustomEase);
+      glide = window.CustomEase.create("camGlide", "M0,0 C0.6,0 0.1,1 1,1");
+      drop = window.CustomEase.create("camDrop", "M0,0 C0.3,0 0.42,0.9 0.5,1 0.58,0.88 0.68,0.88 0.75,1 0.82,0.965 0.88,0.965 1,1");
+    }
+
+    // exploded view ke parts (0 = juda hua, 1 = poora khula)
+    const bodyParts = group.children.filter((m) => m !== lens).map((m) => {
+      const { x, y, z } = m.position;
+      const up = y >= 0.95 ? (x === 0 ? 0.28 : 0.62) : 0;
+      return { m, y, z, up, out: !up && z > 0.55 ? 0.35 : 0 };
+    });
+    const lensParts = lens.children.map((m) => ({ m, y: m.position.y }));
+    const lensZ = lens.position.z;
+    let exNow = 0;
+    function explode(k) {
+      if (k === exNow) return;
+      exNow = k;
+      bodyParts.forEach((b) => { b.m.position.y = b.y + b.up * k; b.m.position.z = b.z + b.out * k; });
+      lensParts.forEach((l) => { l.m.position.y = l.y * (1 + 0.75 * k); });
+      lens.position.z = lensZ + 0.7 * k;
+    }
+
+    // page ki apni photos (jo load ho chuki hain) strip / prints me dikhti hain
+    const pics = (sel) => [...document.querySelectorAll(sel)];
+    const cover = (c, img, x, y, w, h) => {
+      if (!img || !img.complete || !img.naturalWidth) { c.fillStyle = "#e9d8ac"; c.fillRect(x, y, w, h); return; }
+      const k = Math.max(w / img.naturalWidth, h / img.naturalHeight), sw = w / k, sh = h / k;
+      c.drawImage(img, (img.naturalWidth - sw) / 2, (img.naturalHeight - sh) * 0.3, sw, sh, x, y, w, h);
+    };
+    const line = (c, color, width, alpha = 1) => { c.strokeStyle = color; c.lineWidth = width; c.globalAlpha = alpha; };
+
+    const SCENES = {
+      /* 1) camera ek curve par dolly karta hai, peeche film strip chalti hai */
+      films: {
+        init: { x: -1, y: 0.5, ry: -4.6, rz: -0.25, strip: 0 },
+        build: (tl, a) => tl
+          .to(a, { motionPath: window.MotionPathPlugin
+            ? { path: [{ x: -1, y: 0.5 }, { x: -0.45, y: -0.35 }, { x: 0.28, y: 0.3 }, { x: 0, y: 0 }], curviness: 1.4 } : undefined,
+            ...(window.MotionPathPlugin ? {} : { x: 0, y: 0 }), duration: 0.5, ease: "power2.out" }, 0.02)
+          .to(a, { ry: -0.35, rz: 0, duration: 0.52, ease: "power2.out" }, 0.02)
+          .to(a, { ry: 0.45, duration: 0.42, ease: "sine.inOut" }, 0.56),
+        back(c, w, h, a, p, s) {
+          const sh = h * 0.56, fw = sh * 0.62, step = fw + 8, n = Math.ceil(w / step) + 4;
+          const off = (p * step * 4.5) % step, first = Math.floor(p * 4.5);
+          c.translate(w / 2, h / 2); c.rotate(-0.07);
+          c.fillStyle = DARK; c.fillRect(-w, -sh / 2, w * 2, sh);
+          for (let i = 0; i < n; i++) {
+            const x = -w / 2 - step * 2 + i * step + off;
+            cover(c, s.imgs[(((i - first) % s.imgs.length) + s.imgs.length) % s.imgs.length], x, -sh / 2 + 15, fw, sh - 30);
+          }
+          c.fillStyle = "#fff6dd";
+          for (let x = -w - 20 + ((p * step * 4.5) % 16); x < w; x += 16) { c.fillRect(x, -sh / 2 + 4, 8, 7); c.fillRect(x, sh / 2 - 11, 8, 7); }
+        }
+      },
+
+      /* 2) camera upar se girta hai, flash, aur prints bahar nikalte hain */
+      portfolio: {
+        init: { y: 5, ry: 0.9, rz: 0.35, fan: 0 },
+        build: (tl, a) => tl
+          .to(a, { y: 0, duration: 0.36, ease: drop }, 0.06)
+          .to(a, { ry: -0.12, rz: 0, duration: 0.34, ease: "power2.out" }, 0.08)
+          .to(a, { flash: 1, duration: 0.04 }, 0.42)
+          .to(a, { flash: 0, duration: 0.12 }, 0.46)
+          .to(a, { fan: 1, duration: 0.26, ease: "back.out(1.5)" }, 0.44)
+          .to(a, { ry: 0.3, duration: 0.3, ease: "sine.inOut" }, 0.68),
+        back(c, w, h, a, p, s) {
+          if (a.fan <= 0) return;
+          const pw = h * 0.36, ph = pw * 1.22, reach = Math.min(w * 0.36, h * 1.25);
+          [[-1, 0.02, -0.2], [1, 0.02, 0.2], [-0.56, -0.05, -0.09], [0.56, -0.05, 0.09]].forEach(([dx, dy, r], i) => {
+            c.save();
+            c.translate(w / 2 + dx * reach * a.fan, h * (0.5 + dy + (1 - a.fan) * 0.1));
+            c.rotate(r * a.fan); c.scale(0.5 + 0.5 * a.fan, 0.5 + 0.5 * a.fan);
+            c.shadowColor = "rgba(0,0,0,.22)"; c.shadowBlur = 14; c.shadowOffsetY = 5;
+            c.fillStyle = "#fff"; c.fillRect(-pw / 2, -ph / 2, pw, ph);
+            c.shadowColor = "transparent";
+            cover(c, s.imgs[i % s.imgs.length], -pw / 2 + 5, -ph / 2 + 5, pw - 10, ph - 24);
+            c.restore();
+          });
+        }
+      },
+
+      /* 3) camera ke parts khulte hain aur wapas jud jaate hain */
+      "why-choose-us": {
+        init: { ry: -0.2, s: 0.55, ex: 0, x: 0 },
+        build: (tl, a) => tl
+          .to(a, { s: 0.92, ry: 0.95, duration: 0.24, ease: "power2.out" }, 0.04)
+          .to(a, { ex: 1, ux: -0.95, duration: 0.24, ease: glide }, 0.2)
+          .to(a, { ry: 0.7, duration: 0.2, ease: "none" }, 0.42)
+          .to(a, { ex: 0, ux: 0, duration: 0.18, ease: "back.in(1.3)" }, 0.6)
+          .to(a, { ring: 1, duration: 0.2, ease: "power2.out" }, 0.77)
+          .to(a, { ry: -0.25, s: 1, duration: 0.2, ease: "power2.out" }, 0.76),
+        back(c, w, h, a, p) {
+          const cx = w / 2, cy = h / 2, R = h * 0.46;
+          line(c, DARK, 1, 0.22);
+          c.setLineDash([3, 6]);
+          c.beginPath(); c.moveTo(cx - Math.min(w * 0.46, h * 1.5), cy); c.lineTo(cx + Math.min(w * 0.46, h * 1.5), cy);
+          c.moveTo(cx, 4); c.lineTo(cx, h - 4); c.stroke();
+          c.setLineDash([]);
+          line(c, YEL, 2.5, 1);
+          c.beginPath(); c.arc(cx, cy, R, -PI / 2, -PI / 2 + PI * 2 * clamp(p / 0.7)); c.stroke();
+          if (a.ring > 0 && a.ring < 1) { line(c, YEL, 5, 1 - a.ring); c.beginPath(); c.arc(cx, cy, R * (0.8 + 0.8 * a.ring), 0, PI * 2); c.stroke(); }
+        }
+      },
+
+      /* 4) viewfinder ke andar camera pan karta hai, lens se roshni */
+      "production-house": {
+        init: { ry: 1.25, s: 0.7, hud: 0, beam: 0 },
+        build: (tl, a) => tl
+          .to(a, { hud: 1, duration: 0.24, ease: glide }, 0.06)
+          .to(a, { s: 0.95, duration: 0.3, ease: "power2.out" }, 0.06)
+          .to(a, { beam: 1, duration: 0.14, ease: "power2.out" }, 0.22)
+          .to(a, { ry: -0.95, duration: 0.5, ease: "sine.inOut" }, 0.2)
+          .to(a, { beam: 0, duration: 0.12 }, 0.7)
+          .to(a, { ry: 0, duration: 0.24, ease: "power2.inOut" }, 0.72),
+        front(c, w, h, a, p, s, at) {
+          if (a.beam > 0.01) {
+            const [lx, ly] = at(OPEN_C), dir = Math.sin(a.ry), len = h * 1.5;
+            c.globalCompositeOperation = "lighter";
+            c.globalAlpha = a.beam * clamp((Math.abs(dir) - 0.3) * 2.6);
+            const ex = lx + Math.sign(dir) * len, g = c.createLinearGradient(lx, 0, ex, 0);
+            g.addColorStop(0, "rgba(255,214,110,.75)"); g.addColorStop(1, "rgba(255,190,40,0)");
+            c.fillStyle = g;
+            c.beginPath(); c.moveTo(lx, ly - h * 0.1); c.lineTo(ex, ly - h * 0.5); c.lineTo(ex, ly + h * 0.5); c.lineTo(lx, ly + h * 0.1); c.fill();
+            c.globalCompositeOperation = "source-over";
+          }
+          const hw = Math.min(w * 0.44, h * 1.15) * (1.25 - 0.25 * a.hud), hh = h * 0.46, L = h * 0.13, cx = w / 2, cy = h / 2;
+          line(c, "#fff", 2.5, a.hud);
+          [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([sx, sy]) => {
+            c.beginPath(); c.moveTo(cx + sx * hw, cy + sy * (hh - L)); c.lineTo(cx + sx * hw, cy + sy * hh); c.lineTo(cx + sx * (hw - L), cy + sy * hh); c.stroke();
+          });
+          c.font = '600 12px "Poppins",sans-serif'; c.textBaseline = "middle";
+          c.fillStyle = "#ff4d4d"; c.beginPath(); c.arc(cx - hw + 16, cy - hh + 16, 5, 0, PI * 2); c.fill();
+          c.fillStyle = "#fff"; c.textAlign = "left"; c.fillText("REC", cx - hw + 27, cy - hh + 17);
+          const f = Math.round(p * 240), z = (v) => String(v).padStart(2, "0");
+          c.textAlign = "right"; c.fillText("00:" + z(Math.floor(f / 24)) + ":" + z(f % 24), cx + hw - 12, cy + hh - 16);
+        }
+      },
+
+      /* 5) dil camera ke chaaron taraf ghoomte hain, camera poora 360 */
+      testimonials: {
+        init: { ry: -3.6, s: 0.4, orbit: -2.4, spread: 0 },
+        build: (tl, a) => tl
+          .to(a, { s: 0.88, spread: 1, duration: 0.34, ease: "back.out(1.4)" }, 0.05)
+          .to(a, { ry: -0.2, duration: 0.5, ease: "power2.out" }, 0.05)
+          .to(a, { orbit: 3.2, duration: 0.95, ease: "none" }, 0.05)
+          .to(a, { ry: 0.35, duration: 0.34, ease: "sine.inOut" }, 0.6),
+        hearts(c, w, h, a, front) {
+          const rx = Math.min(w * 0.38, h * 0.95) * a.spread, ry = h * 0.2 * a.spread;
+          if (!front) {
+            line(c, YEL, 1.5, 0.7 * a.spread); c.save(); c.translate(w / 2, h / 2); c.rotate(-0.16);
+            c.beginPath(); c.ellipse(0, 0, rx, ry, 0, 0, PI * 2); c.stroke(); c.restore();
+          }
+          for (let i = 0; i < 5; i++) {
+            const t = a.orbit + (i * PI * 2) / 5, d = Math.sin(t);
+            if (d > 0 !== front) continue;
+            const k = h * 0.0052 * (0.75 + 0.4 * d) * a.spread;
+            c.save(); c.translate(w / 2, h / 2); c.rotate(-0.16); c.translate(Math.cos(t) * rx, d * ry); c.rotate(0.16); c.scale(k, k);
+            c.globalAlpha = 1; c.fillStyle = d > 0 ? YEL : "#e5a200";
+            c.beginPath(); c.moveTo(0, 9); c.bezierCurveTo(-16, -2, -9, -14, 0, -6); c.bezierCurveTo(9, -14, 16, -2, 0, 9); c.fill();
+            c.restore();
+          }
+        },
+        back(c, w, h, a) { this.hearts(c, w, h, a, false); },
+        front(c, w, h, a) { this.hearts(c, w, h, a, true); }
+      },
+
+      /* 6) macro: lens bahut paas se, phir camera door jaata hai aur "haan" me sir hilata hai */
+      faq: {
+        init: { s: 3, ry: 0, rx: 0, ring: 0, loupe: 0.3 },
+        build: (tl, a) => tl
+          .to(a, { loupe: 1, duration: 0.26, ease: "power2.out" }, 0.03)
+          .to(a, { ring: 1, duration: 0.6, ease: glide }, 0.05)
+          .to(a, { s: 0.9, duration: 0.42, ease: glide }, 0.16)
+          .to(a, { rx: 0.27, duration: 0.07, repeat: 3, yoyo: true, ease: "sine.inOut" }, 0.58)
+          .to(a, { ry: -0.35, duration: 0.14, ease: "power2.out" }, 0.86),
+        back(c, w, h, a) {
+          const R = h * 0.47 * a.loupe;
+          c.fillStyle = "#fff1cc"; c.beginPath(); c.arc(w / 2, h / 2, R, 0, PI * 2); c.fill();
+          c.beginPath(); c.arc(w / 2, h / 2, R, 0, PI * 2); c.clip();     // camera isi gol lens ke andar dikhta hai
+        },
+        front(c, w, h, a) {
+          const R = h * 0.47 * a.loupe;
+          line(c, YEL, 4); c.beginPath(); c.arc(w / 2, h / 2, R, 0, PI * 2); c.stroke();
+          c.translate(w / 2, h / 2); c.rotate(a.ring * 2.4);
+          for (let i = 0; i < 48; i++) {
+            const on = i / 48 <= a.ring, big = i % 4 === 0;
+            line(c, on ? YEL : DARK, big ? 2.5 : 1.5, on ? 1 : 0.18);
+            c.beginPath(); c.moveTo(0, -R + 5); c.lineTo(0, -R + (big ? 14 : 10)); c.stroke();
+            c.rotate((PI * 2) / 48);
+          }
+        }
+      }
+    };
+
     stops.forEach((s) => {
-      // x: -1..1 (screen ke bahar -> center -> doosri taraf bahar)
-      s.st = { x: s.side, ry: s.side * 1.5, rz: s.side * -0.3, disc: 0, flash: 0 };
-      s.tl = gsap.timeline({ paused: true })
-        .to(s.st, { x: 0, ry: -0.3, rz: 0, duration: 0.40, ease: "power2.out" }, 0.04)
-        .to(s.st, { disc: 1, duration: 0.24, ease: "back.out(1.6)" }, 0.18)
-        .to(s.st, { ry: 0.3, duration: 0.32, ease: "sine.inOut" }, 0.44)
-        .to(s.st, { flash: 1, duration: 0.05, ease: "power2.out" }, 0.50)
-        .to(s.st, { flash: 0, duration: 0.12, ease: "power1.in" }, 0.55)
-        .to(s.st, { x: -s.side, ry: s.side * -1.3, rz: s.side * 0.25, duration: 0.24, ease: "power2.in" }, 0.76)
-        .to(s.st, { disc: 0, duration: 0.16, ease: "power2.in" }, 0.84);
+      s.scene = SCENES[s.id];
+      s.st = { x: 0, y: 0, ux: 0, rx: 0.1, ry: 0, rz: 0, s: 1, ex: 0, ring: 0, flash: 0, ...s.scene.init };
+      s.imgs = pics(s.id === "films" ? "#films .film-poster img" : "#portfolio .pg-item img");
+      if (s.id === "films") s.imgs = s.imgs.slice(0, 3);
+      if (s.id === "portfolio") s.imgs = [...new Map(s.imgs.map((im) => [im.src, im])).values()];
+      s.tl = gsap.timeline({ paused: true });
+      s.scene.build(s.tl, s.st);
+      s.tl.set({}, {}, 1);                                         // timeline ki lambai hamesha 1
     });
 
     let stopLast = 0;
@@ -2371,14 +2569,17 @@ document.querySelectorAll(".ps-block").forEach((block) => {
         if (resized) { s.w = w; s.h = h; s.el.width = Math.round(w * pr0); s.el.height = Math.round(h * pr0); }
         s.tl.progress(s.p);
 
-        const a = s.st, ppu = (h * 0.72) / 3, half = w / 2 + 2.6 * ppu;
-        rig.position.set((a.x * half) / ppu, -0.22, 0);
-        rig.rotation.set(0.1, a.ry, a.rz);
+        const a = s.st, ppu = h * 0.215 * a.s, half = w / 2 + 2.6 * ppu;
+        explode(a.ex);
+        rig.position.set((a.x * half) / ppu + a.ux, a.y - 0.2, 0);
+        // macro me lens ka center hi beech me rahe
+        if (a.s > 1) { const m = Math.min(1, (a.s - 1) / 0.6); rig.position.x -= 0.15 * m; rig.position.y += 0.26 * m; }
+        rig.rotation.set(a.rx, a.ry, a.rz);
         ringTex.rotation = s.p * 4;
         M.flash.emissiveIntensity = 0.4 + a.flash * 3;
         rig.updateMatrixWorld(true);
         stopCam.aspect = w / h;
-        stopCam.position.z = h / (2 * Math.tan((FOV * PI) / 360)) / ppu;
+        stopCam.position.z = h / (2 * Math.tan((FOV * PI) / 360)) / ppu + (a.s > 1 ? 1.2 : 0);
         stopCam.updateProjectionMatrix();
         stopCam.updateMatrixWorld();
 
@@ -2389,23 +2590,31 @@ document.querySelectorAll(".ps-block").forEach((block) => {
         renderer.render(scene, stopCam);
 
         const c = s.ctx, cw = s.el.width, ch = s.el.height;
+        const at = (v) => { V3.copy(v); rig.localToWorld(V3).project(stopCam); return [(V3.x * 0.5 + 0.5) * w, (-V3.y * 0.5 + 0.5) * h]; };
+        c.setTransform(1, 0, 0, 1, 0, 0);
         c.clearRect(0, 0, cw, ch);
-        if (a.disc > 0) {
-          c.fillStyle = "#feb602";
-          c.beginPath(); c.arc(cw / 2, ch * 0.5, ch * 0.44 * a.disc, 0, PI * 2); c.fill();
-        }
+        c.save();                                                  // clip (faq) camera tak hi rahe
+        const css = () => { c.setTransform(cw / w, 0, 0, ch / h, 0, 0); c.globalAlpha = 1; };
+        css();
+        if (s.scene.back) s.scene.back(c, w, h, a, s.p, s);
+        c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1;
         c.drawImage(cvs, 0, cvs.height - ch, cw, ch, 0, 0, cw, ch);
+        c.restore();
+        c.save(); css();
+        if (s.scene.front) s.scene.front(c, w, h, a, s.p, s, at);
+        c.restore();
         if (a.flash > 0.01) {
-          V3.copy(LAMP); rig.localToWorld(V3).project(stopCam);
-          const fx = (V3.x * 0.5 + 0.5) * cw, fy = (-V3.y * 0.5 + 0.5) * ch, fr = ch * 0.42;
-          const g = c.createRadialGradient(fx, fy, 0, fx, fy, fr);
+          c.save(); css();
+          const [fx, fy] = at(LAMP), fr = h * 0.42, g = c.createRadialGradient(fx, fy, 0, fx, fy, fr);
           g.addColorStop(0, "rgba(255,255,255," + (0.95 * a.flash).toFixed(3) + ")");
           g.addColorStop(0.25, "rgba(255,244,205," + (0.6 * a.flash).toFixed(3) + ")");
           g.addColorStop(1, "rgba(255,235,170,0)");
           c.fillStyle = g; c.fillRect(fx - fr, fy - fr, fr * 2, fr * 2);
+          c.restore();
         }
 
         // hero ke liye sab wapas
+        explode(0);
         renderer.setScissorTest(false);
         renderer.setViewport(0, 0, W, H);
         rig.position.set(0, 0, 0);
