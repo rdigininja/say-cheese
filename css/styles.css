@@ -9826,3 +9826,32 @@ html.lb-open {
     animation: none;
   }
 }
+/* =========================================
+   HOME: SECTION ANIMATIONS (js/script.js ke end me "HOME SECTION ANIMATIONS")
+========================================= */
+/* animation chalte waqt element ki apni CSS transition band (GSAP se takraye nahi) */
+.fx-run{transition:none !important}
+
+/* heading ke neeche ki line khud banti hai */
+.fx-draw::after{clip-path:inset(-4px 100% -4px 0)}
+.fx-draw.is-in::after{clip-path:inset(-4px 0 -4px 0);transition:clip-path .9s cubic-bezier(.65,0,.35,1) .15s}
+
+/* About: camera ka focus frame */
+.fx-focus{position:relative;overflow:hidden;border-radius:var(--radius-md)}
+.fx-focus__box{position:absolute;inset:14%;z-index:2;color:#fff;pointer-events:none}
+.fx-focus__box i{position:absolute;width:clamp(26px,7vw,44px);aspect-ratio:1;border:solid currentColor;border-width:3px 0 0 3px;filter:drop-shadow(0 1px 3px rgba(0,0,0,.45))}
+.fx-focus__box i:nth-child(1){top:0;left:0}
+.fx-focus__box i:nth-child(2){top:0;right:0;rotate:90deg}
+.fx-focus__box i:nth-child(3){right:0;bottom:0;rotate:180deg}
+.fx-focus__box i:nth-child(4){bottom:0;left:0;rotate:270deg}
+
+/* Why: photos pehle ek stack me, phir fan ki tarah khulti hain */
+.wcu-photos.fx-stack{--a-move:translate(12%,2%) rotate(0deg);--b-move:translate(12%,2%) rotate(0deg)}
+
+/* Production: clapperboard */
+.fx-clap{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;background:#141414;color:#fff;pointer-events:none}
+.fx-clap__arm,.fx-clap__bar{flex:none;height:15%;background:repeating-linear-gradient(115deg,#fff 0 28px,#141414 28px 56px)}
+.fx-clap__arm{transform-origin:0 100%;border-bottom:2px solid #141414}
+.fx-clap__bar{background:repeating-linear-gradient(65deg,#feb602 0 28px,#141414 28px 56px)}
+.fx-clap__txt{display:grid;flex:1;place-content:center;gap:8px;text-align:center;font-weight:700;font-size:clamp(22px,6vw,38px);line-height:1.1;letter-spacing:.04em}
+.fx-clap__txt small{font-size:clamp(12px,3.2vw,15px);font-weight:500;letter-spacing:.12em;color:#feb602}

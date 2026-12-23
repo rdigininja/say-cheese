@@ -2437,3 +2437,178 @@ document.querySelectorAll(".ps-block").forEach((block) => {
     : Promise.resolve();
   fonts.then(() => start().catch((e) => { console.error("init error:", e); wrap.classList.add("is-static"); }));
 })();
+
+/* ============ HOME SECTION ANIMATIONS ============
+   har section ka alag camera/film wala animation, screen par aate hi ek baar chalta hai
+   paragraph text kabhi chhupta ya hilta nahi, taaki aaram se padha ja sake
+*/
+(() => {
+  const gsap = window.gsap;
+  if (!document.getElementById("scHero") || !gsap || !("IntersectionObserver" in window)) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const $ = (s, root = document) => root.querySelector(s);
+  const $$ = (s, root = document) => [...root.querySelectorAll(s)];
+
+  // el screen par aaye to play ek baar (scroll position save nahi hoti, isliye layout badalne par bhi sahi chalta hai)
+  const onView = (el, play, bottom = 18) => {
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((en) => en.isIntersecting)) return;
+      io.disconnect();
+      play();
+    }, { rootMargin: "0px 0px -" + bottom + "% 0px" });
+    io.observe(el);
+  };
+  // animation ke baad inline styles hata do: hover / slider pehle jaise chalte hain
+  const prep = (els) => els.forEach((el) => el.classList.add("fx-run"));
+  const done = (els, props) => () => {
+    gsap.set(els, { clearProps: props });
+    requestAnimationFrame(() => els.forEach((el) => el.classList.remove("fx-run")));
+  };
+
+  /* headings: yellow line draw */
+  $$("section:not(#scHero) .highlight").forEach((el) => {
+    el.classList.add("fx-draw");
+    onView(el, () => el.classList.add("is-in"), 12);
+  });
+
+  /* 1) About: autofocus (blur -> focus frame lock -> sharp) */
+  const about = $("#about .about-img"), aboutImg = about && $("img", about);
+  if (aboutImg) {
+    about.classList.add("fx-focus");
+    const frame = document.createElement("span");
+    frame.className = "fx-focus__box";
+    frame.setAttribute("aria-hidden", "true");
+    frame.innerHTML = "<i></i><i></i><i></i><i></i>";
+    about.append(frame);
+    gsap.set(aboutImg, { filter: "blur(9px)", scale: 1.1 });
+    gsap.set(frame, { autoAlpha: 0, scale: 1.3 });
+    onView(about, () => {
+      gsap.timeline({ onComplete: () => { frame.remove(); gsap.set(aboutImg, { clearProps: "filter,transform" }); } })
+        .to(frame, { autoAlpha: 1, duration: 0.25 })
+        .to(frame, { scale: 0.82, duration: 0.5, ease: "power2.inOut" })
+        .to(frame, { scale: 1, duration: 0.35, ease: "power2.out" })
+        .to(aboutImg, { filter: "blur(0px)", scale: 1, duration: 0.8, ease: "power2.out" }, 0.45)
+        .to(frame, { color: "#feb602", duration: 0.01 })
+        .to(frame, { autoAlpha: 0.25, duration: 0.09, repeat: 3, yoyo: true })
+        .to(frame, { autoAlpha: 0, duration: 0.35 }, "+=0.45");
+    }, 28);
+  }
+
+  /* 2) Films: cinema screen (kaali patti beech se khulti hai) */
+  const slider = $("#filmSlider");
+  if (slider) {
+    const posters = $$(".film-poster", slider), imgs = posters.map((p) => $("img", p)).filter(Boolean);
+    const labels = $$(".film-label", slider);
+    prep(imgs);
+    gsap.set(posters, { clipPath: "inset(47% 0% 47% 0% round 6px)" });
+    gsap.set(imgs, { scale: 1.3 });
+    gsap.set(labels, { autoAlpha: 0 });
+    onView(slider, () => {
+      gsap.timeline()
+        .to(posters, { clipPath: "inset(0% 0% 0% 0% round 6px)", duration: 1.1, ease: "power3.inOut", stagger: 0.14, onComplete: done(posters, "clipPath") })
+        .to(imgs, { scale: 1, duration: 1.5, ease: "power2.out", stagger: 0.14, onComplete: done(imgs, "transform") }, 0.1)
+        .to(labels, { autoAlpha: 1, duration: 0.5, stagger: 0.14, clearProps: "opacity,visibility" }, 0.8);
+    }, 25);
+  }
+
+  /* 3) Portfolio: polaroid (khaali print girta hai, phir photo develop hoti hai) */
+  $$("#portfolio .pg-item").forEach((item, i) => {
+    const img = $("img", item);
+    if (!img) return;
+    prep([img]);
+    gsap.set(item, { y: 46, rotation: i % 2 ? 5 : -5, scale: 0.92 });
+    gsap.set(img, { opacity: 0 });
+    onView(item, () => {
+      gsap.to(item, { y: 0, rotation: 0, scale: 1, duration: 0.8, ease: "back.out(1.5)", clearProps: "transform" });
+      gsap.to(img, { opacity: 1, duration: 1.3, delay: 0.3, ease: "power1.inOut", onComplete: done([img], "opacity") });
+    }, 6);
+  });
+
+  /* 4) Why: photo stack fan ki tarah khulta hai + icons shutter ki tarah ghoomte hain */
+  const photos = $("#wcuPhotos");
+  if (photos) {
+    photos.classList.add("fx-stack");
+    onView(photos, () => photos.classList.remove("fx-stack"), 38);
+  }
+  $$("#why-choose-us .wcu-item").forEach((item) => {
+    const icon = $(".wcu-icon", item);
+    if (!icon) return;
+    prep([icon]);
+    gsap.set(icon, { scale: 0, rotation: -200, borderRadius: "50%" });
+    onView(item, () => gsap.to(icon, { scale: 1, rotation: 0, borderRadius: "14px", duration: 0.9, ease: "back.out(1.7)", onComplete: done([icon], "transform,borderRadius") }), 10);
+  });
+
+  /* 5) Production: clapperboard "action!" + chips */
+  const frame = $("#production-house .ph-frame");
+  if (frame) {
+    const clap = document.createElement("div");
+    clap.className = "fx-clap";
+    clap.setAttribute("aria-hidden", "true");
+    clap.innerHTML = '<div class="fx-clap__arm"></div><div class="fx-clap__bar"></div><div class="fx-clap__txt">SAY CHEESE<small>SCENE 01 · TAKE 01</small></div>';
+    frame.append(clap);
+    const arm = clap.firstElementChild;
+    gsap.set(arm, { rotation: -13 });
+    onView(frame, () => {
+      gsap.timeline({ onComplete: () => clap.remove() })
+        .to(arm, { rotation: -20, duration: 0.35, ease: "power2.out" }, 0.25)
+        .to(arm, { rotation: 0, duration: 0.13, ease: "power4.in" })
+        .to(clap, { y: 5, duration: 0.05, repeat: 3, yoyo: true })
+        .to(clap, { yPercent: -101, duration: 0.75, ease: "power3.inOut" }, "+=0.35");
+    }, 38);
+  }
+  const chipBox = $("#production-house .ph-chips");
+  if (chipBox) {
+    const chips = $$("li", chipBox);
+    gsap.set(chips, { scale: 0.4, autoAlpha: 0 });
+    onView(chipBox, () => gsap.to(chips, { scale: 1, autoAlpha: 1, duration: 0.55, ease: "back.out(2)", stagger: 0.08, clearProps: "transform,opacity,visibility" }), 8);
+  }
+
+  /* 6) Testimonials: photo seedhi hoti hai, dil ek-ek karke bharte hain, quote shabd-shabd ubharta hai */
+  const stage = $("#tmSlider");
+  if (stage) {
+    // slider baad me slides ki copy (clone) banata hai, isliye play ke waqt dobara dhoondhte hain
+    const pics = () => $$(".tm-photo", stage), hearts = () => $$(".tm-slide", stage).map((s) => $$(".tm-hearts i", s));
+    const words = () => $$(".tm-slide", stage).map((s) => $$(".fx-w", s)).filter((w) => w.length);
+    const quote = $(".tm-quote p", stage);
+    if (quote && !quote.children.length) {
+      const list = quote.textContent.trim().split(/\s+/);
+      quote.textContent = "";
+      list.forEach((w, i) => {
+        const el = document.createElement("span");
+        el.className = "fx-w";
+        el.textContent = w;
+        quote.append(el, i < list.length - 1 ? " " : "");
+      });
+    }
+    gsap.set(pics(), { rotation: 7, scale: 0.86 });
+    gsap.set(hearts().flat(), { scale: 0, display: "inline-block" });
+    gsap.set(words().flat(), { opacity: 0.3 });
+    onView(stage, () => gsap.to(pics(), { rotation: 0, scale: 1, duration: 1.1, ease: "elastic.out(1,0.65)", clearProps: "transform" }), 25);
+    onView(quote || stage, () => {
+      hearts().forEach((h) => gsap.to(h, { scale: 1, duration: 0.6, ease: "back.out(3.5)", stagger: 0.1, clearProps: "transform,display" }));
+      words().forEach((w) => gsap.to(w, { opacity: 1, duration: 0.35, stagger: 0.035, clearProps: "opacity" }));
+    }, 12);
+  }
+
+  /* 7) Book a Memory: lens ka iris khulta hai */
+  const cta = $("#book-a-memory");
+  if (cta) {
+    const badge = $(".cta-badge", cta);
+    gsap.set(cta, { clipPath: "circle(16% at 50% 50%)" });
+    onView(cta, () => {
+      gsap.to(cta, { clipPath: "circle(76% at 50% 50%)", duration: 1.3, ease: "power2.inOut", clearProps: "clipPath" });
+      if (badge) gsap.fromTo(badge, { rotation: -180 }, { rotation: 0, duration: 1.2, delay: 0.4, ease: "back.out(1.6)", clearProps: "rotate,transform" });
+    }, 38);
+  }
+
+  /* 8) FAQ: album ke panno ki tarah palat kar khulte hain */
+  $$("#faq .faq-item").forEach((item, i) => {
+    prep([item]);
+    gsap.set(item, { rotationX: -75, autoAlpha: 0, transformPerspective: 900, transformOrigin: "50% 0%" });
+    onView(item.parentElement, () => gsap.to(item, {
+      rotationX: 0, autoAlpha: 1, duration: 0.8, delay: (i % 3) * 0.13, ease: "back.out(1.3)",
+      onComplete: done([item], "transform,opacity,visibility,transformOrigin")
+    }), 10);
+  });
+})();
