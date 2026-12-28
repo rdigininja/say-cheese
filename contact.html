@@ -227,116 +227,73 @@
         </div>
 
         <div class="cf-wrap">
-          <!-- Left: arch image -->
+          <!-- Left: photo + viewfinder frame -->
           <figure class="cf-media">
             <img
-              src="assets/images/contact-form1.png"
+              src="assets/images/contact-form.webp"
               alt="Happy couple captured by Say Cheese Photography"
-              width="900"
-              height="1200"
+              width="1000"
+              height="1400"
               loading="lazy"
               decoding="async"
             />
+            <span class="cf-frame" aria-hidden="true"></span>
           </figure>
 
-          <!-- Right: form card -->
+          <!-- Right: form. send-enquiry.php isse studio ke email par bhejta hai -->
           <div class="cf-card">
-            <!-- Bharne par WhatsApp khulta hai (number: js/script.js, BOOKING_WHATSAPP) -->
-            <form class="cf-form" id="contactForm" action="#" method="post" novalidate>
+            <form class="cf-form" id="contactForm" action="send-enquiry.php" method="post">
+              <input type="hidden" name="form" value="Contact page" />
+              <fieldset class="cf-pick" id="cfService" data-msg="Please choose a service" aria-describedby="cfServiceErr">
+                <legend>What are we shooting?</legend>
+                <div class="cf-pills">
+                  <label><input type="radio" name="service" value="Weddings" required /><span><i class="bi bi-heart" aria-hidden="true"></i>Weddings</span></label>
+                  <label><input type="radio" name="service" value="Birthday &amp; Events" required /><span><i class="bi bi-balloon" aria-hidden="true"></i>Birthday &amp; Events</span></label>
+                  <label><input type="radio" name="service" value="Portraits" required /><span><i class="bi bi-person-bounding-box" aria-hidden="true"></i>Portraits</span></label>
+                  <label><input type="radio" name="service" value="Product &amp; Commercial" required /><span><i class="bi bi-box-seam" aria-hidden="true"></i>Product &amp; Commercial</span></label>
+                  <label><input type="radio" name="service" value="Videography" required /><span><i class="bi bi-camera-reels" aria-hidden="true"></i>Videography</span></label>
+                  <label><input type="radio" name="service" value="Production House" required /><span><i class="bi bi-film" aria-hidden="true"></i>Production House</span></label>
+                </div>
+                <span class="cf-err" id="cfServiceErr"></span>
+              </fieldset>
               <div class="cf-row">
                 <div class="cf-field">
-                  <label for="cfName">Full Name</label>
-                  <input
-                    type="text"
-                    id="cfName"
-                    name="name"
-                    autocomplete="name"
-                    placeholder="Your full name"
-                    required
-                    data-msg="Please enter your name"
-                    aria-describedby="cfNameErr"
-                  />
-                  <span class="bk__err" id="cfNameErr"></span>
+                  <label for="cfName">Full name</label>
+                  <input id="cfName" name="name" placeholder=" " type="text" autocomplete="name" maxlength="80" required aria-describedby="cfNameErr" data-msg="Please enter your name" />
+                  <span class="cf-err" id="cfNameErr"></span>
                 </div>
                 <div class="cf-field">
-                  <label for="cfEmail">Email Address</label>
-                  <input
-                    type="email"
-                    id="cfEmail"
-                    name="email"
-                    autocomplete="email"
-                    placeholder="you@example.com"
-                    required
-                    data-msg="Please enter a valid email address"
-                    aria-describedby="cfEmailErr"
-                  />
-                  <span class="bk__err" id="cfEmailErr"></span>
+                  <label for="cfPhone">Phone number</label>
+                  <input id="cfPhone" name="phone" placeholder=" " type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required aria-describedby="cfPhoneErr" data-msg="Please enter a valid phone number" />
+                  <span class="cf-err" id="cfPhoneErr"></span>
                 </div>
               </div>
-
+                <div class="cf-field">
+                  <label for="cfEmail">Email address</label>
+                  <input id="cfEmail" name="email" placeholder=" " type="email" autocomplete="email" maxlength="120" required aria-describedby="cfEmailErr" data-msg="Please enter a valid email address" />
+                  <span class="cf-err" id="cfEmailErr"></span>
+                </div>
               <div class="cf-row">
-                <div class="cf-field">
-                  <label for="cfPhone">Phone Number</label>
-                  <input
-                    type="tel"
-                    id="cfPhone"
-                    name="phone"
-                    autocomplete="tel"
-                    placeholder="+91 00000 00000"
-                    required
-                    data-msg="Please enter a valid phone number"
-                    aria-describedby="cfPhoneErr"
-                  />
-                  <span class="bk__err" id="cfPhoneErr"></span>
+                <div class="cf-field is-date">
+                  <label for="cfDate">Shoot date (optional)</label>
+                  <input id="cfDate" name="date" placeholder=" " type="date" aria-describedby="cfDateErr" data-msg="Please choose today or a later date" />
+                  <span class="cf-err" id="cfDateErr"></span>
                 </div>
                 <div class="cf-field">
-                  <label for="cfService">Select Your Service</label>
-                  <select id="cfService" name="service" required data-msg="Please choose a service" aria-describedby="cfServiceErr">
-                    <option value="" selected disabled>Choose a service</option>
-                    <option>Personal &amp; Celebrations</option>
-                    <option>Professional Photography</option>
-                    <option>Videography</option>
-                    <option>Production House</option>
-                    <option>Events &amp; Special Projects</option>
-                  </select>
-                  <span class="bk__err" id="cfServiceErr"></span>
+                  <label for="cfLocation">City or venue (optional)</label>
+                  <input id="cfLocation" name="location" placeholder=" " type="text" autocomplete="address-level2" maxlength="120" />
                 </div>
               </div>
-
-              <div class="cf-row">
                 <div class="cf-field">
-                  <label for="cfDate">Event / Shoot Date</label>
-                  <input type="date" id="cfDate" name="date" data-msg="Please choose today or a later date" aria-describedby="cfDateErr" />
-                  <span class="bk__err" id="cfDateErr"></span>
+                  <label for="cfMessage">Tell us about your shoot (optional)</label>
+                  <textarea id="cfMessage" name="message" placeholder=" " rows="3" maxlength="1500"></textarea>
                 </div>
-                <div class="cf-field">
-                  <label for="cfLocation">Location</label>
-                  <input
-                    type="text"
-                    id="cfLocation"
-                    name="location"
-                    autocomplete="address-level2"
-                    placeholder="City / venue"
-                  />
-                </div>
-              </div>
-
-              <div class="cf-field cf-field--grow">
-                <label for="cfMessage">Tell Us About Your Project</label>
-                <textarea
-                  id="cfMessage"
-                  name="message"
-                  rows="4"
-                  placeholder="Share a few details about your shoot..."
-                ></textarea>
-              </div>
-
-              <button type="submit" class="btn btn-primary">
-                Send on WhatsApp
-                <i class="bi bi-arrow-right" aria-hidden="true"></i>
-              </button>
-              <p class="cf-sent" id="cfSent" role="status"></p>
+              <!-- Spam bots ke liye jaal: insaan ko nahi dikhta -->
+              <div class="cf-trap" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off" aria-label="Leave this empty" /></div>
+              <button class="btn btn-primary cf-send" type="submit"><span>Send Enquiry</span><i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+              <p class="cf-fail" role="alert"></p>
             </form>
+            <div class="cf-done" hidden></div>
           </div>
         </div>
       </div>
