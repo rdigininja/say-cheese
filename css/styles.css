@@ -254,18 +254,6 @@ button {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .btn,
-  .btn .bi-arrow-right {
-    transition: none;
-  }
-
-  .btn:hover,
-  .btn:hover .bi-arrow-right {
-    transform: none;
-  }
-}
-
 /* =========================================
    SECTION LABEL + HIGHLIGHT WORD
 ========================================= */
@@ -321,15 +309,15 @@ html.intro-lock {
 }
 
 .intro {
-  /* ---- Timeline (slow) ---- */
-  --d-word: 1.8s;
-  --gap-word: 1.1s;
-  --d-zoom: 5.6s;
-  --t-zoom: 3.4s;
-  --d-blade: 8.4s;
-  --t-blade: 1.4s;
-  --d-iris: 9.6s;
-  --t-iris: 1.9s;
+  /* ---- Timeline (kul ~4.7s) ---- */
+  --d-word: 0.5s;
+  --gap-word: 0.4s;
+  --d-zoom: 2.2s;
+  --t-zoom: 1.4s;
+  --d-blade: 3.3s;
+  --t-blade: 0.6s;
+  --d-iris: 3.8s;
+  --t-iris: 0.9s;
 
   --cam-w: min(86vw, 640px, 100vh);
   --r: 0px;
@@ -343,7 +331,7 @@ html.intro-lock {
   mask-image: radial-gradient(circle at 50% 50%, transparent var(--r), #000 calc(var(--r) + 1px));
   animation:
     intro-iris var(--t-iris) cubic-bezier(0.7, 0, 0.3, 1) var(--d-iris) forwards,
-    intro-fade 0.6s ease 12.2s forwards;
+    intro-fade 0.4s ease 5s forwards;
 }
 
 .intro__stage {
@@ -365,7 +353,7 @@ html.intro-lock {
   display: block;
   width: 100%;
   height: auto;
-  animation: intro-pop 1.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: intro-pop 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 /* Tagline: word by word */
@@ -380,7 +368,7 @@ html.intro-lock {
   letter-spacing: 0.04em;
   text-align: center;
   color: var(--heading, #171717);
-  animation: intro-tag-out 0.6s ease var(--d-zoom) forwards;
+  animation: intro-tag-out 0.35s ease var(--d-zoom) forwards;
 }
 
 .intro__tag .w {
@@ -389,7 +377,7 @@ html.intro-lock {
   opacity: 0;
   transform: translateY(14px);
   filter: blur(6px);
-  animation: intro-word 1s cubic-bezier(0.2, 0.8, 0.2, 1)
+  animation: intro-word 0.5s cubic-bezier(0.2, 0.8, 0.2, 1)
     calc(var(--d-word) + var(--i) * var(--gap-word)) forwards;
 }
 
@@ -400,7 +388,7 @@ html.intro-lock {
 /* Lens ke andar: blades + roshni */
 .ic-blades {
   opacity: 0;
-  animation: intro-fade-in 0.8s ease 7.6s forwards;
+  animation: intro-fade-in 0.3s ease 3s forwards;
 }
 
 .ic-blade {
@@ -409,7 +397,7 @@ html.intro-lock {
 
 .ic-light {
   opacity: 0;
-  animation: intro-fade-in 1.1s ease var(--d-blade) forwards;
+  animation: intro-fade-in 0.5s ease var(--d-blade) forwards;
 }
 
 /* Skip */
@@ -607,6 +595,8 @@ html.intro-lock {
   display: flex;
   align-items: center;
   gap: 30px;
+  margin: 0; /* Bootstrap ka ul margin / padding hatao */
+  padding: 0;
 }
 
 .site-nav__link {
@@ -692,6 +682,7 @@ html.intro-lock {
 }
 
 .site-nav__drop ul {
+  margin: 0;
   padding: 8px 0;
   background-color: var(--white);
   border-radius: var(--radius-sm);
@@ -973,15 +964,28 @@ html.intro-lock {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .site-nav,
-  .site-nav::before,
-  .site-nav__brand .logo,
-  .site-nav__toggle span,
-  .site-nav__arrow::after {
-    transition: none;
-  }
+/* ---------- Navbar: home (hero light hai, isliye upar bhi dark logo + dark links) ---------- */
+.site-nav--on-light::before {
+  display: none;
 }
+.site-nav--on-light .logo--light {
+  visibility: hidden;
+}
+.site-nav--on-light .logo--dark {
+  visibility: visible;
+}
+.site-nav--on-light .site-nav__link {
+  color: var(--heading);
+  text-shadow: none;
+}
+.site-nav--on-light .site-nav__link:hover,
+.site-nav--on-light .site-nav__link.is-active {
+  color: var(--primary);
+}
+.site-nav--on-light .site-nav__toggle span {
+  background-color: var(--heading);
+}
+
 /* ============ CAMERA HERO ============ */
 .sc-wrap,.sc-wrap *{box-sizing:border-box}
 .sc-wrap{position:relative;isolation:isolate;background:#fff;font-family:"Poppins",system-ui,sans-serif}
@@ -1124,8 +1128,9 @@ body.sc-dark .custom-navbar:not(.scrolled){--bs-navbar-color:#fff;--bs-navbar-ho
   .sc-actions .btn{--btn-arrow:28px;flex:1 1 auto;min-height:46px;gap:7px;padding:0 12px;font-size:clamp(10.5px,2.95vw,12.5px);letter-spacing:.02em}
   .sc-actions .btn:has(> .bi-arrow-right){padding:0 7px 0 14px}
   .sc-rate{margin-top:14px;gap:12px}
-  .sc-avs span{width:38px;height:38px;font-size:12px}
-  .sc-rate__txt p{font-size:14px}
+  .sc-avs span{width:38px;height:38px;margin-left:-8px;font-size:12px}
+  .sc-rate__txt p{white-space:nowrap}
+  .sc-rate__txt p{font-size:clamp(12px,3.6vw,14px)}
   .sc-card{width:26%;padding:1.8% 1.8% 0}
   .sc-card figcaption{font-size:calc(var(--bw)*.042)}
   .sc-card--1{left:-1%;top:-5%}
@@ -1161,7 +1166,7 @@ body.sc-dark .custom-navbar:not(.scrolled){--bs-navbar-color:#fff;--bs-navbar-ho
   .sc-actions .btn{--btn-arrow:26px;flex:none;width:auto;min-height:40px;gap:7px;padding:0 13px;font-size:11px;letter-spacing:.02em}
   .sc-actions .btn:has(> .bi-arrow-right){padding:0 7px 0 13px}
   .sc-rate{justify-content:flex-start;margin-top:10px;gap:10px}
-  .sc-avs span{width:32px;height:32px;font-size:10px}
+  .sc-avs span{width:32px;height:32px;margin-left:-7px;font-size:10px}
   .sc-stars{font-size:13px}
   .sc-rate__txt p{margin-top:3px;font-size:12px}
   .sc-box{max-width:min(420px,calc((100svh - 116px)*1.15))}
@@ -1170,15 +1175,25 @@ body.sc-dark .custom-navbar:not(.scrolled){--bs-navbar-color:#fff;--bs-navbar-ho
   .sc-card--3{right:2%;bottom:-3%}
 }
 
-/* ---------- baaki sections ka camera: heading ke upar apni jagah, text ke upar kabhi nahi ---------- */
-.cam-stop{display:block;width:100%;height:300px;margin:-28px 0 24px;pointer-events:none}
-@media (max-width:767.98px){.cam-stop{height:220px;margin:-24px 0 18px}}
-@media (max-height:540px) and (orientation:landscape){.cam-stop{height:180px}}
-.sc-wrap.is-static ~ section > .cam-stop{display:none}
-
 /* reduced motion / WebGL fail: sirf hero dikhega */
 .sc-wrap.is-static .sc-gl,
 .sc-wrap.is-static .sc-shot{display:none}
+
+/* ---------- hero ke baad ek hi camera: sections ke beech left/right udta hai ---------- */
+:root{--cam-lane:46px}
+@media (min-width:768px){:root{--cam-lane:64px}}
+@media (min-width:1200px){:root{--cam-lane:84px}}
+/* content lane se bahar rehta hai, isliye camera kuch nahi dhakta */
+/* phone: koi lane nahi, content poori width me center; camera sirf sections ke beech ki khaali jagah se udta hai */
+@media (min-width:768px){.sc-wrap.has-lane:not(.is-static) ~ section{padding-inline:var(--cam-lane)}}
+
+/* Lenis ke saath browser ka apna smooth scroll band */
+html.lenis{scroll-behavior:auto !important}
+
+.cam-ride{position:fixed;inset:0;z-index:20;overflow:hidden;visibility:hidden;pointer-events:none}
+.cam-ride__cam{position:absolute;top:0;left:0;will-change:transform}
+.cam-ride__cam canvas{display:block;width:100%;height:100%;filter:drop-shadow(0 0 1px rgba(255,255,255,.55)) drop-shadow(0 6px 10px rgba(0,0,0,.22))}
+.cam-ride__cam b{position:absolute;left:38%;top:36%;width:70%;aspect-ratio:1;margin:-35% 0 0 -35%;border-radius:50%;opacity:0;background:radial-gradient(circle,#fff 0,rgba(255,240,190,.75) 22%,rgba(255,220,120,0) 68%)}
 /* =========================================
    ABOUT US
    (alignment = Pricing section jaisa: plain .container)
@@ -1566,11 +1581,6 @@ body.sc-dark .custom-navbar:not(.scrolled){--bs-navbar-color:#fff;--bs-navbar-ho
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .film-poster img {
-    transition: none;
-  }
-}
 /* =========================================
    OUR SERVICES (open/close panels - all screens)
 ========================================= */
@@ -2127,13 +2137,6 @@ html:has(.pg-popup[open]) {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .pg-item img,
-  .pg-full {
-    transition: none;
-  }
-}
-
 /* ---------- Heading (pehle jaisa) ---------- */
 .fp-head {
   max-width: 720px;
@@ -2566,18 +2569,6 @@ html:has(.pg-popup[open]) {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .wcu-photo,
-  .wcu-photo::after,
-  .wcu-icon {
-    transition: none;
-  }
-
-  .wcu-swap {
-    animation: none;
-  }
-}
-
 /* =========================================
    PRODUCTION HOUSE HIGHLIGHT home page section
 ========================================= */
@@ -2956,9 +2947,6 @@ html:has(.pg-popup[open]) {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .ph-rec i { animation: none; }
-}
 /* =========================================
    TESTIMONIALS PREVIEW (slider)
 ========================================= */
@@ -3464,12 +3452,6 @@ html:has(.pg-popup[open]) {
 }
 
 /* Jinke device me "Reduce motion" on hai unke liye image normal */
-@media (prefers-reduced-motion: reduce) {
-  .cta-bg {
-    position: absolute;
-    height: 100%;
-  }
-}
 /* =========================================
    FAQ
 ========================================= */
@@ -3702,17 +3684,6 @@ html:has(.pg-popup[open]) {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .faq-item,
-  .faq-item summary,
-  .faq-item summary::before {
-    transition: none;
-  }
-
-  .faq-item[open] > p {
-    animation: none;
-  }
-}
 /* about us page design start */
 
 /* =========================================
@@ -6867,7 +6838,15 @@ html.lb-open {
   .footer-links {
     justify-items: center;
 
-    gap: 8px;
+    gap: 0;
+  }
+
+  /* Ungli se aaram se dabe: 44px tap area */
+  .footer-links a,
+  .footer-contact a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
 
   .footer-links a:hover {
@@ -6878,10 +6857,11 @@ html.lb-open {
   .footer-contact {
     justify-items: center;
 
-    gap: 10px;
+    gap: 0;
   }
 
   .footer-contact li {
+    min-height: 44px;
     justify-content: center;
 
     width: 100%;
@@ -6892,6 +6872,11 @@ html.lb-open {
   /* Social */
   .footer-social {
     justify-content: center;
+  }
+
+  .footer-social a {
+    width: 44px;
+    height: 44px;
   }
 
   /* Yellow arc */
@@ -6958,12 +6943,6 @@ html.lb-open {
     font-size: 14px;
   }
 
-  .footer-social a {
-    width: 34px;
-    height: 34px;
-
-    font-size: 15px;
-  }
 }
 
 
@@ -9855,3 +9834,36 @@ html.lb-open {
 .fx-clap__bar{background:repeating-linear-gradient(65deg,#feb602 0 28px,#141414 28px 56px)}
 .fx-clap__txt{display:grid;flex:1;place-content:center;gap:8px;text-align:center;font-weight:700;font-size:clamp(22px,6vw,38px);line-height:1.1;letter-spacing:.04em}
 .fx-clap__txt small{font-size:clamp(12px,3.2vw,15px);font-weight:500;letter-spacing:.12em;color:#feb602}
+
+/* =========================================
+   PHOTO FLIGHT (home): scroll = photos ke beech se udaan
+========================================= */
+.fly{position:relative;background:#0f0f0f;color:#fff}
+.fly__stage{position:relative;overflow:hidden;padding:72px 20px}
+.fly__dust,.fly__word{display:none}
+.fly__card{border-radius:14px;overflow:hidden;background:#24211b}
+.fly__card img{display:block;width:100%;height:100%;object-fit:cover}
+.fly__end{text-align:center}
+.fly__title{margin:0 0 24px;font-size:clamp(1.7rem,3.9vw,3.6rem);font-weight:700;line-height:1.12;letter-spacing:-.03em;color:#fff}
+.fly__title span{color:var(--primary)}
+.fly .btn-primary{white-space:nowrap}
+
+/* JS band / reduced motion: seedhi photo patti */
+.fly:not(.is-live) .fly__world{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;max-width:1100px;margin:0 auto 40px}
+.fly:not(.is-live) .fly__card{aspect-ratio:3/4}
+
+/* scroll animation */
+.sc-wrap ~ section.fly.is-live{height:560vh;padding:0 !important}
+.fly.is-live .fly__stage{position:sticky;top:0;height:100vh;height:100lvh;padding:0;
+  background:radial-gradient(circle at 50% 50%,#2b2210 0,#15120b 38%,#0f0f0f 72%)}
+.fly.is-live .fly__dust{position:absolute;inset:0;display:block;width:100%;height:100%}
+.fly.is-live .fly__world{position:absolute;inset:0}
+.fly.is-live .fly__card{position:absolute;left:50%;top:50%;width:clamp(150px,20vw,290px);aspect-ratio:var(--r);visibility:hidden;will-change:transform,opacity;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.fly.is-live .fly__word{position:absolute;left:50%;top:50%;display:block;visibility:hidden;white-space:nowrap;font-size:clamp(3rem,11vw,10rem);font-weight:700;line-height:1;letter-spacing:-.05em;will-change:transform,opacity}
+.fly.is-live .fly__word:nth-child(even){color:var(--primary)}
+.fly.is-live .fly__end{position:absolute;left:50%;top:calc(50% + 30px);z-index:2;width:max-content;max-width:92vw;visibility:hidden;opacity:0}
+@media (max-width:767.98px){
+  .sc-wrap ~ section.fly.is-live{height:460vh}
+  .fly.is-live .fly__card{width:38vw}
+  .fly.is-live .fly__title{font-size:clamp(1.35rem,7vw,2.6rem)}
+}

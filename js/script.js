@@ -132,8 +132,8 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }
 
-    // Failsafe: kuch bhi atke to 15 sec me intro hat jaye
-    setTimeout(finish, 15000);
+    // Failsafe: kuch bhi atke to 8 sec me intro hat jaye
+    setTimeout(finish, 8000);
   })();
 
   /* =========================================
@@ -262,9 +262,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const nextBtn = filmSlider.querySelector(".film-next");
 
     if (track && track.children.length > 1) {
-      const noMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)",
-      ).matches;
+      const noMotion = false;
       const SPEED = noMotion ? 0 : 500; // animation (ms)
       const EASE = "cubic-bezier(0.4, 0, 0.2, 1)";
       let busy = false;
@@ -450,9 +448,7 @@ document.addEventListener("DOMContentLoaded", () => {
   /* ---------- Production House video ---------- */
   const phVideo = document.querySelector(".ph-frame video");
   if (phVideo) {
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
+    const reduceMotion = false;
 
     if (reduceMotion) {
       phVideo.removeAttribute("autoplay");
@@ -482,9 +478,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const total = slides.length;
 
     if (total > 1) {
-      const reduceMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)",
-      ).matches;
+      const reduceMotion = false;
       const SPEED = reduceMotion ? 0 : 600; // slide animation (ms)
       const DELAY = 5000; // auto scroll gap (ms)
 
@@ -674,9 +668,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const faqItems = Array.from(document.querySelectorAll(".faq-item"));
 
   if (faqItems.length) {
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
+    const reduceMotion = false;
     const DURATION = reduceMotion ? 0 : 320; // ms
     const EASE = "cubic-bezier(0.22, 0.61, 0.36, 1)";
 
@@ -1890,27 +1882,14 @@ document.querySelectorAll(".ps-block").forEach((block) => {
     cards = [...wrap.querySelectorAll(".sc-card")];
   if (!hero || !shotEl || !box || !cvs) { console.error("scHero elements missing"); return; }
 
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduce) { wrap.classList.add("is-static"); return; }
-
+  // home ke animation hamesha chalte hain, chahe Windows / phone me "animations off" ho
   const gsap = window.gsap, ScrollTrigger = window.ScrollTrigger;
   if (!gsap || !ScrollTrigger) { console.error("GSAP load nahi hua"); wrap.classList.add("is-static"); return; }
   gsap.registerPlugin(ScrollTrigger);
+  wrap.classList.add("has-lane");                                // sections me camera ki lane (CSS: --cam-lane)
 
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-  // in sections me heading ke upar camera aata hai (pehle se jagah banti hai, layout jump nahi hota)
-  const stops = ["films", "portfolio", "why-choose-us", "production-house", "testimonials", "faq"]
-    .map((id) => document.getElementById(id))
-    .filter(Boolean)
-    .map((sec) => {
-      const el = document.createElement("canvas");
-      el.className = "cam-stop";
-      el.setAttribute("aria-hidden", "true");
-      sec.prepend(el);
-      return { el, ctx: el.getContext("2d"), id: sec.id, p: -1, w: 0, h: 0 };
-    });
-
   const smooth = (t) => t * t * (3 - 2 * t);
   const PI = Math.PI, FOV = 28;
   const nav = document.getElementById("siteNav");
@@ -1919,29 +1898,25 @@ document.querySelectorAll(".ps-block").forEach((block) => {
 
   async function loadLibs() {
     const V = "0.160.0";
-    const sets = [
-      [
-        `https://esm.sh/three@${V}`,
-        `https://esm.sh/three@${V}/examples/jsm/geometries/RoundedBoxGeometry.js`,
-        `https://esm.sh/three@${V}/examples/jsm/environments/RoomEnvironment.js`
-      ],
-      [
-        `https://cdn.jsdelivr.net/npm/three@${V}/+esm`,
-        `https://cdn.jsdelivr.net/npm/three@${V}/examples/jsm/geometries/RoundedBoxGeometry.js/+esm`,
-        `https://cdn.jsdelivr.net/npm/three@${V}/examples/jsm/environments/RoomEnvironment.js/+esm`
-      ]
-    ];
-    for (const [a, b, c] of sets) {
-      try {
-        const [THREE, rb, re] = await Promise.all([import(a), import(b), import(c)]);
-        return { THREE, RoundedBoxGeometry: rb.RoundedBoxGeometry, RoomEnvironment: re.RoomEnvironment };
-      } catch (e) { console.warn("CDN fail, next try:", e.message); }
-    }
+    const jsd = `https://cdn.jsdelivr.net/npm/three@${V}`, esm = `https://esm.sh/three@${V}`;
+    const RB = "/examples/jsm/geometries/RoundedBoxGeometry.js", RE = "/examples/jsm/environments/RoomEnvironment.js";
+    const load = async (urls) => {
+      const [THREE, rb, re] = await Promise.all(urls.map((u) => import(u)));
+      return { THREE, RoundedBoxGeometry: rb.RoundedBoxGeometry, RoomEnvironment: re.RoomEnvironment };
+    };
+    // pehla CDN fail ho YA 4 sec tak atke, to doosra bhi shuru: jo pehle aaye wahi chalega
+    const first = load([`${jsd}/+esm`, `${jsd}${RB}/+esm`, `${jsd}${RE}/+esm`]);
+    const stalled = new Promise((r) => setTimeout(r, 4000));
+    const second = Promise.race([first, stalled]).catch(() => {}).then((ok) => ok || load([esm, esm + RB, esm + RE]));
+    try { return await Promise.any([first, second]); }
+    catch (e) { console.warn("Three.js CDN fail:", e.message); }
     return null;
   }
 
+  const libsReady = loadLibs();                                  // intro ke saath hi download shuru
+
   async function start() {
-    const libs = await loadLibs();
+    const libs = await libsReady;
     if (!libs) { console.error("Three.js load nahi hui"); wrap.classList.add("is-static"); return; }
     const { THREE, RoundedBoxGeometry, RoomEnvironment } = libs;
 
@@ -2337,296 +2312,212 @@ document.querySelectorAll(".ps-block").forEach((block) => {
       if (!covered) renderer.render(scene, camera);
     }
 
-    /* ---------- baaki sections ka camera: har section me alag scene (GSAP MotionPath + CustomEase) ----------
-       films = dolly + film strip | portfolio = drop + prints | why = exploded view
-       production = viewfinder + beam | testimonials = orbit | faq = macro lens */
-    const stopCam = new THREE.PerspectiveCamera(FOV, 1, 0.05, 60);
-    const LAMP = new THREE.Vector3(-0.66, 0.74, 0.62);
-    const DARK = "#171717", YEL = "#feb602";
-    if (window.MotionPathPlugin) gsap.registerPlugin(window.MotionPathPlugin);
-    let glide = "power3.inOut", drop = "bounce.out";
-    if (window.CustomEase) {
-      gsap.registerPlugin(window.CustomEase);
-      glide = window.CustomEase.create("camGlide", "M0,0 C0.6,0 0.1,1 1,1");
-      drop = window.CustomEase.create("camDrop", "M0,0 C0.3,0 0.42,0.9 0.5,1 0.58,0.88 0.68,0.88 0.75,1 0.82,0.965 0.88,0.965 1,1");
+    /* ---------- hero ke baad: WAHI EK camera sections ke beech udta hai ----------
+       video se nikalta hai -> section ke beech ki khaali patti se left/right jaata hai (har baar alag stunt)
+       -> heading ke side me bada hota hai -> kinare par ruk kar agle section tak saath chalta hai.
+       content ke paas aate hi khud chhota ho jaata hai, isliye text / photo nahi dhakta */
+    const ride = document.createElement("div");
+    ride.className = "cam-ride";
+    ride.setAttribute("aria-hidden", "true");
+    ride.innerHTML = '<div class="cam-ride__cam"><canvas></canvas><b></b></div>';
+    document.body.append(ride);
+    const rideCam = ride.firstElementChild, rideCvs = rideCam.firstElementChild, lamp = rideCam.lastElementChild;
+    const rideCtx = rideCvs.getContext("2d");
+    const footer = document.querySelector("footer");
+    const secs = [...wrap.parentElement.querySelectorAll("section:not(#scHero)")];
+    const rideView = new THREE.PerspectiveCamera(FOV, 1, 0.05, 60);
+    const U = 5.8;                                                 // canvas ki chaudai (camera units me)
+    const rs = { w: 0, key: "", rx: 0, ry: 0, rz: 0, hop: 0, lens: 1, ring: 0 };  // GSAP acts inhe chalate hain
+
+    // section ke beech udte waqt ka stunt: c = 0..1, d = disha (1 = right, -1 = left) -> [rx, ry, rz]
+    const T = PI * 2, wave = (c, n = 1) => Math.sin(c * PI * n);
+    const STUNT = {
+      about: (c, d) => [0, d * T * c, 0],                          // ghoom kar video se bahar
+      films: (c, d) => [0, 0, -d * T * c],                         // pahiye ki tarah ludhakna
+      "photo-flight": (c) => [0, 0, T * c],                        // spiral hokar photos me gota
+      portfolio: (c) => [T * (c - 1), 0, 0],                       // kalabaazi ke saath wapas
+      "why-choose-us": (c, d) => [0, d * T * c, d * wave(c) * 0.5],// jhuk kar ghoomna
+      "production-house": (c, d) => [wave(c) * 0.8, d * wave(c) * 0.9, 0], // crane shot
+      testimonials: (c) => [0, 0, wave(c, 3) * 0.55],              // jhoola
+      "book-a-memory": (c) => [T * c, 0, 0],                       // aage ki kalabaazi
+      faq: (c, d) => [0, d * T * 2 * c, 0]                         // double spin
+    };
+    // section par pahunch kar ek chhota act
+    const flash = (n = 1) => gsap.timeline({ repeat: n - 1, repeatDelay: 0.05 })
+      .fromTo(lamp, { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.09, ease: "power2.out" })
+      .to(lamp, { opacity: 0, scale: 1.5, duration: n > 1 ? 0.16 : 0.45, ease: "power2.out" });
+    const ACT = {
+      about: () => gsap.timeline()                                 // focus: lens bahar-andar
+        .to(rs, { lens: 1.3, ring: 2.4, duration: 0.6, ease: "power2.inOut" })
+        .to(rs, { lens: 1, ring: 0.8, duration: 0.5, ease: "back.out(2)" }).add(flash()),
+      films: () => gsap.timeline()                                 // zoom in, zoom out
+        .to(rs, { lens: 1.4, duration: 0.9, ease: "sine.inOut" }).to(rs, { lens: 1, duration: 0.9, ease: "sine.inOut" }),
+      portfolio: () => flash(3),                                   // burst mode
+      "why-choose-us": () => gsap.timeline()                       // uchhalna
+        .to(rs, { hop: 1, duration: 0.28, ease: "power2.out" }).to(rs, { hop: 0, duration: 0.75, ease: "bounce.out" }),
+      "production-house": () => gsap.timeline()                    // film ki tarah pan
+        .to(rs, { ry: 0.6, duration: 0.8, ease: "sine.inOut" }).to(rs, { ry: -0.6, duration: 1.3, ease: "sine.inOut" })
+        .to(rs, { ry: 0, duration: 0.7, ease: "sine.inOut" }),
+      testimonials: () => gsap.timeline()                          // "haan" me sar hilana
+        .to(rs, { rx: 0.4, duration: 0.22, ease: "sine.inOut", repeat: 3, yoyo: true }).add(flash()),
+      "book-a-memory": () => gsap.timeline()                       // shutter ka jhatka + flash
+        .to(rs, { rx: -0.25, lens: 1.2, duration: 0.12 }).add(flash(), "<").to(rs, { rx: 0, lens: 1, duration: 0.9, ease: "elastic.out(1,0.4)" }),
+      faq: () => gsap.timeline()                                   // sawaal: sar tedha
+        .to(rs, { rz: 0.38, duration: 0.45, ease: "back.out(2)" }).to(rs, { rz: 0, duration: 0.6, ease: "power2.inOut" }, "+=0.5")
+    };
+    let act = null, station = "";
+    function play(id) {
+      if (id === station) return;
+      station = id;
+      if (act) act.kill();
+      gsap.set(lamp, { opacity: 0 });
+      Object.assign(rs, { rx: 0, ry: 0, rz: 0, hop: 0, lens: 1, ring: 0 });
+      act = ACT[id] ? ACT[id]() : null;
     }
 
-    // exploded view ke parts (0 = juda hua, 1 = poora khula)
-    const bodyParts = group.children.filter((m) => m !== lens).map((m) => {
-      const { x, y, z } = m.position;
-      const up = y >= 0.95 ? (x === 0 ? 0.28 : 0.62) : 0;
-      return { m, y, z, up, out: !up && z > 0.55 ? 0.35 : 0 };
-    });
-    const lensParts = lens.children.map((m) => ({ m, y: m.position.y }));
-    const lensZ = lens.position.z;
-    let exNow = 0;
-    function explode(k) {
-      if (k === exNow) return;
-      exNow = k;
-      bodyParts.forEach((b) => { b.m.position.y = b.y + b.up * k; b.m.position.z = b.z + b.out * k; });
-      lensParts.forEach((l) => { l.m.position.y = l.y * (1 + 0.75 * k); });
-      lens.position.z = lensZ + 0.7 * k;
+    // photos load hone par page lamba hota hai: ScrollTrigger ko naya size batao
+    let rideRt, docH = 0;
+    if (window.ResizeObserver) new ResizeObserver(() => {
+      const dh = document.body.offsetHeight;
+      if (dh === docH) return;
+      docH = dh;
+      clearTimeout(rideRt);
+      rideRt = setTimeout(() => ScrollTrigger.refresh(true), 200);
+    }).observe(document.body);
+
+    // camera ke aas-paas ka content: text ki lines + photos, buttons, cards
+    const range = document.createRange();
+    const SOLID = "img,video,iframe,button,.btn,.cta-card,.faq-item,.film-poster,.ph-frame,.ph-chips li,.wcu-icon,.wcu-photos,.tm-card,.tm-quote";
+    function blocks(y1, y2) {
+      const out = [];
+      for (const sec of secs) {
+        const b = sec.getBoundingClientRect();
+        if (b.bottom < y1 || b.top > y2) continue;
+        const root = sec.querySelector(".container");
+        if (!root) continue;
+        const add = (q) => { if (q.width && q.height && q.bottom > y1 && q.top < y2) out.push(q); };
+        root.querySelectorAll(SOLID).forEach((el) => add(el.getBoundingClientRect()));
+        const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        while (tw.nextNode()) {
+          if (!tw.currentNode.data.trim()) continue;
+          const q = tw.currentNode.parentElement.getBoundingClientRect();
+          if (!q.height || q.bottom < y1 || q.top > y2) continue;
+          range.selectNodeContents(tw.currentNode);
+          for (const t of range.getClientRects()) add(t);
+        }
+      }
+      return out;
     }
 
-    // page ki apni photos (jo load ho chuki hain) strip / prints me dikhti hain
-    const pics = (sel) => [...document.querySelectorAll(sel)];
-    const cover = (c, img, x, y, w, h) => {
-      if (!img || !img.complete || !img.naturalWidth) { c.fillStyle = "#e9d8ac"; c.fillRect(x, y, w, h); return; }
-      const k = Math.max(w / img.naturalWidth, h / img.naturalHeight), sw = w / k, sh = h / k;
-      c.drawImage(img, (img.naturalWidth - sw) / 2, (img.naturalHeight - sh) * 0.3, sw, sh, x, y, w, h);
-    };
-    const line = (c, color, width, alpha = 1) => { c.strokeStyle = color; c.lineWidth = width; c.globalAlpha = alpha; };
+    let rideLast = 0;
+    const hideRide = () => { ride.style.visibility = "hidden"; rs.w = 0; };
+    function renderRide(now) {
+      const vw = document.documentElement.clientWidth, vh = innerHeight;
+      const dt = Math.min(Math.max(now - rideLast, 0), 100);
+      rideLast = now;
 
-    const SCENES = {
-      /* 1) camera ek curve par dolly karta hai, peeche film strip chalti hai */
-      films: {
-        init: { x: -1, y: 0.5, ry: -4.6, rz: -0.25, strip: 0 },
-        build: (tl, a) => tl
-          .to(a, { motionPath: window.MotionPathPlugin
-            ? { path: [{ x: -1, y: 0.5 }, { x: -0.45, y: -0.35 }, { x: 0.28, y: 0.3 }, { x: 0, y: 0 }], curviness: 1.4 } : undefined,
-            ...(window.MotionPathPlugin ? {} : { x: 0, y: 0 }), duration: 0.5, ease: "power2.out" }, 0.02)
-          .to(a, { ry: -0.35, rz: 0, duration: 0.52, ease: "power2.out" }, 0.02)
-          .to(a, { ry: 0.45, duration: 0.42, ease: "sine.inOut" }, 0.56),
-        back(c, w, h, a, p, s) {
-          const sh = h * 0.56, fw = sh * 0.62, step = fw + 8, n = Math.ceil(w / step) + 4;
-          const off = (p * step * 4.5) % step, first = Math.floor(p * 4.5);
-          c.translate(w / 2, h / 2); c.rotate(-0.07);
-          c.fillStyle = DARK; c.fillRect(-w, -sh / 2, w * 2, sh);
-          for (let i = 0; i < n; i++) {
-            const x = -w / 2 - step * 2 + i * step + off;
-            cover(c, s.imgs[(((i - first) % s.imgs.length) + s.imgs.length) % s.imgs.length], x, -sh / 2 + 15, fw, sh - 30);
-          }
-          c.fillStyle = "#fff6dd";
-          for (let x = -w - 20 + ((p * step * 4.5) % 16); x < w; x += 16) { c.fillRect(x, -sh / 2 + 4, 8, 7); c.fillRect(x, sh / 2 - 11, 8, 7); }
-        }
-      },
+      // kaunsa section: uska upari kinara screen me 82% par aate hi udaan shuru, 42% par khatam
+      const a = vh * 0.82, b = vh * 0.42;
+      const tops = secs.map((s) => s.getBoundingClientRect().top);
+      let i = tops.length - 1;
+      while (i >= 0 && tops[i] > a) i--;
+      if (i < 0) { play(""); return hideRide(); }
+      const id = secs[i].id, live = secs[i].classList.contains("is-live");
+      const c = clamp((a - tops[i]) / (a - b)), e = smooth(c);
+      const footTop = footer ? footer.getBoundingClientRect().top : Infinity;
+      const phone = vw < 768;
+      // phone: camera sirf sections ke beech udta hai, phir hat jaata hai (text kabhi nahi dhakta, scroll halka)
+      if (phone && c >= 1) { play(""); return hideRide(); }
+      if (c >= 1) play(id); else play("");
+      if (live && c >= 1) return hideRide();                       // photo flight: camera andar chala gaya
 
-      /* 2) camera upar se girta hai, flash, aur prints bahar nikalte hain */
-      portfolio: {
-        init: { y: 5, ry: 0.9, rz: 0.35, fan: 0 },
-        build: (tl, a) => tl
-          .to(a, { y: 0, duration: 0.36, ease: drop }, 0.06)
-          .to(a, { ry: -0.12, rz: 0, duration: 0.34, ease: "power2.out" }, 0.08)
-          .to(a, { flash: 1, duration: 0.04 }, 0.42)
-          .to(a, { flash: 0, duration: 0.12 }, 0.46)
-          .to(a, { fan: 1, duration: 0.26, ease: "back.out(1.5)" }, 0.44)
-          .to(a, { ry: 0.3, duration: 0.3, ease: "sine.inOut" }, 0.68),
-        back(c, w, h, a, p, s) {
-          if (a.fan <= 0) return;
-          const pw = h * 0.36, ph = pw * 1.22, reach = Math.min(w * 0.36, h * 1.25);
-          [[-1, 0.02, -0.2], [1, 0.02, 0.2], [-0.56, -0.05, -0.09], [0.56, -0.05, 0.09]].forEach(([dx, dy, r], i) => {
-            c.save();
-            c.translate(w / 2 + dx * reach * a.fan, h * (0.5 + dy + (1 - a.fan) * 0.1));
-            c.rotate(r * a.fan); c.scale(0.5 + 0.5 * a.fan, 0.5 + 0.5 * a.fan);
-            c.shadowColor = "rgba(0,0,0,.22)"; c.shadowBlur = 14; c.shadowOffsetY = 5;
-            c.fillStyle = "#fff"; c.fillRect(-pw / 2, -ph / 2, pw, ph);
-            c.shadowColor = "transparent";
-            cover(c, s.imgs[i % s.imgs.length], -pw / 2 + 5, -ph / 2 + 5, pw - 10, ph - 24);
-            c.restore();
-          });
-        }
-      },
-
-      /* 3) camera ke parts khulte hain aur wapas jud jaate hain */
-      "why-choose-us": {
-        init: { ry: -0.2, s: 0.55, ex: 0, x: 0 },
-        build: (tl, a) => tl
-          .to(a, { s: 0.92, ry: 0.95, duration: 0.24, ease: "power2.out" }, 0.04)
-          .to(a, { ex: 1, ux: -0.95, duration: 0.24, ease: glide }, 0.2)
-          .to(a, { ry: 0.7, duration: 0.2, ease: "none" }, 0.42)
-          .to(a, { ex: 0, ux: 0, duration: 0.18, ease: "back.in(1.3)" }, 0.6)
-          .to(a, { ring: 1, duration: 0.2, ease: "power2.out" }, 0.77)
-          .to(a, { ry: -0.25, s: 1, duration: 0.2, ease: "power2.out" }, 0.76),
-        back(c, w, h, a, p) {
-          const cx = w / 2, cy = h / 2, R = h * 0.46;
-          line(c, DARK, 1, 0.22);
-          c.setLineDash([3, 6]);
-          c.beginPath(); c.moveTo(cx - Math.min(w * 0.46, h * 1.5), cy); c.lineTo(cx + Math.min(w * 0.46, h * 1.5), cy);
-          c.moveTo(cx, 4); c.lineTo(cx, h - 4); c.stroke();
-          c.setLineDash([]);
-          line(c, YEL, 2.5, 1);
-          c.beginPath(); c.arc(cx, cy, R, -PI / 2, -PI / 2 + PI * 2 * clamp(p / 0.7)); c.stroke();
-          if (a.ring > 0 && a.ring < 1) { line(c, YEL, 5, 1 - a.ring); c.beginPath(); c.arc(cx, cy, R * (0.8 + 0.8 * a.ring), 0, PI * 2); c.stroke(); }
-        }
-      },
-
-      /* 4) viewfinder ke andar camera pan karta hai, lens se roshni */
-      "production-house": {
-        init: { ry: 1.25, s: 0.7, hud: 0, beam: 0 },
-        build: (tl, a) => tl
-          .to(a, { hud: 1, duration: 0.24, ease: glide }, 0.06)
-          .to(a, { s: 0.95, duration: 0.3, ease: "power2.out" }, 0.06)
-          .to(a, { beam: 1, duration: 0.14, ease: "power2.out" }, 0.22)
-          .to(a, { ry: -0.95, duration: 0.5, ease: "sine.inOut" }, 0.2)
-          .to(a, { beam: 0, duration: 0.12 }, 0.7)
-          .to(a, { ry: 0, duration: 0.24, ease: "power2.inOut" }, 0.72),
-        front(c, w, h, a, p, s, at) {
-          if (a.beam > 0.01) {
-            const [lx, ly] = at(OPEN_C), dir = Math.sin(a.ry), len = h * 1.5;
-            c.globalCompositeOperation = "lighter";
-            c.globalAlpha = a.beam * clamp((Math.abs(dir) - 0.3) * 2.6);
-            const ex = lx + Math.sign(dir) * len, g = c.createLinearGradient(lx, 0, ex, 0);
-            g.addColorStop(0, "rgba(255,214,110,.75)"); g.addColorStop(1, "rgba(255,190,40,0)");
-            c.fillStyle = g;
-            c.beginPath(); c.moveTo(lx, ly - h * 0.1); c.lineTo(ex, ly - h * 0.5); c.lineTo(ex, ly + h * 0.5); c.lineTo(lx, ly + h * 0.1); c.fill();
-            c.globalCompositeOperation = "source-over";
-          }
-          const hw = Math.min(w * 0.44, h * 1.15) * (1.25 - 0.25 * a.hud), hh = h * 0.46, L = h * 0.13, cx = w / 2, cy = h / 2;
-          line(c, "#fff", 2.5, a.hud);
-          [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([sx, sy]) => {
-            c.beginPath(); c.moveTo(cx + sx * hw, cy + sy * (hh - L)); c.lineTo(cx + sx * hw, cy + sy * hh); c.lineTo(cx + sx * (hw - L), cy + sy * hh); c.stroke();
-          });
-          c.font = '600 12px "Poppins",sans-serif'; c.textBaseline = "middle";
-          c.fillStyle = "#ff4d4d"; c.beginPath(); c.arc(cx - hw + 16, cy - hh + 16, 5, 0, PI * 2); c.fill();
-          c.fillStyle = "#fff"; c.textAlign = "left"; c.fillText("REC", cx - hw + 27, cy - hh + 17);
-          const f = Math.round(p * 240), z = (v) => String(v).padStart(2, "0");
-          c.textAlign = "right"; c.fillText("00:" + z(Math.floor(f / 24)) + ":" + z(f % 24), cx + hw - 12, cy + hh - 16);
-        }
-      },
-
-      /* 5) dil camera ke chaaron taraf ghoomte hain, camera poora 360 */
-      testimonials: {
-        init: { ry: -3.6, s: 0.4, orbit: -2.4, spread: 0 },
-        build: (tl, a) => tl
-          .to(a, { s: 0.88, spread: 1, duration: 0.34, ease: "back.out(1.4)" }, 0.05)
-          .to(a, { ry: -0.2, duration: 0.5, ease: "power2.out" }, 0.05)
-          .to(a, { orbit: 3.2, duration: 0.95, ease: "none" }, 0.05)
-          .to(a, { ry: 0.35, duration: 0.34, ease: "sine.inOut" }, 0.6),
-        hearts(c, w, h, a, front) {
-          const rx = Math.min(w * 0.38, h * 0.95) * a.spread, ry = h * 0.2 * a.spread;
-          if (!front) {
-            line(c, YEL, 1.5, 0.7 * a.spread); c.save(); c.translate(w / 2, h / 2); c.rotate(-0.16);
-            c.beginPath(); c.ellipse(0, 0, rx, ry, 0, 0, PI * 2); c.stroke(); c.restore();
-          }
-          for (let i = 0; i < 5; i++) {
-            const t = a.orbit + (i * PI * 2) / 5, d = Math.sin(t);
-            if (d > 0 !== front) continue;
-            const k = h * 0.0052 * (0.75 + 0.4 * d) * a.spread;
-            c.save(); c.translate(w / 2, h / 2); c.rotate(-0.16); c.translate(Math.cos(t) * rx, d * ry); c.rotate(0.16); c.scale(k, k);
-            c.globalAlpha = 1; c.fillStyle = d > 0 ? YEL : "#e5a200";
-            c.beginPath(); c.moveTo(0, 9); c.bezierCurveTo(-16, -2, -9, -14, 0, -6); c.bezierCurveTo(9, -14, 16, -2, 0, 9); c.fill();
-            c.restore();
-          }
-        },
-        back(c, w, h, a) { this.hearts(c, w, h, a, false); },
-        front(c, w, h, a) { this.hearts(c, w, h, a, true); }
-      },
-
-      /* 6) macro: lens bahut paas se, phir camera door jaata hai aur "haan" me sir hilata hai */
-      faq: {
-        init: { s: 3, ry: 0, rx: 0, ring: 0, loupe: 0.3 },
-        build: (tl, a) => tl
-          .to(a, { loupe: 1, duration: 0.26, ease: "power2.out" }, 0.03)
-          .to(a, { ring: 1, duration: 0.6, ease: glide }, 0.05)
-          .to(a, { s: 0.9, duration: 0.42, ease: glide }, 0.16)
-          .to(a, { rx: 0.27, duration: 0.07, repeat: 3, yoyo: true, ease: "sine.inOut" }, 0.58)
-          .to(a, { ry: -0.35, duration: 0.14, ease: "power2.out" }, 0.86),
-        back(c, w, h, a) {
-          const R = h * 0.47 * a.loupe;
-          c.fillStyle = "#fff1cc"; c.beginPath(); c.arc(w / 2, h / 2, R, 0, PI * 2); c.fill();
-          c.beginPath(); c.arc(w / 2, h / 2, R, 0, PI * 2); c.clip();     // camera isi gol lens ke andar dikhta hai
-        },
-        front(c, w, h, a) {
-          const R = h * 0.47 * a.loupe;
-          line(c, YEL, 4); c.beginPath(); c.arc(w / 2, h / 2, R, 0, PI * 2); c.stroke();
-          c.translate(w / 2, h / 2); c.rotate(a.ring * 2.4);
-          for (let i = 0; i < 48; i++) {
-            const on = i / 48 <= a.ring, big = i % 4 === 0;
-            line(c, on ? YEL : DARK, big ? 2.5 : 1.5, on ? 1 : 0.18);
-            c.beginPath(); c.moveTo(0, -R + 5); c.lineTo(0, -R + (big ? 14 : 10)); c.stroke();
-            c.rotate((PI * 2) / 48);
-          }
-        }
+      // udaan me section ke kinare se chipka, phir dheere neeche
+      let y = tops[i];
+      if (c >= 1) {
+        const gone = b - tops[i], left = Math.max((i + 1 < tops.length ? tops[i + 1] : footTop) - a, 1);
+        y = b + (a - b) * (gone / (gone + left));
       }
-    };
 
-    stops.forEach((s) => {
-      s.scene = SCENES[s.id];
-      s.st = { x: 0, y: 0, ux: 0, rx: 0.1, ry: 0, rz: 0, s: 1, ex: 0, ring: 0, flash: 0, ...s.scene.init };
-      s.imgs = pics(s.id === "films" ? "#films .film-poster img" : "#portfolio .pg-item img");
-      if (s.id === "films") s.imgs = s.imgs.slice(0, 3);
-      if (s.id === "portfolio") s.imgs = [...new Map(s.imgs.map((im) => [im.src, im])).values()];
-      s.tl = gsap.timeline({ paused: true });
-      s.scene.build(s.tl, s.st);
-      s.tl.set({}, {}, 1);                                         // timeline ki lambai hamesha 1
-    });
+      const lane = parseFloat(getComputedStyle(ride).getPropertyValue("--cam-lane")) || 46;
+      const min = phone ? 64 : ((lane - 10) / 4) * U, max = phone ? min : Math.max(min, Math.min(vw * 0.3, vh * 0.5, 400));
+      const big = (w) => clamp((w - min) / (max - min || 1));
+      const spinning = c > 0 && c < 1;
+      const half = (w) => (w / U) * (spinning ? 2.35 : 2 + 0.35 * big(w));
+      const tall = (w) => (w / U) * (spinning ? 2.3 : 1.75);
+      const side = (j) => (j % 2 === 0 ? 1 : -1);         // about right, films left, ...
+      const edge = (s, w) => {
+        const inset = Math.max(lane / 2, half(w) + 4 + big(w) * vw * 0.035);
+        return s > 0 ? vw - inset : inset;
+      };
+      const prevHidden = i === 0 || secs[i - 1].classList.contains("is-live");
+      const xAt = (w) => {
+        const from = prevHidden ? vw / 2 : edge(side(i - 1), w), to = live ? vw / 2 : edge(side(i), w);
+        return from + (to - from) * e;
+      };
 
-    let stopLast = 0;
-    function renderStops(now) {
-      const k = 1 - Math.exp(-Math.min(Math.max(now - stopLast, 0), 100) / 110);
-      stopLast = now;
-      const vh = innerHeight;
-      for (const s of stops) {
-        const r = s.el.getBoundingClientRect();
-        if (r.bottom < 0 || r.top > vh || !r.width) { s.p = -1; continue; }
-
-        const target = clamp((vh - r.top) / (vh - navH + r.height));
-        const w = r.width, h = r.height, pr0 = renderer.getPixelRatio();
-        const resized = w !== s.w || h !== s.h;
-        const next = s.p < 0 ? target : s.p + (target - s.p) * k;
-        if (!resized && Math.abs(next - s.p) < 0.0004) continue;   // scroll ruka = koi render nahi (battery bachti hai)
-        s.p = next;
-        if (resized) { s.w = w; s.h = h; s.el.width = Math.round(w * pr0); s.el.height = Math.round(h * pr0); }
-        s.tl.progress(s.p);
-
-        const a = s.st, ppu = h * 0.215 * a.s, half = w / 2 + 2.6 * ppu;
-        explode(a.ex);
-        rig.position.set((a.x * half) / ppu + a.ux, a.y - 0.2, 0);
-        // macro me lens ka center hi beech me rahe
-        if (a.s > 1) { const m = Math.min(1, (a.s - 1) / 0.6); rig.position.x -= 0.15 * m; rig.position.y += 0.26 * m; }
-        rig.rotation.set(a.rx, a.ry, a.rz);
-        ringTex.rotation = s.p * 4;
-        M.flash.emissiveIntensity = 0.4 + a.flash * 3;
-        rig.updateMatrixWorld(true);
-        stopCam.aspect = w / h;
-        stopCam.position.z = h / (2 * Math.tan((FOV * PI) / 360)) / ppu + (a.s > 1 ? 1.2 : 0);
-        stopCam.updateProjectionMatrix();
-        stopCam.updateMatrixWorld();
-
-        // hero wale renderer ke kone me render, phir section ke canvas me copy
-        renderer.setScissorTest(true);
-        renderer.setViewport(0, 0, w, h);
-        renderer.setScissor(0, 0, w, h);
-        renderer.render(scene, stopCam);
-
-        const c = s.ctx, cw = s.el.width, ch = s.el.height;
-        const at = (v) => { V3.copy(v); rig.localToWorld(V3).project(stopCam); return [(V3.x * 0.5 + 0.5) * w, (-V3.y * 0.5 + 0.5) * h]; };
-        c.setTransform(1, 0, 0, 1, 0, 0);
-        c.clearRect(0, 0, cw, ch);
-        c.save();                                                  // clip (faq) camera tak hi rahe
-        const css = () => { c.setTransform(cw / w, 0, 0, ch / h, 0, 0); c.globalAlpha = 1; };
-        css();
-        if (s.scene.back) s.scene.back(c, w, h, a, s.p, s);
-        c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1;
-        c.drawImage(cvs, 0, cvs.height - ch, cw, ch, 0, 0, cw, ch);
-        c.restore();
-        c.save(); css();
-        if (s.scene.front) s.scene.front(c, w, h, a, s.p, s, at);
-        c.restore();
-        if (a.flash > 0.01) {
-          c.save(); css();
-          const [fx, fy] = at(LAMP), fr = h * 0.42, g = c.createRadialGradient(fx, fy, 0, fx, fy, fr);
-          g.addColorStop(0, "rgba(255,255,255," + (0.95 * a.flash).toFixed(3) + ")");
-          g.addColorStop(0.25, "rgba(255,244,205," + (0.6 * a.flash).toFixed(3) + ")");
-          g.addColorStop(1, "rgba(255,235,170,0)");
-          c.fillStyle = g; c.fillRect(fx - fr, fy - fr, fr * 2, fr * 2);
-          c.restore();
+      // sabse bada size jo content ko chhue bina aa sake (pad = pehle se chhota hona shuru)
+      const near = phone ? [] : blocks(y - tall(max) - 70, y + tall(max) + 70);
+      const cap = (pad) => {
+        for (let n = 0, w = max; n < 14; n++, w -= (max - min) / 14) {
+          const x = xAt(w), hw = half(w) + 8, t = y - tall(w) - pad, bt = y + tall(w) + pad;
+          if (t < navH || bt > vh) continue;
+          if (!near.some((q) => q.right > x - hw && q.left < x + hw && q.bottom > t && q.top < bt)) return w;
         }
+        return min;
+      };
+      const want = phone ? min : cap(40), limit = phone ? min : cap(6);
+      if (!rs.w) rs.w = min;
+      rs.w += (want - rs.w) * (1 - Math.exp(-dt / (want < rs.w ? 90 : 260)));
+      const w = rs.w = clamp(rs.w, min, limit);                    // limit: tez scroll par bhi content nahi dhakta
 
-        // hero ke liye sab wapas
-        explode(0);
-        renderer.setScissorTest(false);
-        renderer.setViewport(0, 0, W, H);
-        rig.position.set(0, 0, 0);
-        rig.rotation.set(0, 0, 0);
-        M.flash.emissiveIntensity = 0.4;
-      }
+      // video / photo flight se nikalna, photo flight me jaana, footer par gayab
+      let scale = clamp((footTop - y - tall(w)) / 60);
+      if (prevHidden) scale *= smooth(clamp(c / 0.45));
+      else if (phone) scale *= smooth(clamp(c / 0.15));
+      if (phone && !live) scale *= 1 - smooth(clamp((c - 0.82) / 0.18));
+      if (live) scale *= 1 - smooth(clamp((c - 0.35) / 0.65));
+      if (scale < 0.01) { ride.style.visibility = "hidden"; return; }
+      ride.style.visibility = "visible";
+
+      const k = big(w), d = side(i), x = xAt(w);
+      rideCam.style.width = rideCam.style.height = w.toFixed(1) + "px";
+      rideCam.style.transform = "translate3d(" + (x - w / 2).toFixed(1) + "px," + (y - w / 2 - rs.hop * w * 0.14).toFixed(1) + "px,0) scale(" + scale.toFixed(3) + ")";
+
+      // hamesha content ki taraf dekhta hai
+      const look = (s) => -s * (0.12 + 0.3 * k);
+      const face = look(prevHidden ? 0 : side(i - 1)) * (1 - e) + (live ? 0 : look(d)) * e;
+      const [sx, sy, sz] = spinning && STUNT[id] ? STUNT[id](e, d) : [0, 0, 0];
+      const R = [0.12 + sx + rs.rx, face + sy + rs.ry, sz + rs.rz].map((v) => +v.toFixed(3));
+
+      // 3D tabhi dobara banta hai jab size / angle badle (battery bachti hai)
+      const pr0 = renderer.getPixelRatio(), px = Math.min(Math.round(w * Math.max(pr0, 2)), cvs.width, cvs.height);
+      const key = [px, R, rs.lens.toFixed(3), rs.ring.toFixed(3)].join();
+      if (key === rs.key) return;
+      rs.key = key;
+      rideCvs.width = rideCvs.height = px;
+      const lens0 = lens.scale.y;
+      lens.scale.y = lens0 * rs.lens;
+      rig.position.set(0, 0, 0);
+      rig.rotation.set(R[0], R[1], R[2]);
+      ringTex.rotation = rs.ring + e * 3;
+      rig.updateMatrixWorld(true);
+      rideView.position.z = U / (2 * Math.tan((FOV * PI) / 360));
+      rideView.updateMatrixWorld();
+      renderer.setScissorTest(true);
+      renderer.setViewport(0, 0, px / pr0, px / pr0);
+      renderer.setScissor(0, 0, px / pr0 + 2, px / pr0 + 2);       // +2: kinare par purane pixel na bachein
+      renderer.render(scene, rideView);
+      rideCtx.drawImage(cvs, 0, cvs.height - px, px, px, 0, 0, px, px);
+      renderer.setScissorTest(false);
+      renderer.setViewport(0, 0, W, H);
+      lens.scale.y = lens0;
+      rig.rotation.set(0, 0, 0);
     }
 
     (function frame(now) {
       requestAnimationFrame(frame);
       try {
-        renderStops(now);
+        renderRide(now);
         const r = wrap.getBoundingClientRect();
         if (r.bottom < 0 || r.top > innerHeight) {
           cvs.style.visibility = "hidden";
@@ -2634,6 +2525,8 @@ document.querySelectorAll(".ps-block").forEach((block) => {
           if (!video.paused) video.pause();
           return;
         }
+        // tez scroll / menu link par bhi hero camera agle section ke text par nahi aata
+        cvs.style.clipPath = r.bottom < H ? "inset(0 0 " + (H - r.bottom).toFixed(1) + "px 0)" : "none";
         render(now);
       } catch (err) { console.error("render error:", err); }
     })(performance.now());
@@ -2654,7 +2547,6 @@ document.querySelectorAll(".ps-block").forEach((block) => {
 (() => {
   const gsap = window.gsap;
   if (!document.getElementById("scHero") || !gsap || !("IntersectionObserver" in window)) return;
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   const $ = (s, root = document) => root.querySelector(s);
   const $$ = (s, root = document) => [...root.querySelectorAll(s)];
@@ -2819,5 +2711,159 @@ document.querySelectorAll(".ps-block").forEach((block) => {
       rotationX: 0, autoAlpha: 1, duration: 0.8, delay: (i % 3) * 0.13, ease: "back.out(1.3)",
       onComplete: done([item], "transform,opacity,visibility,transformOrigin")
     }), 10);
+  });
+})();
+
+/* ============ PHOTO FLIGHT ============
+   scroll karte hi photos ke beech se udaan, end me saari photos ring banati hain
+   GSAP ScrollTrigger scrub + CSS 3D (koi extra library nahi)
+*/
+(() => {
+  const sec = document.getElementById("photo-flight"), gsap = window.gsap, ScrollTrigger = window.ScrollTrigger;
+  if (!sec || !gsap || !ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
+  sec.classList.add("is-live");
+
+  const stage = sec.querySelector(".fly__stage"), world = sec.querySelector(".fly__world"), end = sec.querySelector(".fly__end");
+  const cards = [...sec.querySelectorAll(".fly__card")], words = [...sec.querySelectorAll(".fly__word")];
+  const dust = sec.querySelector(".fly__dust"), ctx = dust.getContext("2d");
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const smooth = (t) => t * t * (3 - 2 * t);
+  const PI2 = Math.PI * 2, N = cards.length;
+  const GAP = 430, FIRST = 900, WORD_Z = [150, 1900, 3500, 5100];
+  const FLIGHT = 0.7, RING = 0.48;                                 // udaan 0-0.7, ring 0.48 se banna shuru (beech me khaali pal nahi)
+
+  let W = 0, H = 0, P = 1000, dpr = 1, live = false;
+  const s = { p: 0, mx: 0, my: 0, spin: 0 };
+  const dots = Array.from({ length: 110 }, () => ({ a: Math.random() * PI2, r: 0.12 + Math.random() * 0.9, z: Math.random() * 3000, c: Math.random() < 0.6 }));
+
+  function size() {
+    W = stage.clientWidth; H = stage.clientHeight;
+    P = W < 768 ? 760 : 1050;
+    dpr = Math.min(devicePixelRatio || 1, 1.5);
+    dust.width = Math.round(W * dpr); dust.height = Math.round(H * dpr);
+    world.style.perspective = P + "px";
+  }
+  size();
+  new ResizeObserver(size).observe(stage);
+
+  gsap.to(s, {
+    p: 1, ease: "none",
+    scrollTrigger: { trigger: sec, start: "top top", end: "bottom bottom", scrub: matchMedia("(pointer: coarse)").matches ? 0.5 : 0.9 }
+  });
+  // photos pahunchne se pehle load
+  ScrollTrigger.create({ trigger: sec, start: "top 250%", once: true, onEnter: () => cards.forEach((c) => { c.firstElementChild.loading = "eager"; }) });
+  ScrollTrigger.create({ trigger: sec, start: "top bottom", end: "bottom top", onToggle: (t) => { live = t.isActive; } });
+
+  if (matchMedia("(hover: hover)").matches) {
+    const qx = gsap.quickTo(s, "mx", { duration: 0.9, ease: "power3" }), qy = gsap.quickTo(s, "my", { duration: 0.9, ease: "power3" });
+    stage.addEventListener("pointermove", (e) => { qx(e.clientX / W - 0.5); qy(e.clientY / H - 0.5); });
+  }
+
+  const put = (el, o, t, z) => {
+    if (o < 0.01) { if (el.style.visibility !== "hidden") el.style.visibility = "hidden"; return; }
+    el.style.visibility = "visible";
+    el.style.opacity = o.toFixed(3);
+    el.style.zIndex = z;
+    el.style.transform = "translate(-50%,-50%) " + t;
+  };
+
+  let lastTravel = 0, speed = 0;
+  gsap.ticker.add((time, delta) => {
+    if (!live || !W) return;
+    const f = clamp(s.p / FLIGHT), g = clamp((s.p - RING) / (1 - RING));
+    const total = FIRST + (N - 1) * GAP + P, travel = f * total;
+    speed += (clamp((travel - lastTravel) / Math.max(delta, 1), -8, 8) - speed) * 0.15;
+    lastTravel = travel;
+    s.spin += delta * 0.00006;                                     // ring rukne par bhi dheere ghoomti hai
+
+    const narrow = W < 768;
+    const Rx = W * (narrow ? 0.7 : 0.5), Ry = H * (narrow ? 0.4 : 0.38);
+    const sc = narrow ? 0.6 : 0.68 * Math.min(1, H / 850), dz = narrow ? 110 : 190;
+    world.style.transform = "rotateZ(" + (Math.sin(f * PI2) * 5 * (1 - g)).toFixed(2) + "deg)";
+    world.style.perspectiveOrigin = (50 + s.mx * 14).toFixed(2) + "% " + (50 + s.my * 14).toFixed(2) + "%";
+
+    cards.forEach((el, i) => {
+      const born = Math.max(FLIGHT * (FIRST + i * GAP + P * 0.86) / total, RING + (i / N) * 0.16);
+      if (s.p <= born) {
+        // udaan: beech ka raasta khaali, photos charon taraf
+        const z = travel - FIRST - i * GAP, a = i * 2.4 + 0.5;
+        const x = Math.cos(a) * W * (narrow ? 0.4 : 0.36), y = Math.sin(a) * H * 0.31;
+        const o = smooth(clamp((z + 3000) / 1300)) * clamp((P * 0.86 - z) / (P * 0.2));
+        put(el, o, "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px," + z.toFixed(1) + "px) rotateY(" + (-Math.cos(a) * 24).toFixed(1) + "deg) rotateZ(" + (Math.sin(i * 5.1) * 7).toFixed(1) + "deg)", Math.round(z + 9000));
+        return;
+      }
+      // ring: photos door se aakar headline ke charon taraf ghoomti hain
+      const k = smooth(clamp((s.p - born) / Math.min(0.22, 0.9 - born))), a = (i / N) * PI2 + g * 2.2 + s.spin + (1 - k) * 2.4;
+      const depth = Math.sin(a), z = -2600 * (1 - k) - 260 + depth * dz;
+      put(el, k * (0.62 + 0.38 * (depth + 1) / 2),
+        "translate3d(" + (Math.cos(a) * Rx * k).toFixed(1) + "px," + (depth * Ry * k + 30 * k).toFixed(1) + "px," + z.toFixed(1) + "px) rotateZ(" + (Math.cos(a) * 8).toFixed(1) + "deg) scale(" + sc + ")", Math.round(z + 9000));
+    });
+
+    words.forEach((el, i) => {
+      const z = travel - WORD_Z[i], o = smooth(clamp((z + 1700) / 900)) * clamp((P * 0.62 - z) / (P * 0.4));
+      put(el, o, "translate3d(0,0," + z.toFixed(1) + "px)", 20000 - i);   // shabd hamesha photos ke upar
+    });
+
+    const e = smooth(clamp((s.p - 0.76) / 0.12));
+    end.style.opacity = e.toFixed(3);
+    end.style.visibility = e > 0.01 ? "visible" : "hidden";
+    end.style.transform = "translate(-50%,-50%) scale(" + (0.86 + 0.14 * e).toFixed(3) + ")";
+
+    // sunehri dhool: jitna tez scroll, utni lambi lakeer
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    ctx.lineCap = "round";
+    const R = Math.hypot(W, H) * 0.6, cx = W / 2, cy = H / 2, move = travel + s.spin * 2500;
+    for (const d of dots) {
+      const z = 3000 - ((d.z + move) % 3000) + 60, k1 = 420 / z, k2 = 420 / (z + 30 + Math.abs(speed) * 60);
+      const x = Math.cos(d.a) * d.r * R, y = Math.sin(d.a) * d.r * R;
+      ctx.globalAlpha = clamp((3000 - z) / 1200) * 0.75;
+      ctx.strokeStyle = d.c ? "#feb602" : "#fff3d6";
+      ctx.lineWidth = Math.min(0.6 + k1 * 1.1, 3);
+      ctx.beginPath(); ctx.moveTo(cx + x * k1, cy + y * k1); ctx.lineTo(cx + x * k2, cy + y * k2); ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  });
+})();
+
+/* ============ SMOOTH SCROLL (Lenis) + HEADINGS (GSAP SplitText) ============ */
+(() => {
+  const gsap = window.gsap, root = document.documentElement;
+  if (!document.getElementById("scHero") || !gsap) return;
+
+  if (window.Lenis) {
+    // intro / lightbox khula ho to scroll band hi rahe
+    const lenis = new window.Lenis({ lerp: 0.1, anchors: { offset: -90 }, prevent: () => root.matches(".intro-lock,.lb-open") });
+    if (window.ScrollTrigger) lenis.on("scroll", window.ScrollTrigger.update);
+    gsap.ticker.add((t) => lenis.raf(t * 1000));
+    window.__lenis = lenis;
+  }
+
+  const SplitText = window.SplitText;
+  if (!SplitText || !("IntersectionObserver" in window)) return;
+  gsap.registerPlugin(SplitText);
+
+  // [heading, kisme todna hai, kahan se aata hai] - har section ka alag
+  [
+    ["#about .about-main-title", "words", { filter: "blur(14px)", opacity: 0, scale: 1.15, duration: 0.9, stagger: 0.12, ease: "power2.out" }],
+    ["#films .film-title", "words", { rotationX: -95, opacity: 0, transformPerspective: 600, transformOrigin: "50% 100%", duration: 0.9, stagger: 0.14, ease: "back.out(1.6)" }],
+    ["#portfolio .fp-title", "chars", { scale: 0, opacity: 0, duration: 0.5, stagger: { each: 0.03, from: "center" }, ease: "back.out(2.4)" }],
+    ["#why-choose-us .wcu-title", "chars", { x: 60, opacity: 0, duration: 0.6, stagger: 0.035, ease: "power3.out" }],
+    ["#production-house .ph-title", "chars", { opacity: 0, duration: 0.01, stagger: 0.05, ease: "none" }],
+    ["#testimonials .tm-title", "words", { y: -50, opacity: 0, duration: 0.9, stagger: 0.09, ease: "bounce.out" }],
+    ["#book-a-memory .cta-title", "words", { y: 40, rotation: 8, opacity: 0, duration: 0.7, stagger: 0.07, ease: "power3.out" }],
+    ["#faq .faq-title", "chars", { rotationY: 90, opacity: 0, duration: 0.5, stagger: { each: 0.025, from: "random" }, ease: "power2.out" }]
+  ].forEach(([sel, by, from]) => {
+    const el = document.querySelector(sel);
+    if (!el) return;
+    const split = new SplitText(el, { type: by === "chars" ? "words,chars" : "words" });
+    const tween = gsap.from(split[by], { ...from, paused: true, onComplete: () => split.revert() });
+    const io = new IntersectionObserver((en) => {
+      if (!en.some((x) => x.isIntersecting)) return;
+      io.disconnect();
+      tween.play();
+    }, { rootMargin: "0px 0px -12% 0px" });
+    io.observe(el);
   });
 })();
