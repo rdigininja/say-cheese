@@ -86,6 +86,141 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* =========================================
+     BOOK NOW POPUP: kisi bhi link par data-book lagao, popup khulega.
+     Form bharne par WhatsApp khulta hai, details pehle se likhi hui.
+  ========================================= */
+  const BOOKING_WHATSAPP = "917208726943"; // <- booking ka WhatsApp number (country code ke saath, + nahi)
+
+  (() => {
+    const links = document.querySelectorAll("[data-book]");
+    if (!links.length || typeof HTMLDialogElement === "undefined") return; // purana browser: contact page khulega
+
+    const callLink = `<a href="tel:+${BOOKING_WHATSAPP}">+${BOOKING_WHATSAPP.replace(/^(91)(\d{5})(\d{5})$/, "$1 $2 $3")}</a>`;
+    let dialog, form, done;
+
+    const build = () => {
+      dialog = document.createElement("dialog");
+      dialog.className = "bk";
+      dialog.setAttribute("aria-labelledby", "bkTitle");
+      dialog.innerHTML = `
+        <div class="bk__photo"><img src="assets/images/gallery/wedding-day.webp" alt="" width="1024" height="1024" /></div>
+        <button class="bk__close" type="button" aria-label="Close booking form"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+        <div class="bk__main" data-lenis-prevent>
+          <form class="cf-form" novalidate>
+            <div>
+              <h2 class="bk__title" id="bkTitle">Book your shoot</h2>
+              <p class="bk__text">Share a few details and send them to us on WhatsApp.</p>
+            </div>
+            <div class="cf-row">
+              <div class="cf-field">
+                <label for="bkName">Full name</label>
+                <input id="bkName" name="name" type="text" autocomplete="name" maxlength="80" required data-msg="Please enter your name" aria-describedby="bkNameErr" />
+                <span class="bk__err" id="bkNameErr"></span>
+              </div>
+              <div class="cf-field">
+                <label for="bkPhone">Phone number</label>
+                <input id="bkPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required data-msg="Please enter a valid phone number" aria-describedby="bkPhoneErr" />
+                <span class="bk__err" id="bkPhoneErr"></span>
+              </div>
+            </div>
+            <div class="cf-field">
+              <label for="bkService">What would you like to book?</label>
+              <select id="bkService" name="service" required data-msg="Please choose a service" aria-describedby="bkServiceErr">
+                <option value="" selected disabled>Choose a service</option>
+                <option>Wedding Photography</option>
+                <option>Birthday &amp; Events</option>
+                <option>Portrait Photography</option>
+                <option>Product &amp; Commercial</option>
+                <option>Videography</option>
+                <option>Production House</option>
+              </select>
+              <span class="bk__err" id="bkServiceErr"></span>
+            </div>
+            <div class="cf-row">
+              <div class="cf-field">
+                <label for="bkDate">Shoot date (optional)</label>
+                <input id="bkDate" name="date" type="date" data-msg="Please choose today or a later date" aria-describedby="bkDateErr" />
+                <span class="bk__err" id="bkDateErr"></span>
+              </div>
+              <div class="cf-field">
+                <label for="bkPlace">City or venue (optional)</label>
+                <input id="bkPlace" name="place" type="text" maxlength="120" />
+              </div>
+            </div>
+            <div class="cf-field">
+              <label for="bkMsg">Anything else? (optional)</label>
+              <textarea id="bkMsg" name="message" rows="2" maxlength="600"></textarea>
+            </div>
+            <button class="btn btn-primary" type="submit">Send on WhatsApp <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+            <p class="bk__note">Prefer to talk? Call ${callLink}</p>
+          </form>
+          <div class="bk__done" hidden>
+            <i class="bi bi-whatsapp" aria-hidden="true"></i>
+            <h2 class="bk__title" tabindex="-1">One last step</h2>
+            <p class="bk__text">Your details are ready in WhatsApp. Press send there to complete your booking request.</p>
+            <a class="btn btn-primary" target="_blank" rel="noopener">Open WhatsApp <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            <button class="bk__back" type="button">Edit details</button>
+            <p class="bk__note">WhatsApp not opening? Call ${callLink}</p>
+          </div>
+        </div>`;
+      document.body.appendChild(dialog);
+      form = dialog.querySelector("form");
+      done = dialog.querySelector(".bk__done");
+
+      const showForm = (on) => { form.hidden = !on; form.style.display = on ? "" : "none"; done.hidden = on; };
+
+      // galti field ke neeche dikhti hai
+      const check = (el) => {
+        const digits = el.value.replace(/\D/g, "").length;
+        const ok = el.name === "phone" ? digits >= 10 && digits <= 15 && /^[\d\s()+.-]+$/.test(el.value.trim())
+          : el.name === "name" ? !!el.value.trim() : el.checkValidity();
+        el.closest(".cf-field").classList.toggle("is-bad", !ok);
+        el.setAttribute("aria-invalid", String(!ok));
+        document.getElementById(`${el.id}Err`).textContent = ok ? "" : el.dataset.msg;
+        return ok;
+      };
+      const fields = [...form.querySelectorAll("[data-msg]")];
+      fields.forEach((el) => el.addEventListener("input", () => { if (el.getAttribute("aria-invalid") === "true") check(el); }));
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const bad = fields.filter((el) => !check(el));
+        if (bad.length) { bad[0].focus(); return; }
+        const v = Object.fromEntries([...new FormData(form)].map(([k, x]) => [k, x.trim()]));
+        const date = v.date ? v.date.split("-").reverse().join("-") : "";
+        const text = ["Hi Say Cheese, I would like to book a shoot.", "",
+          ...[["Name", v.name], ["Phone", v.phone], ["Service", v.service], ["Date", date], ["Location", v.place], ["Details", v.message]]
+            .filter(([, x]) => x).map(([k, x]) => `${k}: ${x}`)].join("\n");
+        const url = `https://wa.me/${BOOKING_WHATSAPP}?text=${encodeURIComponent(text)}`;
+        done.querySelector("a.btn").href = url;
+        showForm(false);
+        done.querySelector("h2").focus();
+        window.open(url, "_blank", "noopener");
+      });
+
+      dialog.querySelector(".bk__back").addEventListener("click", () => { showForm(true); form.elements.name.focus(); });
+      dialog.querySelector(".bk__close").addEventListener("click", () => dialog.close());
+      dialog.addEventListener("pointerdown", (e) => { if (e.target === dialog) dialog.close(); }); // bahar dabane par band
+      dialog.addEventListener("close", () => { showForm(true); window.__lenis?.start(); });
+    };
+
+    links.forEach((link) => {
+      link.setAttribute("role", "button");
+      link.setAttribute("aria-haspopup", "dialog");
+      const open = (e) => {
+        e.preventDefault();
+        if (!dialog) build();
+        const now = new Date();
+        form.elements.date.min = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+        window.__lenis?.stop();
+        dialog.showModal();
+      };
+      link.addEventListener("click", open);
+      link.addEventListener("keydown", (e) => { if (e.key === " ") open(e); });
+    });
+  })();
+
+  /* =========================================
    HERO VIDEO (ek hi video, sab screens par)
 ========================================= */
   (() => {
