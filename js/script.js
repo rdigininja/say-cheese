@@ -2337,7 +2337,7 @@ document.querySelectorAll(".ps-block").forEach((block) => {
 
     // camera ke aas-paas ka content: text ki lines + photos, buttons, cards
     const range = document.createRange();
-    const SOLID = "img,video,iframe,button,.btn,.cta-card,.faq-item,.film-poster,.ph-frame,.ph-chips li,.wcu-icon,.wcu-photos,.tm-card,.tm-quote";
+    const SOLID = "img,video,iframe,button,.btn,.cta-card,.faq-item,.faq-card,.film-poster,.ph-frame,.ph-chips li,.wcu-icon,.wcu-photos,.tm-card,.tm-quote";
     function blocks(y1, y2) {
       const out = [];
       for (const sec of secs) {
@@ -2677,7 +2677,7 @@ document.querySelectorAll(".ps-block").forEach((block) => {
     prep([item]);
     gsap.set(item, { rotationX: -75, autoAlpha: 0, transformPerspective: 900, transformOrigin: "50% 0%" });
     onView(item.parentElement, () => gsap.to(item, {
-      rotationX: 0, autoAlpha: 1, duration: 0.8, delay: (i % 3) * 0.13, ease: "back.out(1.3)",
+      rotationX: 0, autoAlpha: 1, duration: 0.8, delay: i * 0.09, ease: "back.out(1.3)",
       onComplete: done([item], "transform,opacity,visibility,transformOrigin")
     }), 10);
   });
