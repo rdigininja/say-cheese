@@ -2648,15 +2648,28 @@ document.querySelectorAll(".ps-block").forEach((block) => {
     }, 12);
   }
 
-  /* 7) Book a Memory: lens ka iris khulta hai */
+  /* 7) Book a Memory: photo hamesha poori dikhti hai (kabhi katti nahi), halka zoom + card upar aata hai */
   const cta = $("#book-a-memory");
   if (cta) {
-    const badge = $(".cta-badge", cta);
-    gsap.set(cta, { clipPath: "circle(16% at 50% 50%)" });
-    onView(cta, () => {
-      gsap.to(cta, { clipPath: "circle(76% at 50% 50%)", duration: 1.3, ease: "power2.inOut", clearProps: "clipPath" });
-      if (badge) gsap.fromTo(badge, { rotation: -180 }, { rotation: 0, duration: 1.2, delay: 0.4, ease: "back.out(1.6)", clearProps: "rotate,transform" });
-    }, 38);
+    const badge = $(".cta-badge", cta), card = $(".cta-card", cta), bg = $(".cta-bg", cta);
+    // slow net: aadhi photo nahi, poori load hone par hi fade in
+    if (bg && !bg.complete) {
+      gsap.set(bg, { opacity: 0 });
+      const show = () => gsap.to(bg, { opacity: 1, duration: 0.5, clearProps: "opacity" });
+      bg.addEventListener("load", show, { once: true });
+      bg.addEventListener("error", show, { once: true });
+    }
+    // reload par section pehle se screen par ho to kuch hilta nahi
+    const box = cta.getBoundingClientRect();
+    if (box.top > innerHeight || box.bottom < 0) {
+      if (bg) gsap.set(bg, { scale: 1.15 });
+      if (card) gsap.set(card, { y: 48 });
+      onView(cta, () => {
+        if (bg) gsap.to(bg, { scale: 1, duration: 1.6, ease: "power2.out", clearProps: "transform" });
+        if (card) gsap.to(card, { y: 0, duration: 0.9, ease: "power3.out", clearProps: "transform" });
+        if (badge) gsap.fromTo(badge, { rotation: -180 }, { rotation: 0, duration: 1.2, delay: 0.2, ease: "back.out(1.6)", clearProps: "rotate,transform" });
+      }, 25);
+    }
   }
 
   /* 8) FAQ: album ke panno ki tarah palat kar khulte hain */
