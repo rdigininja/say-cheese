@@ -292,211 +292,6 @@ button {
 }
 
 /* =========================================
-  home page reload INTRO – CAMERA ZOOM + LENS OPEN
-========================================= */
-@property --r {
-  syntax: "<length>";
-  inherits: false;
-  initial-value: 0px;
-}
-
-html.intro-lock {
-  overflow: hidden;
-}
-
-.skip-intro .intro {
-  display: none !important;
-}
-
-.intro {
-  /* ---- Timeline (kul ~4.7s) ---- */
-  --d-word: 0.5s;
-  --gap-word: 0.4s;
-  --d-zoom: 2.2s;
-  --t-zoom: 1.4s;
-  --d-blade: 3.3s;
-  --t-blade: 0.6s;
-  --d-iris: 3.8s;
-  --t-iris: 0.9s;
-
-  --cam-w: min(86vw, 640px, 100vh);
-  --r: 0px;
-
-  position: fixed;
-  inset: 0;
-  z-index: 2000;
-  overflow: hidden;
-  background-color: #fffdf5;
-  -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent var(--r), #000 calc(var(--r) + 1px));
-  mask-image: radial-gradient(circle at 50% 50%, transparent var(--r), #000 calc(var(--r) + 1px));
-  animation:
-    intro-iris var(--t-iris) cubic-bezier(0.7, 0, 0.3, 1) var(--d-iris) forwards,
-    intro-fade 0.4s ease 5s forwards;
-}
-
-.intro__stage {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: var(--cam-w);
-  margin-left: calc(var(--cam-w) * -0.55);
-  margin-top: calc(var(--cam-w) * -0.3562);
-}
-
-.intro__cam {
-  transform-origin: 55% 54.8%;
-  will-change: transform;
-  animation: intro-zoom var(--t-zoom) cubic-bezier(0.55, 0, 0.25, 1) var(--d-zoom) both;
-}
-
-.intro__svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  animation: intro-pop 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-
-/* Tagline: word by word */
-.intro__tag {
-  position: absolute;
-  top: calc(100% + 14px);
-  left: -10%;
-  right: -10%;
-  margin: 0;
-  font-size: clamp(1.15rem, 4.4vw, 1.75rem);
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-align: center;
-  color: var(--heading, #171717);
-  animation: intro-tag-out 0.35s ease var(--d-zoom) forwards;
-}
-
-.intro__tag .w {
-  display: inline-block;
-  margin: 0 0.18em;
-  opacity: 0;
-  transform: translateY(14px);
-  filter: blur(6px);
-  animation: intro-word 0.5s cubic-bezier(0.2, 0.8, 0.2, 1)
-    calc(var(--d-word) + var(--i) * var(--gap-word)) forwards;
-}
-
-.intro__tag .w--accent {
-  color: #e5a400;
-}
-
-/* Lens ke andar: blades + roshni */
-.ic-blades {
-  opacity: 0;
-  animation: intro-fade-in 0.3s ease 3s forwards;
-}
-
-.ic-blade {
-  animation: intro-blade var(--t-blade) cubic-bezier(0.6, 0, 0.2, 1) var(--d-blade) forwards;
-}
-
-.ic-light {
-  opacity: 0;
-  animation: intro-fade-in 0.5s ease var(--d-blade) forwards;
-}
-
-/* Skip */
-.intro__skip {
-  position: absolute;
-  right: clamp(16px, 3vw, 32px);
-  bottom: clamp(16px, 3vw, 28px);
-  z-index: 3;
-  padding: 9px 20px;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--heading);
-  background-color: var(--primary);
-  border-radius: var(--radius-full);
-  transition: background-color var(--transition), color var(--transition);
-}
-
-.intro__skip:hover {
-  color: var(--white);
-  background-color: var(--heading);
-}
-
-.intro.is-skipping {
-  pointer-events: none;
-  animation: intro-fade 0.5s ease forwards;
-}
-
-/* Keyframes */
-@keyframes intro-pop {
-  from {
-    opacity: 0;
-    transform: translateY(28px) scale(0.94);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes intro-word {
-  to {
-    opacity: 1;
-    transform: none;
-    filter: blur(0);
-  }
-}
-
-@keyframes intro-zoom {
-  to {
-    transform: scale(var(--zoom, 12));
-  }
-}
-
-@keyframes intro-blade {
-  to {
-    transform: translate(70px, -121px);
-  }
-}
-
-@keyframes intro-iris {
-  to {
-    --r: 150vmax;
-  }
-}
-
-@keyframes intro-fade-in {
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes intro-tag-out {
-  to {
-    opacity: 0;
-  }
-}
-
-@keyframes intro-fade {
-  to {
-    opacity: 0;
-    visibility: hidden;
-  }
-}
-
-@media (max-height: 460px) {
-  .intro__tag {
-    top: calc(100% + 4px);
-    font-size: 1rem;
-  }
-}
-
-@media (max-width: 380px) {
-  .intro__tag {
-    letter-spacing: 0.02em;
-  }
-}
-/* =========================================
    NAVBAR
    Logo size yahin se control: --logo-h (top), --logo-h-s (scroll ke baad)
 ========================================= */
@@ -1005,7 +800,8 @@ html.intro-lock {
 }
 
 /* layers: disc(1) < camera canvas(2) < cards(3) < text(4) < video stage(6) */
-.sc-gl{position:fixed;top:0;left:0;z-index:2;width:100%;height:100vh;height:100lvh;display:block;pointer-events:none}
+.sc-gl{position:fixed;top:0;left:0;z-index:2;width:100%;height:100vh;height:100lvh;display:block;pointer-events:none;opacity:0;transition:opacity .5s ease}
+.sc-gl.is-on{opacity:1}
 
 /* ---------- left ---------- */
 .sc-copy{position:relative;z-index:4;max-width:640px}
@@ -1186,6 +982,7 @@ body.sc-dark .custom-navbar:not(.scrolled){--bs-navbar-color:#fff;--bs-navbar-ho
 /* content lane se bahar rehta hai, isliye camera kuch nahi dhakta */
 /* phone: koi lane nahi, content poori width me center; camera sirf sections ke beech ki khaali jagah se udta hai */
 @media (min-width:768px){.sc-wrap.has-lane:not(.is-static) ~ section{padding-inline:var(--cam-lane)}}
+@media (max-width:767.98px){.sc-wrap.has-lane:not(.is-static) ~ section.pg{padding-bottom:96px}} /* camera photo ko na chhue */
 
 /* Lenis ke saath browser ka apna smooth scroll band */
 html.lenis{scroll-behavior:auto !important}

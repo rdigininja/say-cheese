@@ -86,57 +86,6 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* =========================================
-   camera reaload animation INTRO – CAMERA (sirf home page par, har reload par)
-========================================= */
-  (() => {
-    "use strict";
-
-    const root = document.documentElement;
-    const intro = document.getElementById("intro");
-    if (!intro) return; // baaki pages par intro nahi hai
-
-    const finish = () => {
-      if (intro.dataset.done) return;
-      intro.dataset.done = "1";
-      root.classList.remove("intro-lock");
-      intro.remove();
-    };
-
-    if (root.classList.contains("skip-intro")) {
-      finish();
-      return;
-    }
-
-    // Zoom itna ki lens ka glass poori screen bhar de
-    const iw = window.innerWidth;
-    const ih = window.innerHeight;
-    const camW = Math.min(iw * 0.86, 640, ih);
-    const glassR = (112 * camW) / 800;
-    const need = Math.hypot(iw, ih) / 2;
-    intro.style.setProperty("--zoom", ((need / glassR) * 1.06).toFixed(2));
-
-    intro.addEventListener("animationend", (e) => {
-      if (
-        e.animationName === "intro-iris" ||
-        e.animationName === "intro-fade"
-      ) {
-        finish();
-      }
-    });
-
-    const skip = document.getElementById("introSkip");
-    if (skip) {
-      skip.addEventListener("click", () => {
-        intro.classList.add("is-skipping");
-        setTimeout(finish, 550);
-      });
-    }
-
-    // Failsafe: kuch bhi atke to 8 sec me intro hat jaye
-    setTimeout(finish, 8000);
-  })();
-
-  /* =========================================
    HERO VIDEO (ek hi video, sab screens par)
 ========================================= */
   (() => {
@@ -1913,7 +1862,7 @@ document.querySelectorAll(".ps-block").forEach((block) => {
     return null;
   }
 
-  const libsReady = loadLibs();                                  // intro ke saath hi download shuru
+  const libsReady = loadLibs();                                  // page khulte hi download shuru
 
   async function start() {
     const libs = await libsReady;
@@ -2130,7 +2079,7 @@ document.querySelectorAll(".ps-block").forEach((block) => {
       // neeche white section me size (screen se cut na ho)
       // mobile (text upar, camera neeche): camera poori width leta hai
       stacked = br.top >= copy.getBoundingClientRect().bottom - 1;
-      const ppuC = Math.min(((stacked ? 0.95 : 0.84) * W) / 3.9, (0.8 * (H - navH)) / 3.3);
+      const ppuC = Math.min(((stacked ? 0.88 : 0.84) * W) / 3.9, (0.8 * (H - navH)) / 3.3);
       const ppuT = Math.max(ppu0, Math.min(ppuC, ppu0 * (stacked ? 1.6 : 1.3)));
       dT = H / (2 * th) / ppuT;
 
@@ -2167,7 +2116,7 @@ document.querySelectorAll(".ps-block").forEach((block) => {
       const from = stacked ? clamp(heroY - tY, 0, S1 - 1) : 0;
       tl = gsap.timeline({
         defaults: { ease: "sine.inOut" },
-        scrollTrigger: { start: 0, end: total, scrub: matchMedia("(pointer: coarse)").matches ? 0.3 : 0.5 }
+        scrollTrigger: { start: 0, end: total, scrub: matchMedia("(pointer: coarse)").matches ? 0.6 : 0.5 }
       });
       const seg = (vars, a, b, ease) => tl.to(st, { ...vars, duration: b - a, ...(ease ? { ease } : {}) }, a);
       seg({ sp: total }, 0, total, "none");
@@ -2310,6 +2259,7 @@ document.querySelectorAll(".ps-block").forEach((block) => {
 
       cvs.style.visibility = covered ? "hidden" : "visible";
       if (!covered) renderer.render(scene, camera);
+      cvs.classList.add("is-on");                                  // pehla frame ban gaya: camera fade in
     }
 
     /* ---------- hero ke baad: WAHI EK camera sections ke beech udta hai ----------
@@ -2327,7 +2277,7 @@ document.querySelectorAll(".ps-block").forEach((block) => {
     const secs = [...wrap.parentElement.querySelectorAll("section:not(#scHero)")];
     const rideView = new THREE.PerspectiveCamera(FOV, 1, 0.05, 60);
     const U = 5.8;                                                 // canvas ki chaudai (camera units me)
-    const rs = { w: 0, key: "", rx: 0, ry: 0, rz: 0, hop: 0, lens: 1, ring: 0 };  // GSAP acts inhe chalate hain
+    const rs = { w: 0, id: "", c: 0, key: "", rx: 0, ry: 0, rz: 0, hop: 0, lens: 1, ring: 0 };  // GSAP acts inhe chalate hain
 
     // section ke beech udte waqt ka stunt: c = 0..1, d = disha (1 = right, -1 = left) -> [rx, ry, rz]
     const T = PI * 2, wave = (c, n = 1) => Math.sin(c * PI * n);
@@ -2417,15 +2367,21 @@ document.querySelectorAll(".ps-block").forEach((block) => {
       rideLast = now;
 
       // kaunsa section: uska upari kinara screen me 82% par aate hi udaan shuru, 42% par khatam
-      const a = vh * 0.82, b = vh * 0.42;
+      // phone: lamba safar (90% -> 25%), isliye camera aaram se udta hai
+      const phone = vw < 768, a = vh * (phone ? 0.9 : 0.82), b = vh * (phone ? 0.25 : 0.42);
       const tops = secs.map((s) => s.getBoundingClientRect().top);
       let i = tops.length - 1;
       while (i >= 0 && tops[i] > a) i--;
-      if (i < 0) { play(""); return hideRide(); }
+      if (i < 0) { play(""); rs.id = ""; return hideRide(); }
       const id = secs[i].id, live = secs[i].classList.contains("is-live");
-      const c = clamp((a - tops[i]) / (a - b)), e = smooth(c);
+      let c = clamp((a - tops[i]) / (a - b));
+      if (phone) {                                                 // tez swipe par bhi jhatka nahi, smooth chalta hai
+        if (rs.id !== id) { rs.id = id; rs.c = c; }
+        rs.c += (c - rs.c) * (1 - Math.exp(-dt / 170));
+        if (Math.abs(c - rs.c) > 0.004) c = rs.c;
+      }
+      const e = smooth(c);
       const footTop = footer ? footer.getBoundingClientRect().top : Infinity;
-      const phone = vw < 768;
       // phone: camera sirf sections ke beech udta hai, phir hat jaata hai (text kabhi nahi dhakta, scroll halka)
       if (phone && c >= 1) { play(""); return hideRide(); }
       if (c >= 1) play(id); else play("");
@@ -2439,7 +2395,7 @@ document.querySelectorAll(".ps-block").forEach((block) => {
       }
 
       const lane = parseFloat(getComputedStyle(ride).getPropertyValue("--cam-lane")) || 46;
-      const min = phone ? 64 : ((lane - 10) / 4) * U, max = phone ? min : Math.max(min, Math.min(vw * 0.3, vh * 0.5, 400));
+      const min = phone ? clamp(vw * 0.27, 90, 112) : ((lane - 10) / 4) * U, max = phone ? min : Math.max(min, Math.min(vw * 0.3, vh * 0.5, 400));
       const big = (w) => clamp((w - min) / (max - min || 1));
       const spinning = c > 0 && c < 1;
       const half = (w) => (w / U) * (spinning ? 2.35 : 2 + 0.35 * big(w));
@@ -2833,8 +2789,8 @@ document.querySelectorAll(".ps-block").forEach((block) => {
   if (!document.getElementById("scHero") || !gsap) return;
 
   if (window.Lenis) {
-    // intro / lightbox khula ho to scroll band hi rahe
-    const lenis = new window.Lenis({ lerp: 0.1, anchors: { offset: -90 }, prevent: () => root.matches(".intro-lock,.lb-open") });
+    // lightbox khula ho to scroll band hi rahe
+    const lenis = new window.Lenis({ lerp: 0.1, anchors: { offset: -90 }, prevent: () => root.matches(".lb-open") });
     if (window.ScrollTrigger) lenis.on("scroll", window.ScrollTrigger.update);
     gsap.ticker.add((t) => lenis.raf(t * 1000));
     window.__lenis = lenis;
