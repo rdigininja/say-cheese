@@ -921,6 +921,237 @@ button {
 }
 
 /* =========================================
+   OFFCANVAS MENU (tablet + phone): right se aane wala dark panel
+========================================= */
+.site-nav__plogo,
+.site-nav__foot {
+  display: none;
+}
+
+@media (max-width: 991.98px) {
+  html:has(.site-nav.menu-open) {
+    overflow: hidden;
+  }
+
+  /* Peeche ka andhera: dabane par menu band */
+  .site-nav::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    background-color: rgba(18, 14, 6, 0.6);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.35s ease,
+      visibility 0s linear 0.35s;
+  }
+
+  .site-nav.menu-open::after {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  .site-nav__toggle {
+    z-index: 3;
+  }
+
+  .site-nav.menu-open .site-nav__toggle span {
+    background-color: var(--white);
+  }
+
+  .site-nav .site-nav__menu {
+    position: fixed;
+    inset: 0 0 0 auto;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    width: min(400px, 86vw);
+    max-height: none;
+    padding: 0 24px calc(24px + env(safe-area-inset-bottom, 0px));
+    overflow-x: hidden;
+    background-color: var(--heading);
+    border: 0;
+    border-radius: 24px 0 0 24px;
+    box-shadow: none;
+    visibility: hidden;
+    transform: translateX(100%);
+    transition:
+      transform 0.45s cubic-bezier(0.22, 0.8, 0.2, 1),
+      visibility 0s linear 0.45s;
+  }
+
+  .site-nav .site-nav__menu.is-open {
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+  }
+
+  .site-nav__plogo {
+    display: block;
+    flex: none;
+    align-self: flex-start;
+    padding: 12px 0 14px;
+    line-height: 0;
+  }
+
+  .site-nav__plogo img {
+    width: auto;
+    height: 64px;
+  }
+
+  /* ---------- Links: bade, ek-ek karke aate hain ---------- */
+  .site-nav .site-nav__list {
+    flex: 1 0 auto;
+    padding: 0;
+  }
+
+  .site-nav .site-nav__list > li {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.13);
+    opacity: 0;
+    transform: translateX(36px);
+    transition:
+      opacity 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  .site-nav .site-nav__list > li:last-child {
+    border-bottom: 0;
+  }
+
+  .site-nav .is-open .site-nav__list > li {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.4s ease,
+      transform 0.5s cubic-bezier(0.22, 0.8, 0.2, 1);
+    transition-delay: calc(0.1s + var(--n, 0) * 0.05s);
+  }
+
+  .site-nav .site-nav__menu .site-nav__link {
+    min-height: 58px;
+    padding-block: 10px;
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--white);
+  }
+
+  .site-nav .site-nav__menu .site-nav__link:hover,
+  .site-nav .site-nav__menu .site-nav__link.is-active {
+    color: var(--primary);
+  }
+
+  .site-nav__menu a:focus-visible,
+  .site-nav__arrow:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  /* ---------- Services: gol button + submenu ---------- */
+  .site-nav .site-nav__arrow {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    color: var(--white);
+    background-color: rgba(255, 255, 255, 0.12);
+    border: 0;
+    border-radius: 50%;
+    transition:
+      color 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  .site-nav .site-nav__arrow::after {
+    width: 8px;
+    height: 8px;
+    border-width: 0 2px 2px 0;
+    transition: transform 0.3s ease;
+  }
+
+  .site-nav .site-nav__arrow[aria-expanded="true"] {
+    color: var(--heading);
+    background-color: var(--primary);
+  }
+
+  .site-nav .site-nav__drop,
+  .site-nav .has-dropdown.is-open > .site-nav__drop {
+    display: grid;
+    grid-template-rows: 0fr;
+    padding: 0;
+    visibility: hidden;
+    transition:
+      grid-template-rows 0.35s ease,
+      visibility 0s linear 0.35s;
+  }
+
+  .site-nav .has-dropdown.is-open > .site-nav__drop {
+    grid-template-rows: 1fr;
+    visibility: inherit;
+    transition-delay: 0s;
+  }
+
+  .site-nav .site-nav__drop ul {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .site-nav .site-nav__drop li:last-child {
+    padding-bottom: 14px;
+  }
+
+  .site-nav .site-nav__drop a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 14px;
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.8);
+  }
+
+  .site-nav .site-nav__drop a:hover,
+  .site-nav .site-nav__drop a:focus-visible {
+    color: var(--white);
+    background-color: rgba(255, 255, 255, 0.1);
+    outline-offset: -2px;
+  }
+
+  /* ---------- Neeche: Book Now + call ---------- */
+  .site-nav__foot {
+    display: block;
+    flex: none;
+    padding-top: 20px;
+  }
+
+  .site-nav__foot .btn {
+    --bs-btn-hover-color: var(--heading);
+    --bs-btn-hover-bg: var(--white);
+
+    justify-content: space-between;
+    width: 100%;
+    font-size: 16px;
+    letter-spacing: 0.01em;
+    text-transform: none;
+  }
+
+  .site-nav__foot p {
+    margin: 12px 0 0;
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.75);
+  }
+
+  .site-nav__foot p a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-left: 4px;
+    font-weight: 600;
+    color: var(--white);
+  }
+}
+
+/* =========================================
    BOOKING POPUP (sab pages, HTML js/script.js se banta hai)
 ========================================= */
 .bk {

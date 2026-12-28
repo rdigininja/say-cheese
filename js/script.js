@@ -1,6 +1,9 @@
 document.addEventListener("DOMContentLoaded", () => {
   "use strict";
 
+  const BOOKING_WHATSAPP = "917208726943"; // <- booking ka WhatsApp number (country code ke saath, + nahi)
+  const BOOKING_CALL = `<a href="tel:+${BOOKING_WHATSAPP}">+${BOOKING_WHATSAPP.replace(/^(91)(\d{5})(\d{5})$/, "$1 $2 $3")}</a>`;
+
   /* =========================================
      NAVBAR
   ========================================= */
@@ -33,6 +36,17 @@ document.addEventListener("DOMContentLoaded", () => {
       { passive: true },
     );
 
+    // Phone / tablet panel: upar logo, neeche Book Now + call (desktop par CSS se chhupe)
+    const logo = nav.querySelector(".logo--light");
+    menu.insertAdjacentHTML("afterbegin", `<a class="site-nav__plogo" href="index.html" aria-label="Say Cheese Photography - Home"><img src="${logo ? logo.getAttribute("src") : ""}" alt="" width="600" height="348" loading="lazy" /></a>`);
+    menu.insertAdjacentHTML("beforeend", `
+      <div class="site-nav__foot">
+        <a class="btn btn-primary" href="contact.html" data-book>Book Now <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        <p>Call us ${BOOKING_CALL}</p>
+      </div>`);
+    menu.setAttribute("data-lenis-prevent", "");
+    menu.querySelectorAll(".site-nav__list > li").forEach((li, n) => li.style.setProperty("--n", n));
+
     // Services submenu (mobile arrow)
     const dropItems = menu.querySelectorAll(".has-dropdown");
 
@@ -45,10 +59,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Menu open/close: open hote hi white navbar, band hote hi wapas
     const setMenu = (open) => {
+      if (open === menu.classList.contains("is-open")) return;
       menu.classList.toggle("is-open", open);
       nav.classList.toggle("menu-open", open);
       toggle.setAttribute("aria-expanded", String(open));
       if (!open) dropItems.forEach((item) => setDrop(item, false));
+      // panel khula ho to peeche ka page scroll na ho
+      if (open) window.__lenis?.stop();
+      else if (!document.querySelector("dialog[open]")) window.__lenis?.start();
     };
 
     toggle.addEventListener("click", (e) => {
@@ -73,11 +91,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Bahar click / Escape / desktop size par band
     document.addEventListener("click", (e) => {
-      if (!nav.contains(e.target)) setMenu(false);
+      if (e.target === nav || !nav.contains(e.target)) setMenu(false); // nav khud = panel ke peeche ka andhera
+    });
+
+    // Tab se panel ke bahar gaye to panel band
+    menu.addEventListener("focusout", (e) => {
+      if (e.relatedTarget && !menu.contains(e.relatedTarget) && e.relatedTarget !== toggle) setMenu(false);
     });
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") setMenu(false);
+      if (e.key !== "Escape" || !menu.classList.contains("is-open")) return;
+      setMenu(false);
+      toggle.focus();
     });
 
     mobileQuery.addEventListener("change", (e) => {
@@ -89,13 +114,11 @@ document.addEventListener("DOMContentLoaded", () => {
      BOOK NOW POPUP: kisi bhi link par data-book lagao, popup khulega.
      Form bharne par WhatsApp khulta hai, details pehle se likhi hui.
   ========================================= */
-  const BOOKING_WHATSAPP = "917208726943"; // <- booking ka WhatsApp number (country code ke saath, + nahi)
 
   (() => {
     const links = document.querySelectorAll("[data-book]");
     if (!links.length || typeof HTMLDialogElement === "undefined") return; // purana browser: contact page khulega
 
-    const callLink = `<a href="tel:+${BOOKING_WHATSAPP}">+${BOOKING_WHATSAPP.replace(/^(91)(\d{5})(\d{5})$/, "$1 $2 $3")}</a>`;
     let dialog, form, done;
 
     const build = () => {
@@ -152,7 +175,7 @@ document.addEventListener("DOMContentLoaded", () => {
               <textarea id="bkMsg" name="message" rows="2" maxlength="600"></textarea>
             </div>
             <button class="btn btn-primary" type="submit">Send on WhatsApp <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
-            <p class="bk__note">Prefer to talk? Call ${callLink}</p>
+            <p class="bk__note">Prefer to talk? Call ${BOOKING_CALL}</p>
           </form>
           <div class="bk__done" hidden>
             <i class="bi bi-whatsapp" aria-hidden="true"></i>
@@ -160,7 +183,7 @@ document.addEventListener("DOMContentLoaded", () => {
             <p class="bk__text">Your details are ready in WhatsApp. Press send there to complete your booking request.</p>
             <a class="btn btn-primary" target="_blank" rel="noopener">Open WhatsApp <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
             <button class="bk__back" type="button">Edit details</button>
-            <p class="bk__note">WhatsApp not opening? Call ${callLink}</p>
+            <p class="bk__note">WhatsApp not opening? Call ${BOOKING_CALL}</p>
           </div>
         </div>`;
       document.body.appendChild(dialog);
