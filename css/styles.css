@@ -1279,8 +1279,8 @@ html:has(.bk[open]) {
   color: #6f6a61;
 }
 
-.bk .cf-field.is-bad input,
-.bk .cf-field.is-bad select {
+.cf-field.is-bad input,
+.cf-field.is-bad select {
   border-color: #c62828;
 }
 
@@ -1292,6 +1292,24 @@ html:has(.bk[open]) {
 
 .bk__err:empty {
   display: none;
+}
+
+.cf-sent {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--heading);
+}
+
+.cf-sent:empty {
+  display: none;
+}
+
+.cf-sent a {
+  font-weight: 600;
+  color: var(--heading);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .bk__note {

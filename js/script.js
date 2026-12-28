@@ -1,7 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   "use strict";
 
-  const BOOKING_WHATSAPP = "917208726943"; // <- booking ka WhatsApp number (country code ke saath, + nahi)
+  const BOOKING_WHATSAPP = "918421638309"; // <- booking ka WhatsApp number (country code ke saath, + nahi)
   const BOOKING_CALL = `<a href="tel:+${BOOKING_WHATSAPP}">+${BOOKING_WHATSAPP.replace(/^(91)(\d{5})(\d{5})$/, "$1 $2 $3")}</a>`;
 
   /* =========================================
@@ -111,6 +111,53 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* =========================================
+     FORM -> WHATSAPP (Book Now popup + Contact page, dono isi se chalte hain)
+     data-msg wali field check hoti hai, galti usi ke neeche dikhti hai (#<id>Err)
+  ========================================= */
+  const whatsappForm = (form, hello, onReady) => {
+    const check = (el) => {
+      const value = el.value.trim(), digits = value.replace(/\D/g, "").length;
+      const ok = el.name === "phone" ? digits >= 10 && digits <= 15 && /^[\d\s()+.-]+$/.test(value)
+        : el.name === "name" ? !!value : el.checkValidity();
+      el.closest(".cf-field").classList.toggle("is-bad", !ok);
+      el.setAttribute("aria-invalid", String(!ok));
+      document.getElementById(`${el.id}Err`).textContent = ok ? "" : el.dataset.msg;
+      return ok;
+    };
+    const fields = [...form.querySelectorAll("[data-msg]")];
+    fields.forEach((el) => el.addEventListener("input", () => { if (el.getAttribute("aria-invalid") === "true") check(el); }));
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const bad = fields.filter((el) => !check(el));
+      if (bad.length) { bad[0].focus(); return; }
+      const v = Object.fromEntries([...new FormData(form)].map(([k, x]) => [k, x.trim()]));
+      const date = v.date ? v.date.split("-").reverse().join("-") : "";
+      const text = [hello, "",
+        ...[["Name", v.name], ["Phone", v.phone], ["Email", v.email], ["Service", v.service], ["Date", date], ["Location", v.location], ["Details", v.message]]
+          .filter(([, x]) => x).map(([k, x]) => `${k}: ${x}`)].join("\n");
+      const url = `https://wa.me/${BOOKING_WHATSAPP}?text=${encodeURIComponent(text)}`;
+      onReady(url);
+      window.open(url, "_blank", "noopener");
+    });
+  };
+
+  const setMinToday = (input) => {
+    const now = new Date();
+    input.min = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+  };
+
+  // Contact page form
+  const contactForm = document.getElementById("contactForm");
+  if (contactForm) {
+    const sent = document.getElementById("cfSent");
+    setMinToday(contactForm.elements.date);
+    whatsappForm(contactForm, "Hi Say Cheese, I have an enquiry.", (url) => {
+      sent.innerHTML = `Your details are ready in WhatsApp. Press send there to complete your enquiry. <a href="${url}" target="_blank" rel="noopener">Open WhatsApp again</a>`;
+    });
+  }
+
+  /* =========================================
      BOOK NOW POPUP: kisi bhi link par data-book lagao, popup khulega.
      Form bharne par WhatsApp khulta hai, details pehle se likhi hui.
   ========================================= */
@@ -167,7 +214,7 @@ document.addEventListener("DOMContentLoaded", () => {
               </div>
               <div class="cf-field">
                 <label for="bkPlace">City or venue (optional)</label>
-                <input id="bkPlace" name="place" type="text" maxlength="120" />
+                <input id="bkPlace" name="location" type="text" maxlength="120" />
               </div>
             </div>
             <div class="cf-field">
@@ -192,33 +239,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const showForm = (on) => { form.hidden = !on; form.style.display = on ? "" : "none"; done.hidden = on; };
 
-      // galti field ke neeche dikhti hai
-      const check = (el) => {
-        const digits = el.value.replace(/\D/g, "").length;
-        const ok = el.name === "phone" ? digits >= 10 && digits <= 15 && /^[\d\s()+.-]+$/.test(el.value.trim())
-          : el.name === "name" ? !!el.value.trim() : el.checkValidity();
-        el.closest(".cf-field").classList.toggle("is-bad", !ok);
-        el.setAttribute("aria-invalid", String(!ok));
-        document.getElementById(`${el.id}Err`).textContent = ok ? "" : el.dataset.msg;
-        return ok;
-      };
-      const fields = [...form.querySelectorAll("[data-msg]")];
-      fields.forEach((el) => el.addEventListener("input", () => { if (el.getAttribute("aria-invalid") === "true") check(el); }));
-
-      form.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const bad = fields.filter((el) => !check(el));
-        if (bad.length) { bad[0].focus(); return; }
-        const v = Object.fromEntries([...new FormData(form)].map(([k, x]) => [k, x.trim()]));
-        const date = v.date ? v.date.split("-").reverse().join("-") : "";
-        const text = ["Hi Say Cheese, I would like to book a shoot.", "",
-          ...[["Name", v.name], ["Phone", v.phone], ["Service", v.service], ["Date", date], ["Location", v.place], ["Details", v.message]]
-            .filter(([, x]) => x).map(([k, x]) => `${k}: ${x}`)].join("\n");
-        const url = `https://wa.me/${BOOKING_WHATSAPP}?text=${encodeURIComponent(text)}`;
+      whatsappForm(form, "Hi Say Cheese, I would like to book a shoot.", (url) => {
         done.querySelector("a.btn").href = url;
         showForm(false);
         done.querySelector("h2").focus();
-        window.open(url, "_blank", "noopener");
       });
 
       dialog.querySelector(".bk__back").addEventListener("click", () => { showForm(true); form.elements.name.focus(); });
@@ -233,8 +257,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const open = (e) => {
         e.preventDefault();
         if (!dialog) build();
-        const now = new Date();
-        form.elements.date.min = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+        setMinToday(form.elements.date);
         window.__lenis?.stop();
         dialog.showModal();
       };
