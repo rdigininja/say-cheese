@@ -200,6 +200,60 @@ document.addEventListener("DOMContentLoaded", () => {
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
   /* =========================================
+   FEATURED PORTFOLIO: khulne wale panel (tablet / desktop) + swipe gallery (phone)
+========================================= */
+  const pgStrip = document.getElementById("pgStrip");
+
+  if (pgStrip) {
+    const rows = [...pgStrip.querySelectorAll(".pg-row")].map((r) => [...r.children]);
+    const all = rows.flat();
+    const status = document.querySelector(".pg-status");
+    const count = status.querySelector(".pg-count");
+    const phone = window.matchMedia("(max-width: 767.98px)");
+    const setActive = (list, item) => list.forEach((el) => el.classList.toggle("is-active", el === item));
+    let hold = false, seen = false, turn = 0, raf = 0;
+
+    // Phone: beech wali photo active + progress
+    const sync = () => {
+      raf = 0;
+      if (!phone.matches) return;
+      const box = pgStrip.getBoundingClientRect(), mid = box.left + box.width / 2;
+      const gap = (el) => { const b = el.getBoundingClientRect(); return Math.abs(b.left + b.width / 2 - mid); };
+      const now = all.reduce((a, b) => (gap(b) < gap(a) ? b : a));
+      setActive(all, now);
+      count.textContent = `${all.indexOf(now) + 1} / ${all.length}`;
+      const max = pgStrip.scrollWidth - pgStrip.clientWidth, first = 1 / all.length;
+      status.style.setProperty("--p", (first + (1 - first) * (max > 0 ? Math.min(1, Math.max(0, pgStrip.scrollLeft / max)) : 0)).toFixed(3));
+    };
+    pgStrip.addEventListener("scroll", () => { raf = raf || requestAnimationFrame(sync); }, { passive: true });
+
+    const layout = () => {
+      if (phone.matches) sync();
+      else rows.forEach((row, i) => setActive(row, row[i ? 2 : 0]));
+    };
+    phone.addEventListener("change", layout);
+    layout();
+
+    // Tablet / desktop: mouse ya keyboard jahan ho, wahi panel khulta hai
+    rows.forEach((row) => row.forEach((item) => {
+      item.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse" && !phone.matches) setActive(row, item); });
+      item.addEventListener("focus", () => { if (!phone.matches) setActive(row, item); });
+    }));
+    pgStrip.addEventListener("pointerenter", () => { hold = true; });
+    pgStrip.addEventListener("pointerleave", () => { hold = false; });
+
+    // Koi chhede nahi to panel baari-baari khud khulte hain (sirf screen par hone par)
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([en]) => { seen = en.isIntersecting; }, { threshold: 0.3 }).observe(pgStrip);
+      setInterval(() => {
+        if (!seen || hold || phone.matches || document.hidden || pgStrip.contains(document.activeElement) || document.querySelector(".pg-popup[open]")) return;
+        const row = rows[turn++ % rows.length];
+        setActive(row, row[(row.findIndex((el) => el.classList.contains("is-active")) + 1) % row.length]);
+      }, 2600);
+    }
+  }
+
+  /* =========================================
    FILMS SLIDER (arrow se scroll, loop, autoplay nahi) beautiful wedding section
 ========================================= */
   const filmSlider = document.getElementById("filmSlider");
@@ -2569,18 +2623,13 @@ document.querySelectorAll(".ps-block").forEach((block) => {
     }, 25);
   }
 
-  /* 3) Portfolio: polaroid (khaali print girta hai, phir photo develop hoti hai) */
-  $$("#portfolio .pg-item").forEach((item, i) => {
-    const img = $("img", item);
-    if (!img) return;
-    prep([img]);
-    gsap.set(item, { y: 46, rotation: i % 2 ? 5 : -5, scale: 0.92 });
-    gsap.set(img, { opacity: 0 });
-    onView(item, () => {
-      gsap.to(item, { y: 0, rotation: 0, scale: 1, duration: 0.8, ease: "back.out(1.5)", clearProps: "transform" });
-      gsap.to(img, { opacity: 1, duration: 1.3, delay: 0.3, ease: "power1.inOut", onComplete: done([img], "opacity") });
-    }, 6);
-  });
+  /* 3) Portfolio: panel ek-ek karke neeche se uthte hain */
+  const strip = $("#pgStrip");
+  if (strip) {
+    const items = $$(".pg-item", strip);
+    gsap.set(items, { y: 70, autoAlpha: 0 });
+    onView(strip, () => gsap.to(items, { y: 0, autoAlpha: 1, duration: 0.9, ease: "power3.out", stagger: 0.08, clearProps: "transform,opacity,visibility" }), 12);
+  }
 
   /* 4) Why: photo stack fan ki tarah khulta hai + icons shutter ki tarah ghoomte hain */
   const photos = $("#wcuPhotos");

@@ -1738,50 +1738,122 @@ html.lenis{scroll-behavior:auto !important}
   padding-block: 56px 72px;
 }
 
-/* Desktop: 3 columns, upar se sab align */
-.pg-grid {
+/* ---------- Khulne wale panel (tablet + desktop) ---------- */
+.pg-strip {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: start;
-  gap: 12px;
+  gap: 14px;
 }
 
-.pg-col {
+.pg-row {
   display: flex;
-  flex-direction: column;
-  gap: 12px;
+  gap: 14px;
+  height: clamp(280px, 29vw, 400px);
 }
 
 .pg-item {
-  display: block;
-  width: 100%;
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
   margin: 0;
   padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: #ece7de;
-  line-height: 0;
   overflow: hidden;
+  color: var(--white);
+  text-align: left;
+  background: #24211b;
+  border: 0;
+  border-radius: 20px;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: flex-grow 0.7s cubic-bezier(0.22, 0.8, 0.2, 1);
 }
 
-/* height auto = image kabhi crop ya stretch nahi hogi */
+.pg-item.is-active {
+  flex-grow: 2.9;
+}
+
 .pg-item img {
   display: block;
   width: 100%;
-  height: auto;
-  transition: transform 0.5s ease;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 28%;
+  transition: transform 0.9s cubic-bezier(0.22, 0.8, 0.2, 1);
 }
 
-@media (hover: hover) {
-  .pg-item:hover img {
-    transform: scale(1.04);
-  }
+.pg-item.is-active img {
+  transform: scale(1.04);
+}
+
+/* text saaf padhne ke liye neeche halka andhera */
+.pg-item::after {
+  content: "";
+  position: absolute;
+  inset: 25% 0 0;
+  background: linear-gradient(180deg, rgba(10, 8, 4, 0) 0%, rgba(10, 8, 4, 0.42) 50%, rgba(10, 8, 4, 0.8) 100%);
+  pointer-events: none;
 }
 
 .pg-item:focus-visible {
-  outline: 3px solid var(--primary, #222);
-  outline-offset: 2px;
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+
+/* Band panel: khada naam */
+.pg-tag {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  z-index: 1;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
+  writing-mode: vertical-rl;
+  transform: translateX(-50%) rotate(180deg);
+  transition: opacity 0.25s ease 0.2s;
+}
+
+/* Khula panel: category + naam */
+.pg-cap {
+  position: absolute;
+  bottom: 22px;
+  left: 24px;
+  z-index: 1;
+  font-size: clamp(19px, 1.9vw, 25px);
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.pg-cap small {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--primary);
+}
+
+.pg-item.is-active .pg-tag {
+  opacity: 0;
+  transition-delay: 0s;
+}
+
+.pg-item.is-active .pg-cap {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.4s ease 0.3s,
+    transform 0.5s ease 0.3s;
+}
+
+.pg-status {
+  display: none;
 }
 
 /* ---------- Popup ---------- */
@@ -1871,7 +1943,6 @@ html:has(.pg-popup[open]) {
   right: 16px;
 }
 
-/* ---------- Tablet: 2 columns ---------- */
 @media (max-width: 991.98px) {
   .pg {
     padding-block: 40px 52px;
@@ -1880,38 +1951,91 @@ html:has(.pg-popup[open]) {
   .pg .container {
     padding-inline: 16px;
   }
+}
 
-  .pg-grid {
-    display: block;
-    column-count: 2;
-    column-gap: 12px;
+/* ---------- Phone: badi photos, swipe karo ---------- */
+@media (max-width: 767.98px) {
+  .pg-strip {
+    display: flex;
+    gap: 12px;
+    margin-inline: -16px;
+    padding-inline: 11vw;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
   }
 
-  .pg-col {
+  .pg-strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pg-row {
     display: contents;
   }
 
-  .pg-item {
-    break-inside: avoid;
-    margin-bottom: 12px;
+  .pg-item,
+  .pg-item.is-active {
+    flex: 0 0 78vw;
+    height: auto;
+    max-height: 72vh;
+    aspect-ratio: 4 / 5;
+    scroll-snap-align: center;
+  }
+
+  .pg-item img {
+    transform: scale(1.12);
+  }
+
+  .pg-item.is-active img {
+    transform: none;
+  }
+
+  .pg-tag {
+    display: none;
+  }
+
+  .pg-cap {
+    bottom: 20px;
+    left: 20px;
+    font-size: 21px;
+  }
+
+  .pg-status {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 20px 11vw 0;
+    padding-inline: 2px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--heading);
+  }
+
+  .pg-count {
+    min-width: 42px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pg-bar {
+    flex: 1;
+    height: 4px;
+    overflow: hidden;
+    background: #ece7de;
+    border-radius: 4px;
+  }
+
+  .pg-bar i {
+    display: block;
+    height: 100%;
+    background: var(--primary);
+    border-radius: 4px;
+    transform: scaleX(var(--p, 0.125));
+    transform-origin: 0 50%;
   }
 }
 
-/* ---------- Mobile: 2 columns (section chhota rahe) ---------- */
 @media (max-width: 575.98px) {
-  .pg .container {
-    padding-inline: 12px;
-  }
-
-  .pg-grid {
-    column-count: 2;
-    column-gap: 8px;
-  }
-
-  .pg-item {
-    margin-bottom: 8px;
-  }
-
   /* arrows neeche, taaki image ko poori width mile */
   .pg-full {
     max-width: calc(100% - 16px);
@@ -1974,8 +2098,35 @@ html:has(.pg-popup[open]) {
   text-wrap: balance;
 }
 
+/* Laptop: heading left, text right */
+@media (min-width: 992px) {
+  .fp-head {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+    gap: 48px;
+    max-width: none;
+    text-align: left;
+  }
+
+  .fp-head .section-label::after {
+    display: none;
+  }
+
+  .fp-title {
+    margin-bottom: 0;
+    font-size: clamp(2.2rem, 3.6vw, 3rem);
+    line-height: 1.15;
+  }
+
+  .fp-desc {
+    max-width: 52ch;
+  }
+}
+
 .fp-sub {
   margin: 0 0 8px;
+  text-wrap: balance;
   font-size: 17px;
   font-weight: 500;
   line-height: 1.6;
